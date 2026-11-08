@@ -22,6 +22,7 @@ const routeImports = [
   () => import('./pages/Contact'),
   () => import('./pages/Resources'),
   () => import('./pages/ResourceDetail'),
+  () => import('./pages/Portfolio'),
   () => import('./pages/PortfolioDetail'),
   () => import('./pages/Join'),
   () => import('./pages/LMS'),
@@ -35,6 +36,7 @@ const [
   importContact,
   importResources,
   importResourceDetail,
+  importPortfolio,
   importPortfolioDetail,
   importJoin,
   importLMS,
@@ -48,6 +50,7 @@ const Sponsorship = lazy(importSponsorship)
 const Contact = lazy(importContact)
 const Resources = lazy(importResources)
 const ResourceDetail = lazy(importResourceDetail)
+const Portfolio = lazy(importPortfolio)
 const PortfolioDetail = lazy(importPortfolioDetail)
 const Join = lazy(importJoin)
 const LMS = lazy(importLMS)
@@ -191,6 +194,7 @@ function PublicSite() {
               <Route path="/resources/:slug" element={<ResourceDetail />} />
 
               {/* Portfolio */}
+              <Route path="/portfolio" element={<Portfolio />} />
               <Route path="/portfolio/:slug" element={<PortfolioDetail />} />
 
               {/* Blog is off for now — pages, content and markdown are all
