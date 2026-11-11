@@ -444,6 +444,27 @@ if (fs.existsSync(DIST)) {
   // robots.txt / sitemap.xml must be registered before express.static, so the
   // generated versions win over anything sitting in dist/.
   registerSeoRoutes(app)
+
+  // New public UI (site/): plain HTML pages served ahead of the React app.
+  // Only URLs that match a file here are handled; anything else (/cms, /admin,
+  // /lms, /join, /flipbook/*, /robots/*, ...) still falls through to dist/.
+  const SITE_DIR = path.join(ROOT, 'site')
+  if (fs.existsSync(SITE_DIR)) {
+    // Old React URLs that now live at a different path in the new UI.
+    // (seo.js already 301s /team -> /awards, so /awards serves the team page.)
+    app.get('/awards', (_req, res) => res.sendFile(path.join(SITE_DIR, 'team.html')))
+    app.get('/sponsorship', (_req, res) => res.redirect(301, '/support'))
+    app.use(express.static(SITE_DIR, {
+      extensions: ['html'],
+      setHeaders(res, filePath) {
+        res.setHeader(
+          'Cache-Control',
+          filePath.endsWith('.html') ? 'no-cache' : 'public, max-age=3600',
+        )
+      },
+    }))
+  }
+
   // Cache policy. express.static defaults to maxAge 0, so every asset —
   // including content-hashed bundles and the 32 MB robot model — was
   // revalidated on every page load: a round trip per file before anything

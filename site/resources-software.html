@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartesian Robotics #25153 — Software</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&amp;display=swap">
+<style>
+body{margin:0;background:#F7F9F7}
+a{color:#3C4E6A}a:hover{color:#832A22}
+.paper{background-color:#F7F9F7;background-image:linear-gradient(#CFDDD6 1px,transparent 1px),linear-gradient(90deg,#CFDDD6 1px,transparent 1px),linear-gradient(#E4ECE8 1px,transparent 1px),linear-gradient(90deg,#E4ECE8 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.plain{background-color:#F7F9F7}
+.navlink{color:#F6E9E4;text-decoration:none}.navlink:hover{color:#FFFFFF;text-decoration:underline}
+.crumb a{color:#E2B9B1}.crumb a:hover{color:#FFFFFF}
+.foot a{color:#F6E9E4;text-decoration:none}.foot a:hover{color:#FFFFFF;text-decoration:underline}
+a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
+.dir{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:0 48px;background:#F7F9F7}
+.lk{display:block;padding:18px 0 20px;border-top:1px solid #B9C4D0;text-decoration:none;color:#1C2433}
+.lk:hover{background:#FFFFFF}
+.lk:hover .lt{color:#832A22;text-decoration:underline}
+.lk:focus-visible{outline:3px solid #3C4E6A;outline-offset:2px}
+.lt{margin:0 0 4px;font-size:19px;line-height:1.25;font-weight:700;color:#1C2433}
+.ld{margin:0 0 6px;font-size:15px;line-height:1.5;color:#4A5872}
+.lu{margin:0;font-size:13px;color:#832A22}
+.grp{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:48px 56px}
+.gh{margin:0 0 6px;font-size:22px;line-height:1.1;font-weight:800;font-stretch:75%;color:#3C4E6A}
+.gl{list-style:none;margin:0;padding:0;background:#F7F9F7;border-bottom:1px solid #CFDDD6}
+.gi{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-top:1px solid #CFDDD6;text-decoration:none;color:#1C2433;font-size:16px}
+.gi:hover .gt{color:#832A22;text-decoration:underline}
+.gi:focus-visible{outline:3px solid #3C4E6A;outline-offset:2px}
+.gt{font-weight:600}
+.gd{flex:0 0 auto;font-size:13px;color:#4A5872}
+.back{display:inline-block;margin-bottom:40px;font-size:15px;font-weight:600}
+code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:0.9em;background:#E9EEF3;color:#1C2433;padding:1px 5px;border-radius:3px}
+pre{margin:0 0 20px;padding:18px 20px;background:#1C2433;color:#E9EEF5;border-radius:4px;overflow-x:auto;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:14px;line-height:1.55}
+pre code{background:none;color:inherit;padding:0;font-size:inherit}
+.mod{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 14px;border:0;border-left:3px solid transparent;background:transparent;color:#3C4E6A;font:inherit;font-size:16px;font-weight:600;text-align:left;cursor:pointer}
+.mod:hover{background:#FFFFFF;color:#1C2433}
+.mod[aria-pressed="true"]{border-left-color:#832A22;background:#FFFFFF;color:#832A22}
+.mod:focus-visible{outline:3px solid #3C4E6A;outline-offset:-3px}
+.mn{font-size:14px;color:#4A5872;font-variant-numeric:tabular-nums;width:22px}
+.art h3{margin:32px 0 10px;font-size:26px;line-height:1.1;font-weight:800;font-stretch:75%;color:#3C4E6A}
+.art p{margin:0 0 16px;max-width:40em}
+.art dl{margin:0 0 16px}
+.art dt{font-weight:700;margin-top:12px}
+.art dd{margin:2px 0 0;max-width:40em}
+</style>
+</head>
+<body>
+<div style="font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; color: #1C2433; font-size: 17px; line-height: 1.6">
+
+<header style="background: #832A22; border-bottom: 1px solid #6E231D">
+<div style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
+<a href="index.html" aria-label="Cartesian Robotics home" style="display: block; line-height: 0"><img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height: 34px; width: auto"></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; font-size: 16px">
+<a class="navlink" href="team.html">Team</a>
+<a class="navlink" href="index.html#robots">Our robots</a>
+<a class="navlink" href="portfolio.html">Portfolio</a>
+<a class="navlink" href="/lms">Learn</a>
+<a class="navlink" href="resources.html" aria-current="page" style="text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px">Resources</a>
+<a class="navlink" href="podcast.html">Podcast</a>
+<a class="navlink" href="support.html">Support us</a>
+</nav>
+</div>
+</header>
+
+<section style="background: #832A22; color: #F6E9E4">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 72px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px 72px">
+<div style="flex: 1 1 380px; min-width: 0">
+<nav class="crumb" aria-label="Breadcrumb" style="font-size: 15px; color: #E2B9B1; margin-bottom: 16px"><a href="index.html">Cartesian Robotics</a><span aria-hidden="true" style="margin: 0 8px">›</span><a href="resources.html">Resources</a><span aria-hidden="true" style="margin: 0 8px">›</span><span aria-current="page" style="color: #F6E9E4">Software</span></nav>
+<p style="margin: 0 0 8px; font-size: 16px; color: #E2B9B1">Course</p>
+<h1 style="margin: 0; font-size: clamp(56px, 7vw, 104px); line-height: 0.9; font-weight: 800; font-stretch: 70%; letter-spacing: -0.01em; color: #F6E9E4">Software</h1>
+</div>
+<p style="flex: 1 1 420px; min-width: 0; max-width: 32em; margin: 0; font-size: 19px; line-height: 1.55; color: #EDCFC8">Our five-module Java course for FTC: SDK setup, hardware mapping, drivetrain kinematics, PID control and vision. Below it are the libraries and official documentation we build on, including the FTC SDK, FTCLib, Road Runner and Pedro Pathing.</p>
+</div>
+</section>
+
+<main class="paper">
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 120px">
+<a class="back" href="resources.html">← Back to Resources</a>
+<div style="display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-start; margin-bottom: 88px">
+<aside style="flex: 0 1 300px; min-width: 0; background: #F7F9F7; border-top: 2px solid #3C4E6A; padding-top: 14px">
+<p style="margin: 0 0 8px; font-size: 15px; font-weight: 600; color: #832A22">Course modules</p>
+<ul style="list-style: none; margin: 0 0 20px; padding: 0">
+<li><button class="mod" type="button" data-mod="0" aria-pressed="true"><span class="mn">01</span>The FTC Stack &amp; Setup</button></li>
+<li><button class="mod" type="button" data-mod="1" aria-pressed="false"><span class="mn">02</span>Hardware Mapping &amp; Control</button></li>
+<li><button class="mod" type="button" data-mod="2" aria-pressed="false"><span class="mn">03</span>Drivetrain &amp; Kinematics</button></li>
+<li><button class="mod" type="button" data-mod="3" aria-pressed="false"><span class="mn">04</span>Advanced Mechanisms &amp; PID</button></li>
+<li><button class="mod" type="button" data-mod="4" aria-pressed="false"><span class="mn">05</span>Vision &amp; Autonomous</button></li>
+</ul>
+<p style="margin: 0 0 10px; padding-top: 14px; border-top: 1px solid #CFDDD6; font-size: 14px; line-height: 1.5; color: #4A5872">This curriculum reflects Cartesian Robotics's internal training standards for Java programming and FTC hardware control.</p>
+<a href="https://github.com/FIRST-Tech-Challenge/FtcRobotController" style="font-size: 15px; font-weight: 600">Official SDK Repository</a>
+</aside>
+<article style="flex: 1 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #CFDDD6; border-radius: 4px; padding: 36px 40px">
+<div class="art" data-panel="0">
+<p style="margin: 0 0 6px; font-size: 15px; color: #832A22">Module 01</p>
+<h2 style="margin: 0 0 18px; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; font-weight: 800; font-stretch: 70%; color: #1C2433">The FTC Stack &amp; Setup</h2>
+<p>Welcome to the Cartesian Robotics Software Engineering Course. This guide moves beyond the basic installation of Android Studio and dives into the architecture of modern FTC programming.</p>
+<h3>The Android Studio Environment</h3>
+<p>While OnBot Java and Blocks exist, competitive teams standardize on Android Studio. It provides Git integration, powerful autocomplete, and the ability to pull in external dependencies like FTCLib and RoadRunner via Gradle.</p>
+<p>The FTC SDK is essentially an Android App project. The code you write runs on the Robot Controller (either a Rev Control Hub or an Android phone), which communicates over Wi-Fi Direct to the Driver Station.</p>
+<h3>OpMode vs LinearOpMode</h3>
+<p>Everything you run on the robot extends from one of these two base classes.</p>
+<dl><dt>OpMode</dt><dd>An event-driven structure. You provide <code>init()</code>, <code>init_loop()</code>, and <code>loop()</code> methods. The system calls <code>loop()</code> repeatedly. It's safe but can make complex autonomous sequences hard to read.</dd><dt>LinearOpMode</dt><dd>A procedural structure. You provide a single <code>runOpMode()</code> method. You must manually call <code>waitForStart()</code> and then run your own <code>while(opModeIsActive())</code> loop. This is the standard for both Auto and TeleOp on our team.</dd></dl>
+<h3>Libraries We Use</h3>
+<dl><dt>FTCLib</dt><dd>A library that brings FRC-style command-based programming, kinematics, and advanced controllers (PIDF) to FTC.</dd></dl>
+<dl><dt>RoadRunner</dt><dd>The industry standard for motion profiling and pure pursuit autonomous path following.</dd></dl>
+</div>
+<div class="art" data-panel="1" hidden>
+<p style="margin: 0 0 6px; font-size: 15px; color: #832A22">Module 02</p>
+<h2 style="margin: 0 0 18px; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; font-weight: 800; font-stretch: 70%; color: #1C2433">Hardware Mapping &amp; Control</h2>
+<p>Before the code can move a motor, it must find it in the robot's configuration file. This is done via the <code>HardwareMap</code>.</p>
+<h3>Initializing Hardware</h3>
+<p>In a <code>LinearOpMode</code>, the first thing you do inside <code>runOpMode()</code> is declare your hardware variables and map them to the names configured on the Driver Station app.</p>
+<pre><code>@TeleOp(name="Basic Drive", group="Linear Opmode")
+public class BasicDriveOpMode extends LinearOpMode {
+
+    // Declare OpMode members.
+    private DcMotor leftDrive = null;
+    private DcMotor rightDrive = null;
+
+    @Override
+    public void runOpMode() {
+        // Initialize the hardware variables
+        leftDrive  = hardwareMap.get(DcMotor.class, "left_drive");
+        rightDrive = hardwareMap.get(DcMotor.class, "right_drive");
+
+        // Reverse one of the motors so driving forward goes forward
+        leftDrive.setDirection(DcMotor.Direction.REVERSE);
+        rightDrive.setDirection(DcMotor.Direction.FORWARD);
+
+        // Wait for the game to start (driver presses PLAY)
+        waitForStart();
+
+        // run until the end of the match (driver presses STOP)
+        while (opModeIsActive()) {
+            // Main control loop goes here
+        }
+    }
+}</code></pre>
+
+<h3>Gamepad Input &amp; Deadzones</h3>
+<p>Gamepad joysticks rarely return exactly <code>0.0</code> when resting. This causes "stick drift" where the robot creeps slowly. We handle this using deadzones.</p>
+<pre><code>double drive = -gamepad1.left_stick_y; // Negative because pushing up is negative Y
+double turn  =  gamepad1.right_stick_x;
+
+// Apply a deadzone to prevent stick drift
+if (Math.abs(drive) &lt; 0.05) drive = 0;
+if (Math.abs(turn) &lt; 0.05) turn = 0;
+
+// Calculate power for a basic tank/arcade drive
+double leftPower    = Range.clip(drive + turn, -1.0, 1.0) ;
+double rightPower   = Range.clip(drive - turn, -1.0, 1.0) ;
+
+leftDrive.setPower(leftPower);
+rightDrive.setPower(rightPower);</code></pre>
+
+</div>
+<div class="art" data-panel="2" hidden>
+<p style="margin: 0 0 6px; font-size: 15px; color: #832A22">Module 03</p>
+<h2 style="margin: 0 0 18px; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; font-weight: 800; font-stretch: 70%; color: #1C2433">Drivetrain &amp; Kinematics</h2>
+<p>Mecanum wheels allow a robot to move in any direction (holonomic drive) without changing its orientation. This requires specific vector math.</p>
+<h3>Robot-Centric Mecanum Math</h3>
+<p>To drive a mecanum base, we calculate the power for each of the 4 wheels based on three inputs: Forward (Y), Strafe (X), and Turn (RX). The denominator ensures that if the combined power exceeds 1.0, all motors are scaled down proportionally.</p>
+<pre><code>double y = -gamepad1.left_stick_y; // Remember, this is reversed!
+double x = gamepad1.left_stick_x * 1.1; // Counteract imperfect strafing
+double rx = gamepad1.right_stick_x;
+
+// Denominator is the largest motor power (absolute value) or 1
+// This ensures all the powers maintain the same ratio, but only when
+// at least one is out of the range [-1, 1]
+double denominator = Math.max(Math.abs(y) + Math.abs(x) + Math.abs(rx), 1);
+
+double frontLeftPower = (y + x + rx) / denominator;
+double backLeftPower = (y - x + rx) / denominator;
+double frontRightPower = (y - x - rx) / denominator;
+double backRightPower = (y + x - rx) / denominator;
+
+frontLeftMotor.setPower(frontLeftPower);
+backLeftMotor.setPower(backLeftPower);
+frontRightMotor.setPower(frontRightPower);
+backRightMotor.setPower(backRightPower);</code></pre>
+
+<h3>Field-Centric Drive</h3>
+<p>In Field-Centric drive, pushing "forward" on the joystick always moves the robot away from the driver, regardless of which way the robot is currently facing. This requires reading the robot's heading from the Control Hub's internal IMU (gyroscope) and rotating the joystick vectors.</p>
+<pre><code>// Read IMU heading
+double botHeading = imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);
+
+// Rotate the movement direction counter to the bot's rotation
+double rotX = x * Math.cos(-botHeading) - y * Math.sin(-botHeading);
+double rotY = x * Math.sin(-botHeading) + y * Math.cos(-botHeading);
+
+// Then use rotX and rotY in the standard mecanum formula
+double denominator = Math.max(Math.abs(rotY) + Math.abs(rotX) + Math.abs(rx), 1);
+double frontLeftPower = (rotY + rotX + rx) / denominator;
+// ... (continue for other 3 motors)</code></pre>
+
+</div>
+<div class="art" data-panel="3" hidden>
+<p style="margin: 0 0 6px; font-size: 15px; color: #832A22">Module 04</p>
+<h2 style="margin: 0 0 18px; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; font-weight: 800; font-stretch: 70%; color: #1C2433">Advanced Mechanisms &amp; PID</h2>
+<p>When controlling arms, elevators, or linear slides, simple <code>setPower()</code> is not enough. Gravity will pull the arm down, and the arm will slam into its limits if not slowed down gracefully. We solve this with PIDF Control.</p>
+<h3>The PIDF Concept</h3>
+<dl><dt>Proportional (P)</dt><dd>The core driver. The further you are from the target, the more power is applied.</dd><dt>Integral (I)</dt><dd>Adds power over time if the arm is stuck just below the target (overcoming steady-state error).</dd><dt>Derivative (D)</dt><dd>The "brakes". It looks at how fast you are approaching the target and slows the motor down to prevent overshoot.</dd><dt>Feedforward (F)</dt><dd>A constant power added to counteract gravity. For an elevator, it's a constant. For a rotating arm, it involves cosine math.</dd></dl>
+<h3>Implementation with FTCLib</h3>
+<p>Instead of writing the math ourselves, we use FTCLib's PIDController. This code goes inside the <code>while(opModeIsActive())</code> loop.</p>
+<pre><code>// Setup (before loop)
+PIDController controller = new PIDController(p, i, d);
+int targetPosition = 500; // Target encoder ticks
+
+// Inside main TeleOp loop
+controller.setPID(p, i, d);
+int armPos = armMotor.getCurrentPosition();
+
+// Calculate PID power
+double pid = controller.calculate(armPos, targetPosition);
+
+// Calculate Feedforward (ff is a tuned constant for gravity)
+double ff = Math.cos(Math.toRadians(targetPosition / ticks_in_degree)) * f;
+
+// Apply combined power
+double power = pid + ff;
+armMotor.setPower(power);</code></pre>
+
+<h3>Tuning Tips</h3>
+<p>Always tune Feedforward (F) first to ensure the arm can hold its own weight. Then tune P until the arm reaches the target quickly. If it overshoots and oscillates, increase D to dampen it. Only use I if absolutely necessary.</p>
+</div>
+<div class="art" data-panel="4" hidden>
+<p style="margin: 0 0 6px; font-size: 15px; color: #832A22">Module 05</p>
+<h2 style="margin: 0 0 18px; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; font-weight: 800; font-stretch: 70%; color: #1C2433">Vision &amp; Autonomous</h2>
+<p>Autonomous periods rely heavily on computer vision to read randomized game elements and AprilTags to determine the robot's absolute position on the field.</p>
+<h3>The VisionPortal</h3>
+<p>Introduced recently, the VisionPortal handles camera streams and allows you to attach multiple processors (like AprilTagProcessor and custom OpenCV pipelines) simultaneously.</p>
+<pre><code>AprilTagProcessor aprilTag = new AprilTagProcessor.Builder()
+    .setDrawAxes(true)
+    .setDrawCubeProjection(true)
+    .setDrawTagOutline(true)
+    .build();
+
+VisionPortal visionPortal = new VisionPortal.Builder()
+    .setCamera(hardwareMap.get(WebcamName.class, "Webcam 1"))
+    .addProcessor(aprilTag)
+    .build();</code></pre>
+
+<h3>Reading AprilTags</h3>
+<p>During the <code>init_loop()</code> or the beginning of Auto, you can poll the processor to find detected tags and extract their 3D pose relative to the camera.</p>
+<pre><code>List&lt;AprilTagDetection&gt; currentDetections = aprilTag.getDetections();
+
+for (AprilTagDetection detection : currentDetections) {
+    if (detection.metadata != null) {
+        telemetry.addLine(String.format("Found Tag %s", detection.metadata.name));
+        telemetry.addLine(String.format("XYZ %6.1f %6.1f %6.1f  (inch)", 
+            detection.ftcPose.x, detection.ftcPose.y, detection.ftcPose.z));
+        telemetry.addLine(String.format("PRY %6.1f %6.1f %6.1f  (deg)", 
+            detection.ftcPose.pitch, detection.ftcPose.roll, detection.ftcPose.yaw));
+    }
+}
+telemetry.update();</code></pre>
+
+<h3>State Machines</h3>
+<p>To string actions together in autonomous without using blocking <code>sleep()</code> calls, we use Enums and <code>switch</code> statements to create a Finite State Machine (FSM).</p>
+<pre><code>enum AutoState {
+    DRIVE_TO_SCORE,
+    SCORE,
+    PARK,
+    IDLE
+}
+
+AutoState currentState = AutoState.DRIVE_TO_SCORE;
+
+// Inside while(opModeIsActive())
+switch (currentState) {
+    case DRIVE_TO_SCORE:
+        if (!drive.isBusy()) {
+            arm.setTarget(1000);
+            currentState = AutoState.SCORE;
+        }
+        break;
+    case SCORE:
+        if (arm.isAtTarget()) {
+            intake.outtake();
+            currentState = AutoState.PARK;
+        }
+        break;
+    case PARK:
+        // ...
+        break;
+    case IDLE:
+        break;
+}</code></pre>
+
+</div>
+</article>
+</div>
+<div class="grp">
+<div>
+<h2 class="gh">Official docs</h2>
+<ul class="gl">
+<li><a class="gi" href="https://ftc-docs.firstinspires.org/en/latest/programming_resources/index.html"><span class="gt">FTC Programming Resources</span><span class="gd">ftc-docs.firstinspires.org</span></a></li>
+<li><a class="gi" href="https://ftc-docs.firstinspires.org/en/latest/programming_resources/blocks/Blocks-Tutorial.html"><span class="gt">Blocks Programming Tutorial</span><span class="gd">ftc-docs.firstinspires.org</span></a></li>
+<li><a class="gi" href="https://ftc-docs.firstinspires.org/en/latest/programming_resources/onbot_java/OnBot-Java-Tutorial.html"><span class="gt">OnBot Java Tutorial</span><span class="gd">ftc-docs.firstinspires.org</span></a></li>
+<li><a class="gi" href="https://ftc-docs.firstinspires.org/en/latest/programming_resources/android_studio_java/Android-Studio-Tutorial.html"><span class="gt">Android Studio Java Tutorial</span><span class="gd">ftc-docs.firstinspires.org</span></a></li>
+<li><a class="gi" href="https://ftc-docs.firstinspires.org/en/latest/hardware_and_software_configuration/index.html"><span class="gt">Hardware and Software Configuration</span><span class="gd">ftc-docs.firstinspires.org</span></a></li>
+<li><a class="gi" href="https://ftc-docs.firstinspires.org/en/latest/hardware_and_software_configuration/configuring/index.html"><span class="gt">Getting Started with Robot Configuration</span><span class="gd">ftc-docs.firstinspires.org</span></a></li>
+</ul>
+</div>
+<div>
+<h2 class="gh">FTC SDK</h2>
+<ul class="gl">
+<li><a class="gi" href="https://github.com/FIRST-Tech-Challenge/FtcRobotController"><span class="gt">Official FTC SDK GitHub Repository</span><span class="gd">github.com</span></a></li>
+<li><a class="gi" href="https://github.com/FIRST-Tech-Challenge/FtcRobotController/releases"><span class="gt">FTC SDK Releases</span><span class="gd">github.com</span></a></li>
+<li><a class="gi" href="https://javadoc.io/doc/org.firstinspires.ftc"><span class="gt">FTC SDK Javadoc</span><span class="gd">javadoc.io</span></a></li>
+<li><a class="gi" href="https://github.com/FIRST-Tech-Challenge"><span class="gt">FIRST Tech Challenge GitHub Organization</span><span class="gd">github.com</span></a></li>
+</ul>
+</div>
+<div>
+<h2 class="gh">Vision</h2>
+<ul class="gl">
+<li><a class="gi" href="https://ftc-docs.firstinspires.org/en/latest/apriltag/vision_portal/visionportal_overview/visionportal-overview.html"><span class="gt">VisionPortal Overview</span><span class="gd">ftc-docs.firstinspires.org</span></a></li>
+<li><a class="gi" href="https://ftc-docs.firstinspires.org/en/latest/apriltag/vision_portal/apriltag_intro/apriltag-intro.html"><span class="gt">AprilTag Introduction</span><span class="gd">ftc-docs.firstinspires.org</span></a></li>
+<li><a class="gi" href="https://ftc-docs.firstinspires.org/en/latest/apriltag/vision_portal/apriltag_advanced_use/apriltag-advanced-use.html"><span class="gt">AprilTag Advanced Use</span><span class="gd">ftc-docs.firstinspires.org</span></a></li>
+<li><a class="gi" href="https://ftc-docs.firstinspires.org/en/latest/hardware_and_software_configuration/configuring/configuring_external_webcam/configuring-external-webcam.html"><span class="gt">External Webcam Configuration</span><span class="gd">ftc-docs.firstinspires.org</span></a></li>
+<li><a class="gi" href="https://github.com/OpenFTC"><span class="gt">OpenFTC GitHub Organization</span><span class="gd">github.com</span></a></li>
+<li><a class="gi" href="https://github.com/OpenFTC/EasyOpenCV"><span class="gt">EasyOpenCV</span><span class="gd">github.com</span></a></li>
+</ul>
+</div>
+<div>
+<h2 class="gh">Libraries</h2>
+<ul class="gl">
+<li><a class="gi" href="https://docs.ftclib.org/ftclib/"><span class="gt">FTCLib Documentation</span><span class="gd">docs.ftclib.org</span></a></li>
+<li><a class="gi" href="https://github.com/FTCLib/FTCLib"><span class="gt">FTCLib GitHub</span><span class="gd">github.com</span></a></li>
+<li><a class="gi" href="https://learnroadrunner.com/"><span class="gt">Road Runner</span><span class="gd">learnroadrunner.com</span></a></li>
+<li><a class="gi" href="https://github.com/acmerobotics/road-runner"><span class="gt">Road Runner GitHub</span><span class="gd">github.com</span></a></li>
+<li><a class="gi" href="https://github.com/acmerobotics/MeepMeep"><span class="gt">MeepMeep</span><span class="gd">github.com</span></a></li>
+<li><a class="gi" href="https://pedropathing.com/"><span class="gt">Pedro Pathing</span><span class="gd">pedropathing.com</span></a></li>
+<li><a class="gi" href="https://github.com/Pedro-Pathing"><span class="gt">Pedro Pathing GitHub</span><span class="gd">github.com</span></a></li>
+</ul>
+</div>
+<div>
+<h2 class="gh">Match data</h2>
+<ul class="gl">
+<li><a class="gi" href="https://ftcscout.org/"><span class="gt">FTCScout</span><span class="gd">ftcscout.org</span></a></li>
+<li><a class="gi" href="https://github.com/FTCScout"><span class="gt">FTCScout GitHub</span><span class="gd">github.com</span></a></li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+
+<footer id="contact" class="foot" style="background: #6E231D; color: #EDCFC8">
+<div style="max-width: 1240px; margin: 0 auto; padding: 64px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px 64px">
+<div style="flex: 1.4 1 300px; min-width: 0">
+<img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height: 40px; width: auto; display: block; margin-bottom: 20px">
+<p style="margin: 0 0 14px; max-width: 26em; font-size: 15px; line-height: 1.65">A student-led FTC robotics team that believes in the power of thinking and creating.</p>
+<p style="margin: 0; font-size: 22px; font-weight: 700; font-style: italic; font-stretch: 80%; color: #F6E9E4">"I think, therefore I can."</p>
+</div>
+<nav aria-label="Quick links" style="flex: 0 1 200px; font-size: 15px; line-height: 2">
+<h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 700; color: #F6E9E4">Quick links</h2>
+<a href="team.html" style="display: block">Team</a>
+<a href="index.html#robots" style="display: block">Our Robots</a>
+<a href="portfolio.html" style="display: block">Portfolio</a>
+<a href="/lms" style="display: block">Learn</a>
+<a href="resources.html" style="display: block">Resources</a>
+<a href="support.html" style="display: block">Support Us</a>
+<a href="#" style="display: block">Join Us</a>
+<a href="contact.html" style="display: block">Contact Us</a>
+</nav>
+<div style="flex: 1 1 260px; min-width: 0; font-size: 15px; line-height: 1.7">
+<h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 700; color: #F6E9E4">Contact</h2>
+<p style="margin: 0 0 12px">ODTÜ Geliştirme Vakfı Ankara Okulları<br>Üniversiteler, İhsan Doğramacı Blv No:5,<br>06800 Çankaya/Ankara</p>
+<p style="margin: 0"><a href="mailto:cartesian25153@gmail.com">cartesian25153@gmail.com</a><br><a href="https://instagram.com/cartesian25153">@cartesian25153</a></p>
+</div>
+</div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 20px 32px 32px; border-top: 1px solid #8A3A32; font-size: 14px; color: #E2B9B1">© 2026 Cartesian Robotics #25153. All rights reserved.</div>
+</footer>
+
+</div>
+<script>
+document.querySelectorAll('[data-mod]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var m = b.getAttribute('data-mod');
+    document.querySelectorAll('[data-mod]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== m; });
+  });
+});
+</script>
+</body>
+</html>
