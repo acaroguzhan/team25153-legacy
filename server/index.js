@@ -26,6 +26,7 @@ import {
   deletePost,
 } from './store.js'
 import { registerSeoRoutes, seoFallback } from './seo.js'
+import { registerDescartes } from './descartes.js'
 import {
   ensureAdmin,
   login,
@@ -49,6 +50,7 @@ await ensureAdmin()
 const app = express()
 app.use(cors())
 app.use(express.json({ limit: '5mb' }))
+registerDescartes(app)
 
 const api = express.Router()
 
