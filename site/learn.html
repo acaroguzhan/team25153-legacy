@@ -127,7 +127,11 @@ document.getElementById('lms-form').addEventListener('submit', function (e) {
     body: new URLSearchParams({ username: u, password: p, service: 'moodle_mobile_app' }).toString()
   }).then(function (r) { return r.json(); }).then(function (d) {
     if (d.error || !d.token) throw new Error(d.errorcode === 'invalidlogin' ? 'bad' : 'fail');
-    return fetch('/moodle-api/webservice/rest/server.php?' + new URLSearchParams({ wstoken: d.token, wsfunction: 'core_webservice_get_site_info', moodlewsrestformat: 'json' }))
+    return fetch('/moodle-api/webservice/rest/server.php', {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ wstoken: d.token, wsfunction: 'core_webservice_get_site_info', moodlewsrestformat: 'json' }).toString()
+    })
       .then(function (r) { return r.json(); }).then(function (info) {
         localStorage.setItem('lms_session', JSON.stringify({ token: d.token, username: info.username, fullname: info.fullname, userId: info.userid }));
         location.href = '/lms';
