@@ -11,8 +11,15 @@ import { DESCARTES_SYSTEM_PROMPT } from '../src/components/descartes/ftcKnowledg
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const MANUAL_FILE = path.join(__dirname, '..', 'src', 'components', 'descartes', 'manual-index.json')
-// The old default (nex-agi/nex-n2.5-mini:free) was removed from OpenRouter.
-const MODEL = process.env.DESCARTES_MODEL || 'google/gemma-4-31b-it:free'
+// Free OpenRouter models come and go and get rate-limited upstream, so try a
+// chain in order and use the first that answers. (The old default,
+// nex-agi/nex-n2.5-mini:free, was removed.) DESCARTES_MODEL, if set, goes first.
+const MODELS = [
+  process.env.DESCARTES_MODEL,
+  'google/gemma-4-31b-it:free',
+  'baidu/ernie-5.5-flash-preview:free',
+  'openrouter/free',
+].filter(Boolean)
 
 const MAX_MESSAGES = 20
 const MAX_CHARS = 2000
@@ -100,37 +107,39 @@ export function registerDescartes(app) {
       return res.status(429).json({ error: 'Too many questions for now. Please try again in a few minutes.' })
     }
 
-    try {
-      const upstream = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${key}`,
-          'HTTP-Referer': 'https://team25153.com',
-          'X-Title': 'Descartes FTC',
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          model: MODEL,
-          messages: [
-            { role: 'system', content: DESCARTES_SYSTEM_PROMPT + getManualContext() },
-            ...input.map((m) => ({ role: m.role, content: m.content })),
-          ],
-          temperature: 0.5,
-          max_tokens: 2048,
-        }),
-        signal: AbortSignal.timeout(60_000),
-      })
-      if (!upstream.ok) {
-        console.error('descartes: upstream status', upstream.status)
-        return res.status(502).json({ error: 'The assistant is unavailable right now. Please try again.' })
+    const messages = [
+      { role: 'system', content: DESCARTES_SYSTEM_PROMPT + getManualContext() },
+      ...input.map((m) => ({ role: m.role, content: m.content })),
+    ]
+
+    for (const model of MODELS) {
+      try {
+        const upstream = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${key}`,
+            'HTTP-Referer': 'https://team25153.com',
+            'X-Title': 'Descartes FTC',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ model, messages, temperature: 0.5, max_tokens: 2048 }),
+          signal: AbortSignal.timeout(45_000),
+        })
+        if (!upstream.ok) {
+          console.error('descartes:', model, 'upstream status', upstream.status)
+          continue
+        }
+        const data = await upstream.json()
+        const reply = cleanReply(data?.choices?.[0]?.message?.content)
+        if (!reply) {
+          console.error('descartes:', model, 'empty reply')
+          continue
+        }
+        return res.json({ reply })
+      } catch (e) {
+        console.error('descartes:', model, 'request failed:', e?.name || 'error')
       }
-      const data = await upstream.json()
-      const reply = cleanReply(data?.choices?.[0]?.message?.content)
-      if (!reply) return res.status(502).json({ error: 'The assistant gave no answer. Please try again.' })
-      res.json({ reply })
-    } catch (e) {
-      console.error('descartes: request failed:', e?.name || 'error')
-      res.status(502).json({ error: 'The assistant is unavailable right now. Please try again.' })
     }
+    res.status(502).json({ error: 'The assistant is unavailable right now. Please try again.' })
   })
 }
