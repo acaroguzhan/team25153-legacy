@@ -11,7 +11,8 @@ import { DESCARTES_SYSTEM_PROMPT } from '../src/components/descartes/ftcKnowledg
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const MANUAL_FILE = path.join(__dirname, '..', 'src', 'components', 'descartes', 'manual-index.json')
-const MODEL = 'nex-agi/nex-n2.5-mini:free'
+// The old default (nex-agi/nex-n2.5-mini:free) was removed from OpenRouter.
+const MODEL = process.env.DESCARTES_MODEL || 'google/gemma-4-31b-it:free'
 
 const MAX_MESSAGES = 20
 const MAX_CHARS = 2000
