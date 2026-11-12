@@ -51,8 +51,7 @@ export default function Sponsorship() {
           <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
             <a
               href={prospectusUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              download="Cartesian-Sponsorship-Prospectus.pdf"
               className="btn-primary text-xs tracking-widest"
             >
               <FileText size={16} aria-hidden="true" />
