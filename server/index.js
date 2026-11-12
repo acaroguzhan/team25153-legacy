@@ -27,6 +27,7 @@ import {
 } from './store.js'
 import { registerSeoRoutes, seoFallback } from './seo.js'
 import { registerDescartes } from './descartes.js'
+import { analyticsMiddleware, registerAnalytics } from './analytics.js'
 import {
   ensureAdmin,
   login,
@@ -51,6 +52,8 @@ const app = express()
 app.use(cors())
 app.use(express.json({ limit: '5mb' }))
 registerDescartes(app)
+app.use(analyticsMiddleware)
+registerAnalytics(app)
 
 const api = express.Router()
 
