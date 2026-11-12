@@ -136,7 +136,7 @@ export default function Home() {
                   <PodcastButton />
                 </StaggerItem>
 
-                {/* Robot roster — Bio Buzz (next season) leads, then reverse-chronological by season */}
+                {/* Robot roster — Hornet (next season) leads, then reverse-chronological by season */}
                 <StaggerItem className="mt-12 border border-crimson/15 rounded-xl overflow-hidden grid grid-cols-4 bg-white shadow-sm">
                   <ComingSoonRobotCard />
                   {robots.map((r) => (

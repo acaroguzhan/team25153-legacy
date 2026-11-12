@@ -47,7 +47,7 @@ export default function ComingSoonRobotCard() {
           2026 – 27
         </span>
         <h3 className="font-['Rajdhani',sans-serif] text-lg sm:text-3xl md:text-4xl font-extrabold text-crimson leading-none tracking-tight">
-          BIOBUZZ
+          Hornet
         </h3>
 
         <div className="flex items-start gap-1.5 sm:gap-2 mt-1.5">
