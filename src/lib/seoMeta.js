@@ -65,51 +65,158 @@ function absolute(url) {
 // ── Static routes ──────────────────────────────────────────────────────────
 // Written to read naturally while carrying the terms people actually search:
 // robot names, award names, season names, and the team's city.
-const STATIC = {
+// `file` = served from site/ (the static UI) with these tags injected by
+// server/seo.js; `parent` = breadcrumb parent; `sitemap` = priority.
+// Titles over ~37 chars are used as-is (no brand suffix, see titleFor).
+export const STATIC = {
   '/': {
-    // No title here: titleFor()'s no-argument branch already renders the bare
-    // "Cartesian Robotics #25153" — passing that same string through would
-    // hit the OTHER branch and append " | Cartesian Robotics #25153" again.
-    title: null,
-    description: DEFAULT_DESC,
+    file: 'index.html',
+    sitemap: '1.0',
+    title: 'Cartesian Robotics #25153 — FTC Robotics Team in Ankara',
+    description:
+      'Cartesian Robotics is FTC team #25153 from Ankara, Türkiye: 25+ students, Inspire Award winners and Sustain Award winners at the FIRST World Championship.',
   },
   '/awards': {
-    title: 'Awards & Team',
+    file: 'team.html',
+    sitemap: '0.9',
+    title: 'FTC Awards & Team',
     description:
-      'Awards won by FTC team #25153: the Sustain Award at the FIRST World Championship Franklin Division, Inspire Awards at Piri Reis Regional and the Türkiye Championship, plus Think, Control, Design and Innovate Awards.',
+      'FTC team #25153 awards: Sustain Award at the FIRST World Championship, Inspire Awards at Piri Reis Regional and Türkiye Championship, plus Think and Design.',
+  },
+  '/portfolio': {
+    file: 'portfolio.html',
+    sitemap: '0.8',
+    title: 'FTC Engineering Portfolios',
+    description:
+      'Read our FTC engineering portfolios: AGE (DECODE, Cerberon), DIVE (INTO THE DEEP, Hilda) and SHOW (CENTERSTAGE) — design process, CAD, code and outreach.',
+  },
+  '/portfolio-age': {
+    file: 'portfolio-age.html',
+    parent: '/portfolio',
+    sitemap: '0.7',
+    title: 'AGE – DECODE Engineering Portfolio',
+    description:
+      'AGE, our FTC DECODE 2025–26 engineering portfolio for Cerberon: modular chassis, intake design, autonomous path planning and the road to Worlds.',
+  },
+  '/portfolio-dive': {
+    file: 'portfolio-dive.html',
+    parent: '/portfolio',
+    sitemap: '0.7',
+    title: 'DIVE – INTO THE DEEP Portfolio',
+    description:
+      'DIVE, our FTC INTO THE DEEP 2024–25 engineering portfolio for Hilda: submersible intake arm, iterative prototyping from cardboard to carbon fiber.',
+  },
+  '/portfolio-show': {
+    file: 'portfolio-show.html',
+    parent: '/portfolio',
+    sitemap: '0.6',
+    title: 'SHOW – CENTERSTAGE Portfolio',
+    description:
+      'SHOW, our FTC CENTERSTAGE 2023–24 engineering portfolio: robot design, programming and outreach from Cartesian Robotics #25153.',
   },
   '/resources': {
+    file: 'resources.html',
+    sitemap: '0.9',
     title: 'FTC Resources & Guides',
     description:
-      'Free FTC resources from team #25153: game analysis and strategy guides, the Java FTC SDK software stack, Onshape CAD tutorials, and a curated engineering library.',
+      'Free FTC resources: official manuals and judging guides, a five-module Java programming course, Onshape CAD guides, parts suppliers and scouting sites.',
   },
-  // '/blog' intentionally omitted — the route is unwired for now (see
-  // App.jsx). Leaving a STATIC entry here would make the server report it
-  // as a real, indexable 200 page even though the client renders NotFound.
-  '/sponsorship': {
-    title: 'Sponsor Our Team',
+  '/resources-buzzing-into-ftc': {
+    file: 'resources-buzzing-into-ftc.html',
+    parent: '/resources',
+    sitemap: '0.8',
+    title: 'FTC Manuals, Rules & Judging Guide',
     description:
-      'Partner with Cartesian Robotics #25153. Sponsorship tiers, benefits and budget breakdown for our FTC and FRC seasons — plus in-kind technical partnerships.',
+      'Every official FTC document in one place: the competition manual, archived game manuals, inspection checklists, judging and awards guides, scoring tools.',
+  },
+  '/resources-software': {
+    file: 'resources-software.html',
+    parent: '/resources',
+    sitemap: '0.8',
+    title: 'FTC Programming Course (Java)',
+    description:
+      'Free FTC Java programming course: SDK setup, hardware mapping, drivetrain kinematics, PID, vision and autonomous, plus FTCLib, Road Runner, Pedro Pathing.',
+  },
+  '/resources-cad': {
+    file: 'resources-cad.html',
+    parent: '/resources',
+    sitemap: '0.8',
+    title: 'FTC CAD & Onshape Design Guide',
+    description:
+      'How we design FTC robots in Onshape: Game Manual 0, drivetrains, odometry, linear motion, field CAD, parts suppliers (goBILDA, REV) and wiring docs.',
+  },
+  '/resources-library': {
+    file: 'resources-library.html',
+    parent: '/resources',
+    sitemap: '0.6',
+    title: 'FTC Forums, Stats & Scouting Sites',
+    description:
+      'The FTC community forums and statistics sites we use for questions and scouting: r/FTC, Chief Delphi, FTC Secrets, The Orange Alliance and more.',
+  },
+  '/support': {
+    file: 'support.html',
+    sitemap: '0.7',
+    title: 'Sponsor an FTC Team',
+    description:
+      'Sponsor Cartesian Robotics #25153, an FTC robotics team from Ankara. Sponsorship tiers from $500, benefits, and how your support funds our season.',
   },
   '/contact': {
+    file: 'contact.html',
+    sitemap: '0.5',
     title: 'Contact Us',
-    description: `Get in touch with Cartesian Robotics #25153, an FTC and FRC robotics team based in ${SITE.locality}, ${SITE.country}.`,
+    description: `Contact Cartesian Robotics #25153, an FTC robotics team at ODTÜ Geliştirme Vakfı Ankara Okulları, ${SITE.locality}, ${SITE.country}.`,
   },
+  '/podcast': {
+    file: 'podcast.html',
+    sitemap: '0.6',
+    title: 'BIOBUZZ FTC Podcast',
+    description:
+      'The BIOBUZZ season podcast from FTC team #25153: the 2026–27 game, our strategy and what it is like building an FTC robot this year.',
+  },
+  '/learn': {
+    file: 'learn.html',
+    sitemap: '0.5',
+    title: 'FTC Learning Center',
+    description:
+      'Sign in to the Cartesian Robotics Learning Center: FTC courses on robot programming, CAD and engineering for our members and students.',
+  },
+  '/ask-descartes': {
+    file: 'ask-descartes.html',
+    sitemap: '0.7',
+    title: 'Ask Descartes — FTC Rules Chatbot',
+    description:
+      'Ask Descartes, a free AI chatbot for FTC rules: BIOBUZZ competition manual questions answered with page citations, plus design process and event help.',
+  },
+  '/privacy': {
+    file: 'privacy.html',
+    sitemap: '0.2',
+    title: 'Privacy & Cookie Policy',
+    description:
+      'How Cartesian Robotics #25153 handles personal data and cookies on team25153.com, including our KVKK disclosure (Aydınlatma Metni) in Turkish.',
+  },
+  '/stats': { file: 'stats.html', noindex: true, title: 'Site traffic', description: '' },
+  // React pages (no `file`)
   '/join': {
+    sitemap: '0.6',
     title: 'Join the Team',
     description:
       'Apply to join Cartesian Robotics #25153. We welcome students interested in engineering, programming, CAD, strategy and outreach.',
   },
-  '/lms': {
-    title: 'Learn — FTC Courses',
-    description:
-      'Our learning platform: structured FTC courses covering robot programming, CAD and engineering fundamentals, taught by team #25153.',
-  },
-  '/podcast': {
-    title: 'BioBuzz Podcast',
-    description:
-      "Listen to Cartesian Robotics #25153's BioBuzz season podcast — the game, our strategy and what it's like building for FTC this year.",
-  },
+  // The LMS app sits behind a login; /learn is its public entry point.
+  '/lms': { noindex: true, title: 'Learning Center', description: '' },
+}
+
+// Old React URLs that now have a static equivalent (301 in server/seo.js).
+export const MOVED = {
+  '/sponsorship': '/support',
+  '/team': '/awards',
+  '/portfolio/age': '/portfolio-age',
+  '/portfolio/dive': '/portfolio-dive',
+  '/portfolio/show': '/portfolio-show',
+  '/resources/decoding-ftc': '/resources-buzzing-into-ftc',
+  '/resources/software': '/resources-software',
+  '/resources/cad': '/resources-cad',
+  '/resources/library': '/resources-library',
 }
 
 // ── Dynamic route resolvers ────────────────────────────────────────────────
@@ -221,9 +328,14 @@ function organizationJsonLd(content) {
     foundingDate: SITE.founded,
     sport: 'Robotics',
     memberOf: { '@type': 'Organization', name: 'FIRST Tech Challenge', url: 'https://www.firstinspires.org/robotics/ftc' },
+    email: 'cartesian25153@gmail.com',
+    sameAs: ['https://instagram.com/cartesian25153'],
     address: {
       '@type': 'PostalAddress',
-      addressLocality: SITE.locality,
+      name: 'ODTÜ Geliştirme Vakfı Ankara Okulları',
+      streetAddress: 'Üniversiteler, İhsan Doğramacı Blv No:5',
+      postalCode: '06800',
+      addressLocality: 'Çankaya, ' + SITE.locality,
       addressCountry: 'TR',
     },
     ...(awards.length ? { award: awards } : {}),
@@ -232,8 +344,14 @@ function organizationJsonLd(content) {
 
 function breadcrumbJsonLd(pathname, title) {
   if (pathname === '/') return null
-  const parts = pathname.split('/').filter(Boolean)
   const items = [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE.origin }]
+  const parent = STATIC[pathname]?.parent
+  if (parent) {
+    items.push({ '@type': 'ListItem', position: 2, name: STATIC[parent].title, item: SITE.origin + parent })
+    items.push({ '@type': 'ListItem', position: 3, name: title, item: SITE.origin + pathname })
+    return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items }
+  }
+  const parts = pathname.split('/').filter(Boolean)
   let acc = ''
   parts.forEach((part, i) => {
     acc += '/' + part
@@ -256,7 +374,7 @@ export function buildMeta(pathname, content = {}) {
   const path = pathname.replace(/\/+$/, '') || '/'
 
   let meta = STATIC[path] || null
-  let noindex = false
+  let noindex = !!meta?.noindex
 
   if (!meta) {
     const [, section, slug] = path.split('/')
@@ -290,6 +408,16 @@ export function buildMeta(pathname, content = {}) {
   const canonical = SITE.origin + (path === '/' ? '/' : path)
 
   const jsonLd = [organizationJsonLd(content), ...(meta.jsonLd || [])]
+  if (path === '/') {
+    jsonLd.push({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: `${SITE.name} #${SITE.team}`,
+      alternateName: ['Cartesian Robotics', `FTC Team ${SITE.team}`],
+      url: SITE.origin + '/',
+      inLanguage: 'en',
+    })
+  }
   const crumbs = breadcrumbJsonLd(path, meta.title)
   if (crumbs) jsonLd.push(crumbs)
 
@@ -311,24 +439,12 @@ export function buildMeta(pathname, content = {}) {
  * App.jsx — so the sitemap never advertises a URL that 404s.)
  */
 export function sitemapEntries(content = {}) {
-  const entries = [
-    { path: '/', priority: '1.0', changefreq: 'weekly' },
-    { path: '/awards', priority: '0.9', changefreq: 'monthly' },
-    { path: '/resources', priority: '0.8', changefreq: 'monthly' },
-    { path: '/sponsorship', priority: '0.7', changefreq: 'monthly' },
-    { path: '/join', priority: '0.6', changefreq: 'monthly' },
-    { path: '/contact', priority: '0.6', changefreq: 'yearly' },
-    { path: '/lms', priority: '0.6', changefreq: 'monthly' },
-    { path: '/podcast', priority: '0.5', changefreq: 'monthly' },
-  ]
+  const entries = Object.entries(STATIC)
+    .filter(([, m]) => m.sitemap && !m.noindex)
+    .map(([path, m]) => ({ path, priority: m.sitemap, changefreq: path === '/' ? 'weekly' : 'monthly' }))
   for (const r of content?.robots?.robots || []) {
-    entries.push({ path: `/robots/${r.slug}`, priority: '0.9', changefreq: 'monthly' })
+    entries.push({ path: `/robots/${r.slug}`, priority: '0.8', changefreq: 'monthly' })
   }
-  for (const p of content?.portfolios?.portfolios || []) {
-    entries.push({ path: `/portfolio/${p.slug}`, priority: '0.8', changefreq: 'monthly' })
-  }
-  for (const r of content?.resources?.resources || []) {
-    entries.push({ path: `/resources/${r.slug}`, priority: '0.7', changefreq: 'monthly' })
-  }
+  // /portfolio/:slug and /resources/:slug 301 to the static pages (MOVED).
   return entries
 }
