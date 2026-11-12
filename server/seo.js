@@ -10,7 +10,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import { getAllContent } from './store.js'
-import { buildMeta, sitemapEntries, SITE } from '../src/lib/seoMeta.js'
+import { buildMeta, sitemapEntries, SITE, STATIC, MOVED } from '../src/lib/seoMeta.js'
 
 // Content is CMS-editable, so treat every interpolated value as untrusted and
 // escape it before it lands in an HTML attribute.
@@ -61,7 +61,14 @@ export function registerSeoRoutes(app) {
   // /team renders as a client-side <Navigate> to /awards. Answering with a real
   // 301 here means crawlers follow it and pass link equity to /awards, which a
   // JS redirect does not.
-  app.get('/team', (_req, res) => res.redirect(301, '/awards'))
+  // Old React URLs → their static replacements, and /page.html → /page, so
+  // every page has exactly one URL.
+  for (const [from, to] of Object.entries(MOVED)) app.get(from, (_req, res) => res.redirect(301, to))
+  app.get(/^\/([a-z0-9-]+)\.html$/, (req, res, next) => {
+    const name = req.params[0]
+    const target = name === 'index' ? '/' : name === 'team' ? '/awards' : '/' + name
+    STATIC[target]?.file ? res.redirect(301, target) : next()
+  })
 
   app.get('/robots.txt', (_req, res) => {
     res.type('text/plain').send(
@@ -72,7 +79,12 @@ export function registerSeoRoutes(app) {
         '# Admin surfaces hold no public content',
         'Disallow: /admin',
         'Disallow: /cms',
+        'Disallow: /ozi',
+        'Disallow: /stats',
         'Disallow: /api/',
+        'Disallow: /moodle-api/',
+        '# Copy of the official FIRST manual used by the chatbot; the original lives on firstinspires.org',
+        'Disallow: /descartes/',
         '',
         `Sitemap: ${SITE.origin}/sitemap.xml`,
         '',
@@ -148,8 +160,39 @@ export function seoFallback(DIST) {
   }
 }
 
+/**
+ * Serves the static UI pages (site/*.html) at their clean URLs with the same
+ * per-page tags the React routes get (title, description, canonical, OG,
+ * JSON-LD). The page's own <title>/description are replaced, so the HTML files
+ * stay hand-editable while SEO lives in one place (src/lib/seoMeta.js).
+ */
+export function staticPages(SITE_DIR) {
+  return async function serveStaticPage(req, res, next) {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return next()
+    const p = req.path.replace(/\/+$/, '') || '/'
+    const file = STATIC[p]?.file
+    if (!file) return next()
+    let html
+    try {
+      html = await fs.promises.readFile(path.join(SITE_DIR, file), 'utf8')
+    } catch {
+      return next()
+    }
+    try {
+      const tags = renderTags(buildMeta(p, await getAllContent()))
+      html = html
+        .replace(/<title>[\s\S]*?<\/title>\s*/i, '')
+        .replace(/<meta\s+name="(?:description|robots)"[^>]*>\s*/gi, '')
+        .replace(/<\/head>/i, `    ${tags}\n    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />\n</head>`)
+    } catch (e) {
+      console.error('SEO injection failed for static page:', e)
+    }
+    res.set('Cache-Control', 'no-cache').type('html').send(html)
+  }
+}
+
 // Admin surfaces are deliberately noindex but are perfectly valid pages, so
 // they must not be reported as 404.
 function isKnownNoindex(pathname) {
-  return /^\/(admin|cms|ozi|flipbook)(\/|$)/.test(pathname)
+  return /^\/(admin|cms|ozi|flipbook|lms)(\/|$)/.test(pathname)
 }

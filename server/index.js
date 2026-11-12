@@ -25,7 +25,7 @@ import {
   savePost,
   deletePost,
 } from './store.js'
-import { registerSeoRoutes, seoFallback } from './seo.js'
+import { registerSeoRoutes, seoFallback, staticPages } from './seo.js'
 import { registerDescartes } from './descartes.js'
 import { analyticsMiddleware, registerAnalytics } from './analytics.js'
 import {
@@ -455,10 +455,9 @@ if (fs.existsSync(DIST)) {
   // /lms, /join, /flipbook/*, /robots/*, ...) still falls through to dist/.
   const SITE_DIR = path.join(ROOT, 'site')
   if (fs.existsSync(SITE_DIR)) {
-    // Old React URLs that now live at a different path in the new UI.
-    // (seo.js already 301s /team -> /awards, so /awards serves the team page.)
-    app.get('/awards', (_req, res) => res.sendFile(path.join(SITE_DIR, 'team.html')))
-    app.get('/sponsorship', (_req, res) => res.redirect(301, '/support'))
+    // Pages listed in seoMeta STATIC (incl. /awards -> team.html) get their
+    // SEO tags injected; old URLs 301 in seo.js. Assets fall through below.
+    app.use(staticPages(SITE_DIR))
     app.use(express.static(SITE_DIR, {
       extensions: ['html'],
       setHeaders(res, filePath) {

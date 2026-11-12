@@ -1,0 +1,23 @@
+# Cartesian Robotics #25153
+
+> Student FIRST Tech Challenge (FTC) robotics team from Ankara, Türkiye (ODTÜ Geliştirme Vakfı Ankara Okulları), founded 2022. 25+ students. Sustain Award at the FIRST World Championship (Franklin Division); Inspire Awards at Piri Reis Regional and the Türkiye Championship. Motto: "I think, therefore I can."
+
+## Team
+- [Team & awards](https://team25153.com/awards): every award by season and event
+- [Robots: Cerberon (DECODE 2025–26)](https://team25153.com/robots/cerberon)
+- [Robots: Hilda (INTO THE DEEP 2024–25)](https://team25153.com/robots/hilda)
+- [Robots: X (CENTERSTAGE 2023–24)](https://team25153.com/robots/centerstage)
+- [Engineering portfolios](https://team25153.com/portfolio): AGE (DECODE), DIVE (INTO THE DEEP), SHOW (CENTERSTAGE)
+
+## Free FTC resources
+- [FTC manuals, rules & judging guide](https://team25153.com/resources-buzzing-into-ftc): official competition manual, inspection, judging, awards, scoring
+- [FTC Java programming course](https://team25153.com/resources-software): SDK setup, hardware mapping, drivetrain kinematics, PID, vision, autonomous; FTCLib, Road Runner, Pedro Pathing
+- [FTC CAD & Onshape guide](https://team25153.com/resources-cad): Game Manual 0, drivetrains, odometry, linear motion, suppliers
+- [FTC forums & scouting sites](https://team25153.com/resources-library)
+- [Ask Descartes](https://team25153.com/ask-descartes): AI chatbot that answers FTC rule questions with competition-manual page citations
+- [BIOBUZZ podcast](https://team25153.com/podcast)
+
+## Contact
+- [Contact](https://team25153.com/contact) · cartesian25153@gmail.com · Instagram @cartesian25153
+- [Sponsor the team](https://team25153.com/support)
+- [Join the team](https://team25153.com/join)
