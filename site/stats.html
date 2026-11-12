@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Site trafiği — Cartesian Robotics #25153</title>
+<style>
+:root{color-scheme:light;--bg:#F7F9F7;--card:#fff;--ink:#1C2433;--ink2:#4A5872;--line:#D9E2DC;--brand:#832A22;--s1:#2a78d6;--s2:#eb6834}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;--bg:#121413;--card:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--line:#2e2f2d;--brand:#e2a39b;--s1:#3987e5;--s2:#d95926}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#121413;--card:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--line:#2e2f2d;--brand:#e2a39b;--s1:#3987e5;--s2:#d95926}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Helvetica Neue',Arial,sans-serif;padding-inline:16px}
+main{max-width:1000px;margin:0 auto;padding-block:28px 56px}
+h1{margin:0 0 4px;font-size:26px}h2{margin:0 0 12px;font-size:17px}
+.sub,.note{color:var(--ink2);font-size:14px}.note{margin-top:20px;font-size:12.5px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+button,input{font:inherit}
+.bar button{padding:7px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:6px;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.bar .out{margin-left:auto;border:0;background:none;text-decoration:underline}
+.tiles,.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 20px}
+.k{font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2)}
+.v{font-size:32px;font-weight:700;line-height:1.2}
+.wide{grid-column:1/-1}
+.days{display:flex;align-items:flex-end;gap:2px;height:160px;border-bottom:1px solid var(--line)}
+.days div{flex:1;min-width:2px;background:var(--s1);border-radius:3px 3px 0 0;position:relative}
+.days div i{position:absolute;bottom:0;left:25%;right:25%;background:var(--s2);border-radius:2px 2px 0 0}
+.legend{display:flex;gap:16px;font-size:13.5px;color:var(--ink2);margin-bottom:8px}
+.legend b{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px}
+.row{display:grid;grid-template-columns:minmax(70px,36%) 1fr auto;gap:10px;align-items:center;font-size:14.5px;margin-bottom:8px}
+.row span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row div{height:12px;background:var(--line);border-radius:0 4px 4px 0}
+.row div i{display:block;height:100%;min-width:2px;background:var(--s1);border-radius:0 4px 4px 0}
+.row span:last-child{font-variant-numeric:tabular-nums;color:var(--ink2)}
+.login{max-width:360px;margin:12vh auto 0}
+.login input{display:block;width:100%;height:44px;margin:6px 0 14px;padding:0 12px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.login button{height:44px;padding:0 24px;border:0;border-radius:6px;background:var(--brand);color:#fff;font-weight:600;cursor:pointer}
+.err{color:#d13c3c;font-size:14px;min-height:1.2em}
+.empty{color:var(--ink2);margin:0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+(function () {
+  var app = document.getElementById('app'), range = 30, nf = new Intl.NumberFormat('tr-TR'), regions;
+  try { regions = new Intl.DisplayNames(['tr'], { type: 'region' }); } catch (e) {}
+  var tok = function (t) { try { return t === undefined ? sessionStorage.stats_token : t ? (sessionStorage.stats_token = t) : sessionStorage.removeItem('stats_token'); } catch (e) {} };
+  var el = function (t, c, x) { var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
+  var cname = function (c) { if (c === 'unknown') return 'Bilinmiyor'; if (c === 'other') return 'Diğer'; try { return regions.of(c) || c; } catch (e) { return c; } };
+
+  function login(msg) {
+    app.textContent = '';
+    var f = el('form', 'card login'), u = el('input'), p = el('input'), er = el('p', 'err', msg || ''), b = el('button', null, 'Giriş');
+    u.autocomplete = 'username'; u.placeholder = 'Kullanıcı adı'; u.required = true;
+    p.type = 'password'; p.autocomplete = 'current-password'; p.placeholder = 'Şifre'; p.required = true;
+    [el('h1', null, 'Site trafiği'), u, p, b, er].forEach(function (n) { f.appendChild(n); });
+    f.onsubmit = function (e) {
+      e.preventDefault(); er.textContent = '';
+      fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: u.value, password: p.value }) })
+        .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'Giriş başarısız'); return d; }); })
+        .then(function (d) { tok(d.token); load(); })
+        .catch(function (x) { er.textContent = x.message; });
+    };
+    app.appendChild(f); u.focus();
+  }
+
+  function load() {
+    fetch('/api/analytics?days=' + range, { headers: { Authorization: 'Bearer ' + tok() } })
+      .then(function (r) { if (r.status === 401) { tok(null); login('Oturum doldu, tekrar giriş yap.'); return; } return r.json().then(render); })
+      .catch(function (e) { app.textContent = e.message; });
+  }
+
+  function rows(items, label, total) {
+    var w = el('div');
+    if (!items.length) return el('p', 'empty', 'Henüz veri yok.');
+    items.forEach(function (it) {
+      var r = el('div', 'row'), t = el('div'), i = el('i');
+      i.style.width = Math.max(2, it.value / items[0].value * 100) + '%'; t.appendChild(i);
+      var n = label(it.name); r.title = n + ': ' + nf.format(it.value) + (total ? ' (%' + Math.round(it.value / total * 100) + ')' : '');
+      r.appendChild(el('span', null, n)); r.appendChild(t); r.appendChild(el('span', null, nf.format(it.value)));
+      w.appendChild(r);
+    });
+    return w;
+  }
+  function card(title, body, cls) { var c = el('section', 'card ' + (cls || '')); c.appendChild(el('h2', null, title)); c.appendChild(body); return c; }
+
+  function render(d) {
+    app.textContent = '';
+    app.appendChild(el('h1', null, 'Site trafiği'));
+    app.appendChild(el('p', 'sub', 'team25153.com — sayfa görüntülemeleri ve ziyaretçi ülkeleri'));
+    var bar = el('div', 'bar');
+    [7, 30, 90].forEach(function (n) {
+      var b = el('button', null, 'Son ' + n + ' gün'); b.setAttribute('aria-pressed', n === range);
+      b.onclick = function () { range = n; load(); }; bar.appendChild(b);
+    });
+    var out = el('button', 'out', 'Çıkış'); out.onclick = function () { tok(null); login(); }; bar.appendChild(out);
+    app.appendChild(bar);
+
+    var known = d.countries.filter(function (c) { return c.name !== 'unknown' && c.name !== 'other'; }), tiles = el('div', 'tiles');
+    [['Sayfa görüntüleme', nf.format(d.totals.views)], ['Ziyaretçi (günlük tekil toplamı)', nf.format(d.totals.visitors)],
+     ['Ülke sayısı', nf.format(known.length)], ['En çok gelen ülke', known[0] ? cname(known[0].name) : '—']].forEach(function (t) {
+      var c = el('div', 'card'); c.appendChild(el('div', 'k', t[0])); c.appendChild(el('div', 'v', t[1])); tiles.appendChild(c);
+    });
+    app.appendChild(tiles);
+
+    if (!d.totals.views) {
+      var e = el('div', 'card'); e.style.marginTop = '12px'; e.appendChild(el('p', 'empty', 'Henüz veri yok. Sayaç yeni açıldı; ziyaretler geldikçe burada görünecek.')); app.appendChild(e);
+    } else {
+      var g = el('div', 'grid'), max = Math.max.apply(null, d.series.map(function (s) { return s.views; })) || 1;
+      var chart = el('div'), lg = el('div', 'legend'), days = el('div', 'days'), ends = el('div', 'ends');
+      lg.innerHTML = '<span><b style="background:var(--s1)"></b>Görüntüleme</span><span><b style="background:var(--s2)"></b>Ziyaretçi</span>';
+      d.series.forEach(function (s) {
+        var c = el('div'), v = el('i'); c.style.height = s.views / max * 100 + '%'; v.style.height = s.views ? s.visitors / s.views * 100 + '%' : 0;
+        c.title = s.date + ' — görüntüleme: ' + s.views + ', ziyaretçi: ' + s.visitors; c.appendChild(v); days.appendChild(c);
+      });
+      ends.appendChild(el('span', null, d.series[0].date)); ends.appendChild(el('span', null, d.series[d.series.length - 1].date));
+      chart.appendChild(lg); chart.appendChild(days); chart.appendChild(ends);
+      g.appendChild(card('Günlük trafik', chart, 'wide'));
+      g.appendChild(card('Hangi ülkelerden', rows(d.countries.slice(0, 10), cname, d.totals.views)));
+      g.appendChild(card('En çok bakılan sayfalar', rows(d.pages.slice(0, 10), function (n) { return n; }, d.totals.views)));
+      g.appendChild(card('Yönlendiren siteler', rows(d.referrers, function (n) { return n; }, 0)));
+      var dn = { mobile: 'Telefon', desktop: 'Bilgisayar', tablet: 'Tablet' };
+      g.appendChild(card('Cihaz', rows(d.devices, function (n) { return dn[n] || n; }, d.totals.views)));
+      app.appendChild(g);
+    }
+    app.appendChild(el('p', 'note', 'Ölçüm' + (d.since ? ' ' + d.since + ' tarihinden beri' : ' henüz başlamadı') + '. IP, çerez ve tarayıcı bilgisi saklanmaz; botlar sayılmaz. Ülke verisi: DB-IP.com (CC BY 4.0). Günler İstanbul saatine göre.'));
+  }
+
+  tok() ? load() : login();
+})();
+</script>
+</body>
+</html>
