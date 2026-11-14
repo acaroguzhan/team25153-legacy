@@ -20,6 +20,7 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 .go{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:#832A22;color:#F6E9E4;text-decoration:none;font-weight:600;padding:13px 20px;border-radius:4px}
 .go:hover{background:#6E231D;color:#F6E9E4}
 .ph{color:#4A5872;font-style:italic}
+.starterbot-video{display:block;width:100%;max-height:600px;object-fit:contain;background:#1C2433;border:1px solid #CFDDD6;border-radius:4px}
 </style>
 <link rel="stylesheet" href="/ui-assets/descartes.css">
 <script defer src="/ui-assets/google-analytics.js"></script>
@@ -84,6 +85,29 @@ KABOOM is our team's Starterbot build. Use the resources below to explore its de
 </p>
 
 </div>
+
+<!-- KABOOM video -->
+<section style="margin:0 0 64px">
+  <div style="margin-bottom:20px">
+    <p style="margin:0 0 8px;font-size:15px;font-weight:600;color:#832A22">
+      SEE IT IN ACTION
+    </p>
+    <h2 style="margin:0;font-size:clamp(36px,4vw,56px);line-height:.95;font-weight:800;font-stretch:70%;color:#3C4E6A">
+      Meet KABOOM
+    </h2>
+  </div>
+
+  <video
+    class="starterbot-video"
+    controls
+    playsinline
+    preload="metadata"
+    poster="kaboom.png"
+  >
+    <source src="kaboom.mp4" type="video/mp4">
+    Your browser does not support HTML video.
+  </video>
+</section>
 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px">
 
