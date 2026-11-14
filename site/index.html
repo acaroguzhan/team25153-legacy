@@ -8,14 +8,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&amp;display=swap">
+
 <style>
 body{margin:0;background:#F7F9F7}
-a{color:#3C4E6A}a:hover{color:#832A22}
+a{color:#3C4E6A}
+a:hover{color:#832A22}
 .paper{background-color:#F7F9F7;background-image:linear-gradient(#CFDDD6 1px,transparent 1px),linear-gradient(90deg,#CFDDD6 1px,transparent 1px),linear-gradient(#E4ECE8 1px,transparent 1px),linear-gradient(90deg,#E4ECE8 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
 .plain{background-color:#F7F9F7}
-.navlink{color:#F6E9E4;text-decoration:none}.navlink:hover{color:#FFFFFF;text-decoration:underline}
-.foot a{color:#F6E9E4;text-decoration:none}.foot a:hover{color:#FFFFFF;text-decoration:underline}
+.navlink{color:#F6E9E4;text-decoration:none}
+.navlink:hover{color:#FFFFFF;text-decoration:underline}
+.foot a{color:#F6E9E4;text-decoration:none}
+.foot a:hover{color:#FFFFFF;text-decoration:underline}
 a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
+
 .rc{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 16px 22px;background:rgba(255,255,255,0.5);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);box-shadow:0 0 0 0.5px #CFDDD6;text-decoration:none;color:#1C2433}
 .rc:hover .rn{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .rc:focus-visible{outline:3px solid #3C4E6A;outline-offset:-3px}
@@ -25,40 +30,49 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 .rn{margin:0;font-size:26px;line-height:1;font-weight:800;font-stretch:75%;color:#832A22}
 .rd{display:block;width:20px;height:2px;background:#E2B9B1;margin:10px auto 8px}
 .rg{margin:0;font-size:12px;color:#4A5872}
-</style>
-<link rel="stylesheet" href="/ui-assets/descartes.css">
-<script defer src="/ui-assets/google-analytics.js"></script>
-</head>
 
-<body>
-
-<style>
+/* KABOOM Starterbot popup */
 #kaboom-popup-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(14,46,56,.72);opacity:1;visibility:visible;transition:opacity .2s ease,visibility .2s ease}
 #kaboom-popup-overlay.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
-#kaboom-popup{position:relative;width:min(520px,100%);box-sizing:border-box;padding:42px 34px 34px;border:3px solid #832A22;border-radius:8px;background:#F7F9F7;color:#1C2433;box-shadow:12px 12px 0 #BFE6F2;font-family:'Archivo','Helvetica Neue',Arial,sans-serif;text-align:center}
+#kaboom-popup{position:relative;width:min(560px,100%);box-sizing:border-box;padding:38px 34px 30px;border:3px solid #832A22;border-radius:8px;background:#F7F9F7;color:#1C2433;box-shadow:12px 12px 0 #BFE6F2;font-family:'Archivo','Helvetica Neue',Arial,sans-serif;text-align:center}
 #kaboom-popup .popup-eyebrow{margin:0 0 12px;color:#4A5872;font-size:13px;font-weight:700;letter-spacing:.14em}
-#kaboom-popup h2{margin:0 0 14px;color:#832A22;font-size:clamp(42px,10vw,72px);line-height:.9;font-weight:800;letter-spacing:-.02em}
-#kaboom-popup p{margin:0 auto 24px;max-width:30em;font-size:18px;line-height:1.5;color:#3C4E6A}
+#kaboom-popup h2{margin:0 0 14px;color:#832A22;font-size:clamp(42px,10vw,68px);line-height:.9;font-weight:800;letter-spacing:-.02em}
+#kaboom-popup .popup-image{display:block;width:100%;height:190px;object-fit:contain;margin:0 auto 20px}
+#kaboom-popup p.popup-description{margin:0 auto 24px;max-width:30em;font-size:17px;line-height:1.5;color:#3C4E6A}
 #kaboom-popup-close{position:absolute;top:8px;right:12px;border:0;background:transparent;color:#832A22;cursor:pointer;font-size:32px;line-height:1;padding:4px 8px}
 #kaboom-popup-close:hover{color:#6E231D}
 #kaboom-popup-action{display:inline-block;border:0;border-radius:4px;background:#832A22;color:#F6E9E4;text-decoration:none;cursor:pointer;font:600 16px 'Archivo','Helvetica Neue',Arial,sans-serif;padding:13px 24px;transition:background .2s ease}
 #kaboom-popup-action:hover{background:#6E231D;color:#FFFFFF}
 #kaboom-popup-dismiss{display:block;margin:14px auto 0;border:0;background:transparent;color:#4A5872;cursor:pointer;font:500 14px 'Archivo','Helvetica Neue',Arial,sans-serif;padding:6px 12px}
 #kaboom-popup-dismiss:hover{text-decoration:underline}
-@media (max-width:600px){#kaboom-popup{padding:38px 22px 26px;box-shadow:7px 7px 0 #BFE6F2}#kaboom-popup p{font-size:16px}}
+
+@media(max-width:600px){
+#kaboom-popup{padding:38px 22px 26px;box-shadow:7px 7px 0 #BFE6F2}
+#kaboom-popup .popup-image{height:150px}
+#kaboom-popup p.popup-description{font-size:16px}
+}
 </style>
 
+<link rel="stylesheet" href="/ui-assets/descartes.css">
+<script defer src="/ui-assets/google-analytics.js"></script>
+</head>
+
+<body>
+
+<!-- KABOOM Starterbot promotional popup -->
 <div id="kaboom-popup-overlay" role="presentation">
 <div id="kaboom-popup" role="dialog" aria-modal="true" aria-labelledby="kaboom-popup-title">
 
 <button id="kaboom-popup-close" type="button" aria-label="Close popup">×</button>
 
-<p class="popup-eyebrow">MEET OUR EVERYBOT</p>
+<p class="popup-eyebrow">MEET OUR STARTERBOT</p>
 
 <h2 id="kaboom-popup-title">KABOOM</h2>
 
-<p>
-Meet KABOOM, our Everybot! Explore its CAD design, engineering, and code to discover how we bring our ideas to life.
+<img class="popup-image" src="kaboom.jpeg" alt="Cartesian Robotics KABOOM Starterbot">
+
+<p class="popup-description">
+Meet KABOOM, our Starterbot! Explore its CAD design, engineering, and code to discover how we bring our ideas to life.
 </p>
 
 <a id="kaboom-popup-action" href="/starterbot">
@@ -98,60 +112,84 @@ Maybe later
 })();
 </script>
 
-<div style="font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; color: #1C2433; font-size: 17px; line-height: 1.6">
+<div style="font-family:'Archivo','Helvetica Neue',Arial,sans-serif;color:#1C2433;font-size:17px;line-height:1.6">
 
-<header style="background: #832A22; border-bottom: 1px solid #6E231D">
-<div style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
-<a href="/" aria-label="Cartesian Robotics home" style="display: block; line-height: 0"><img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height: 34px; width: auto"></a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; font-size: 16px">
+<header style="background:#832A22;border-bottom:1px solid #6E231D">
+<div style="max-width:1240px;margin:0 auto;padding:18px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px">
+
+<a href="/" aria-label="Cartesian Robotics home" style="display:block;line-height:0">
+<img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height:34px;width:auto">
+</a>
+
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;font-size:16px">
 <a class="navlink" href="/awards">Team</a>
 <a class="navlink" href="#robots">Our robots</a>
+<a class="navlink" href="/starterbot">KABOOM Starterbot</a>
 <a class="navlink" href="/portfolio">Portfolio</a>
 <a class="navlink" href="/learn">Learn</a>
 <a class="navlink" href="/resources">Resources</a>
 <a class="navlink" href="/podcast">Podcast</a>
 <a class="navlink" href="/support">Support us</a>
 </nav>
+
 </div>
 </header>
 
-<section style="background: #832A22; color: #F6E9E4; overflow: hidden">
-<div style="max-width: 1240px; margin: 0 auto; padding: 64px 32px 0; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px 56px">
-<div style="flex: 1 1 520px; min-width: 0; padding-bottom: 80px">
-<h1 style="margin: 0 0 28px; font-size: clamp(56px, 7.4vw, 112px); line-height: 0.9; font-weight: 800; font-stretch: 70%; letter-spacing: -0.01em; color: #F6E9E4">I think, therefore I can.</h1>
-<p style="margin: 0 0 32px; max-width: 30em; font-size: 20px; line-height: 1.5; color: #EDCFC8">Cartesian Robotics is FTC team #25153: more than 25 students in Ankara who think a problem through, then build the answer.</p>
-<a href="/awards" style="display: inline-block; background: #BFE6F2; color: #0E2E38; text-decoration: none; font-weight: 600; padding: 14px 22px; border-radius: 4px">Meet the team</a>
+<section style="background:#832A22;color:#F6E9E4;overflow:hidden">
+<div style="max-width:1240px;margin:0 auto;padding:64px 32px 0;display:flex;flex-wrap:wrap;align-items:flex-end;gap:32px 56px">
+
+<div style="flex:1 1 520px;min-width:0;padding-bottom:80px">
+<h1 style="margin:0 0 28px;font-size:clamp(56px,7.4vw,112px);line-height:.9;font-weight:800;font-stretch:70%;letter-spacing:-.01em;color:#F6E9E4">I think, therefore I can.</h1>
+<p style="margin:0 0 32px;max-width:30em;font-size:20px;line-height:1.5;color:#EDCFC8">Cartesian Robotics is FTC team #25153: more than 25 students in Ankara who think a problem through, then build the answer.</p>
+<a href="/awards" style="display:inline-block;background:#BFE6F2;color:#0E2E38;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:4px">Meet the team</a>
 </div>
-<div style="flex: 1 1 360px; min-width: 0; display: flex; justify-content: center; align-self: flex-end; position: relative">
-<img src="/ui-assets/descartes-cutout.png" alt="Illustration of René Descartes, the team mascot" style="display: block; width: auto; max-width: 100%; height: clamp(340px, 40vw, 560px); object-fit: contain; object-position: bottom">
-<div style="position: absolute; left: 0; bottom: 40px; background: #F6E9E4; color: #832A22; padding: 10px 16px 8px; border-radius: 2px">
-<p style="margin: 0; font-size: 14px; color: #6E231D">Team</p>
-<p style="margin: 0; font-size: 40px; line-height: 0.95; font-weight: 800; font-stretch: 70%; font-variant-numeric: tabular-nums">#25153</p>
+
+<div style="flex:1 1 360px;min-width:0;display:flex;justify-content:center;align-self:flex-end;position:relative">
+<img src="/ui-assets/descartes-cutout.png" alt="Illustration of René Descartes, the team mascot" style="display:block;width:auto;max-width:100%;height:clamp(340px,40vw,560px);object-fit:contain;object-position:bottom">
+<div style="position:absolute;left:0;bottom:40px;background:#F6E9E4;color:#832A22;padding:10px 16px 8px;border-radius:2px">
+<p style="margin:0;font-size:14px;color:#6E231D">Team</p>
+<p style="margin:0;font-size:40px;line-height:.95;font-weight:800;font-stretch:70%;font-variant-numeric:tabular-nums">#25153</p>
 </div>
 </div>
+
 </div>
 </section>
 
 <main class="paper">
 
-<section id="robots" style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 80px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px 64px">
-<div style="flex: 0 1 260px; min-width: 0; background: #F7F9F7; padding: 4px 0">
-<h2 style="margin: 0 0 10px; font-size: 40px; line-height: 0.95; font-weight: 800; font-stretch: 70%; color: #3C4E6A">Our robots</h2>
-<a href="/portfolio" style="font-size: 15px; font-weight: 600">See our portfolios</a>
+<section id="robots" style="max-width:1240px;margin:0 auto;padding:72px 32px 80px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px 64px">
+
+<div style="flex:0 1 260px;min-width:0;background:#F7F9F7;padding:4px 0">
+<h2 style="margin:0 0 10px;font-size:40px;line-height:.95;font-weight:800;font-stretch:70%;color:#3C4E6A">Our robots</h2>
+<a href="/portfolio" style="font-size:15px;font-weight:600">See our portfolios</a>
 </div>
 
-<div style="flex: 1 1 640px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border: 1px solid #CFDDD6; border-radius: 6px; overflow: hidden">
+<div style="flex:1 1 640px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border:1px solid #CFDDD6;border-radius:6px;overflow:hidden">
 
 <a class="rc" href="#">
-<div class="ri"><span aria-hidden="true" style="font-size: 64px; line-height: 1; font-weight: 800; font-stretch: 75%; color: #E2B9B1">?</span></div>
+<div class="ri">
+<span aria-hidden="true" style="font-size:64px;line-height:1;font-weight:800;font-stretch:75%;color:#E2B9B1">?</span>
+</div>
 <p class="rs">2026 – 27</p>
 <h3 class="rn">Hornet</h3>
 <span class="rd" aria-hidden="true"></span>
 <p class="rg">Coming soon</p>
 </a>
 
+<a class="rc" href="/starterbot">
+<div class="ri">
+<img src="kaboom.jpeg" alt="KABOOM Starterbot">
+</div>
+<p class="rs">STARTERBOT</p>
+<h3 class="rn">Kaboom</h3>
+<span class="rd" aria-hidden="true"></span>
+<p class="rg">FTC STARTERBOT</p>
+</a>
+
 <a class="rc" href="/robots/cerberon">
-<div class="ri"><img src="/ui-assets/cerberon.png" alt="CAD render of robot Cerberon"></div>
+<div class="ri">
+<img src="/ui-assets/cerberon.png" alt="CAD render of robot Cerberon">
+</div>
 <p class="rs">2025 – 26</p>
 <h3 class="rn">Cerberon</h3>
 <span class="rd" aria-hidden="true"></span>
@@ -159,7 +197,9 @@ Maybe later
 </a>
 
 <a class="rc" href="/robots/hilda">
-<div class="ri"><img src="/ui-assets/hilda.png" alt="CAD render of robot Hilda"></div>
+<div class="ri">
+<img src="/ui-assets/hilda.png" alt="CAD render of robot Hilda">
+</div>
 <p class="rs">2024 – 25</p>
 <h3 class="rn">Hilda</h3>
 <span class="rd" aria-hidden="true"></span>
@@ -167,7 +207,9 @@ Maybe later
 </a>
 
 <a class="rc" href="/robots/centerstage">
-<div class="ri"><img src="/ui-assets/centerstage.png" alt="CAD render of robot X"></div>
+<div class="ri">
+<img src="/ui-assets/centerstage.png" alt="CAD render of robot X">
+</div>
 <p class="rs">2023 – 24</p>
 <h3 class="rn">X</h3>
 <span class="rd" aria-hidden="true"></span>
@@ -177,48 +219,56 @@ Maybe later
 </div>
 </section>
 
-<section style="background: #FFFFFF; border-top: 1px solid #CFDDD6; border-bottom: 1px solid #CFDDD6">
-<div style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 32px 80px">
-<div style="flex: 1 1 320px; min-width: 0">
-<p style="margin: 0 0 10px; font-size: 16px; color: #832A22">Our mission</p>
-<h2 style="margin: 0; font-size: clamp(44px, 5vw, 72px); line-height: 0.92; font-weight: 800; font-stretch: 70%; color: #3C4E6A">Not Just Building Robots</h2>
+<section style="background:#FFFFFF;border-top:1px solid #CFDDD6;border-bottom:1px solid #CFDDD6">
+<div style="max-width:1240px;margin:0 auto;padding:96px 32px;display:flex;flex-wrap:wrap;gap:32px 80px">
+
+<div style="flex:1 1 320px;min-width:0">
+<p style="margin:0 0 10px;font-size:16px;color:#832A22">Our mission</p>
+<h2 style="margin:0;font-size:clamp(44px,5vw,72px);line-height:.92;font-weight:800;font-stretch:70%;color:#3C4E6A">Not Just Building Robots</h2>
 </div>
-<div style="flex: 1.4 1 480px; min-width: 0; max-width: 38em">
-<p style="margin: 0 0 16px">René Descartes argued that he must exist because he could think. Our motto takes that one step further: think a problem through, and you can build the answer to it.</p>
-<p style="margin: 0 0 16px">Since 2022 we've turned that order into a structured design process that every new member learns. We use it to teach middle school students engineering, creativity, strategy and teamwork, and to spread STEM culture in our community.</p>
-<p style="margin: 0 0 16px">We're proud of our national and international results, but we measure success by the students we inspire.</p>
-<p style="margin: 0; font-size: 22px; line-height: 1.4; font-weight: 600; color: #832A22">For us, robotics is not just about building robots - it is about thinking, producing, and inspiring.</p>
+
+<div style="flex:1.4 1 480px;min-width:0;max-width:38em">
+<p style="margin:0 0 16px">René Descartes argued that he must exist because he could think. Our motto takes that one step further: think a problem through, and you can build the answer to it.</p>
+<p style="margin:0 0 16px">Since 2022 we've turned that order into a structured design process that every new member learns. We use it to teach middle school students engineering, creativity, strategy and teamwork, and to spread STEM culture in our community.</p>
+<p style="margin:0 0 16px">We're proud of our national and international results, but we measure success by the students we inspire.</p>
+<p style="margin:0;font-size:22px;line-height:1.4;font-weight:600;color:#832A22">For us, robotics is not just about building robots - it is about thinking, producing, and inspiring.</p>
 </div>
+
 </div>
 </section>
 
-<section id="sponsors" style="max-width: 1240px; margin: 0 auto; padding: 88px 32px 104px">
-<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 48px; margin-bottom: 36px">
+<section id="sponsors" style="max-width:1240px;margin:0 auto;padding:88px 32px 104px">
+
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 48px;margin-bottom:36px">
 <div>
-<p style="margin: 0 0 10px; font-size: 16px; color: #832A22">Proudly supported by</p>
-<h2 style="margin: 0; font-size: clamp(40px, 4.6vw, 64px); line-height: 0.95; font-weight: 800; font-stretch: 72%; color: #3C4E6A">Our Sponsors &amp; Partners</h2>
+<p style="margin:0 0 10px;font-size:16px;color:#832A22">Proudly supported by</p>
+<h2 style="margin:0;font-size:clamp(40px,4.6vw,64px);line-height:.95;font-weight:800;font-stretch:72%;color:#3C4E6A">Our Sponsors &amp; Partners</h2>
 </div>
 </div>
-<div style="border-top: 2px solid #3C4E6A; padding-top: 16px; background: #F7F9F7">
-<p style="margin: 0 0 16px; font-size: 15px; color: #4A5872">Major partners</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px">
-<div style="background: #FFFFFF; border: 1px solid #CFDDD6; border-radius: 2px; height: 128px; display: flex; align-items: center; justify-content: center">
-<img src="/ui-assets/sponsor-yamanturk.jpg" alt="Yamantürk Vakfı" style="height: 100px; width: auto; max-width: 90%">
+
+<div style="border-top:2px solid #3C4E6A;padding-top:16px;background:#F7F9F7">
+<p style="margin:0 0 16px;font-size:15px;color:#4A5872">Major partners</p>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px">
+<div style="background:#FFFFFF;border:1px solid #CFDDD6;border-radius:2px;height:128px;display:flex;align-items:center;justify-content:center">
+<img src="/ui-assets/sponsor-yamanturk.jpg" alt="Yamantürk Vakfı" style="height:100px;width:auto;max-width:90%">
 </div>
-<div style="background: #FFFFFF; border: 1px solid #CFDDD6; border-radius: 2px; height: 128px; display: flex; align-items: center; justify-content: center">
-<img src="/ui-assets/sponsor-pasifik.png" alt="Pasifik Teknoloji" style="height: 48px; width: auto; max-width: 80%">
+<div style="background:#FFFFFF;border:1px solid #CFDDD6;border-radius:2px;height:128px;display:flex;align-items:center;justify-content:center">
+<img src="/ui-assets/sponsor-pasifik.png" alt="Pasifik Teknoloji" style="height:48px;width:auto;max-width:80%">
 </div>
 </div>
-<p style="margin: 24px 0 12px; font-size: 14px; color: #4A5872">Supporting partners</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(197px, 1fr)); gap: 16px">
-<div style="background: #FFFFFF; border: 1px solid #CFDDD6; border-radius: 2px; height: 105px; display: flex; align-items: center; justify-content: center">
-<img src="/ui-assets/sponsor-fabulab.png" alt="FabuLab" style="height: 57px; width: auto; max-width: 80%">
+
+<p style="margin:24px 0 12px;font-size:14px;color:#4A5872">Supporting partners</p>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(197px,1fr));gap:16px">
+<div style="background:#FFFFFF;border:1px solid #CFDDD6;border-radius:2px;height:105px;display:flex;align-items:center;justify-content:center">
+<img src="/ui-assets/sponsor-fabulab.png" alt="FabuLab" style="height:57px;width:auto;max-width:80%">
 </div>
-<div style="background: #FFFFFF; border: 1px solid #CFDDD6; border-radius: 2px; height: 105px; display: flex; align-items: center; justify-content: center">
-<img src="/ui-assets/sponsor-nfr-products.png" alt="NFR Products" style="width: 92%; height: auto; max-height: 72px; object-fit: contain">
+<div style="background:#FFFFFF;border:1px solid #CFDDD6;border-radius:2px;height:105px;display:flex;align-items:center;justify-content:center">
+<img src="/ui-assets/sponsor-nfr-products.png" alt="NFR Products" style="width:92%;height:auto;max-height:72px;object-fit:contain">
 </div>
-<div style="background: #FFFFFF; border: 1px solid #CFDDD6; border-radius: 2px; height: 105px; display: flex; align-items: center; justify-content: center">
-<img src="/ui-assets/sponsor-makinas-group.png" alt="Makinas Group" style="width: 82px; height: 82px; object-fit: contain">
+<div style="background:#FFFFFF;border:1px solid #CFDDD6;border-radius:2px;height:105px;display:flex;align-items:center;justify-content:center">
+<img src="/ui-assets/sponsor-makinas-group.png" alt="Makinas Group" style="width:82px;height:82px;object-fit:contain">
 </div>
 </div>
 </div>
@@ -226,35 +276,47 @@ Maybe later
 
 </main>
 
-<footer id="contact" class="foot" style="background: #6E231D; color: #EDCFC8">
-<div style="max-width: 1240px; margin: 0 auto; padding: 64px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px 64px">
-<div style="flex: 1.4 1 300px; min-width: 0">
-<img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height: 40px; width: auto; display: block; margin-bottom: 20px">
-<p style="margin: 0 0 14px; max-width: 26em; font-size: 15px; line-height: 1.65">A student-led FTC robotics team that believes in the power of thinking and creating.</p>
-<p style="margin: 0; font-size: 22px; font-weight: 700; font-style: italic; font-stretch: 80%; color: #F6E9E4">"I think, therefore I can."</p>
+<footer id="contact" class="foot" style="background:#6E231D;color:#EDCFC8">
+<div style="max-width:1240px;margin:0 auto;padding:64px 32px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px 64px">
+
+<div style="flex:1.4 1 300px;min-width:0">
+<img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height:40px;width:auto;display:block;margin-bottom:20px">
+<p style="margin:0 0 14px;max-width:26em;font-size:15px;line-height:1.65">A student-led FTC robotics team that believes in the power of thinking and creating.</p>
+<p style="margin:0;font-size:22px;font-weight:700;font-style:italic;font-stretch:80%;color:#F6E9E4">"I think, therefore I can."</p>
 </div>
 
-<nav aria-label="Quick links" style="flex: 0 1 200px; font-size: 15px; line-height: 2">
-<h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 700; color: #F6E9E4">Quick links</h2>
-<a href="/awards" style="display: block">Team</a>
-<a href="#robots" style="display: block">Our Robots</a>
-<a href="/portfolio" style="display: block">Portfolio</a>
-<a href="/learn" style="display: block">Learn</a>
-<a href="/resources" style="display: block">Resources</a>
-<a href="/support" style="display: block">Support Us</a>
-<a href="/join" style="display: block">Join Us</a>
-<a href="/contact" style="display: block">Contact Us</a>
-<a href="/ask-descartes" style="display: block">Ask Descartes</a>
+<nav aria-label="Quick links" style="flex:0 1 200px;font-size:15px;line-height:2">
+<h2 style="margin:0 0 4px;font-size:16px;font-weight:700;color:#F6E9E4">Quick links</h2>
+<a href="/awards" style="display:block">Team</a>
+<a href="#robots" style="display:block">Our Robots</a>
+<a href="/starterbot" style="display:block">KABOOM Starterbot</a>
+<a href="/portfolio" style="display:block">Portfolio</a>
+<a href="/learn" style="display:block">Learn</a>
+<a href="/resources" style="display:block">Resources</a>
+<a href="/support" style="display:block">Support Us</a>
+<a href="/join" style="display:block">Join Us</a>
+<a href="/contact" style="display:block">Contact Us</a>
+<a href="/ask-descartes" style="display:block">Ask Descartes</a>
 </nav>
 
-<div style="flex: 1 1 260px; min-width: 0; font-size: 15px; line-height: 1.7">
-<h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 700; color: #F6E9E4">Contact</h2>
-<p style="margin: 0 0 12px">ODTÜ Geliştirme Vakfı Ankara Okulları<br>Üniversiteler, İhsan Doğramacı Blv No:5,<br>06800 Çankaya/Ankara</p>
-<p style="margin: 0"><a href="mailto:cartesian25153@gmail.com">cartesian25153@gmail.com</a><br><a href="https://instagram.com/cartesian25153">@cartesian25153</a></p>
-</div>
+<div style="flex:1 1 260px;min-width:0;font-size:15px;line-height:1.7">
+<h2 style="margin:0 0 10px;font-size:16px;font-weight:700;color:#F6E9E4">Contact</h2>
+<p style="margin:0 0 12px">ODTÜ Geliştirme Vakfı Ankara Okulları<br>Üniversiteler, İhsan Doğramacı Blv No:5,<br>06800 Çankaya/Ankara</p>
+<p style="margin:0">
+<a href="mailto:cartesian25153@gmail.com">cartesian25153@gmail.com</a><br>
+<a href="https://instagram.com/cartesian25153">@cartesian25153</a>
+</p>
 </div>
 
-<div style="max-width: 1240px; margin: 0 auto; padding: 20px 32px 32px; border-top: 1px solid #8A3A32; font-size: 14px; color: #E2B9B1">© 2026 Cartesian Robotics #25153. All rights reserved.<span aria-hidden="true" style="margin: 0 10px">·</span><a href="/privacy" style="color: #E2B9B1">Privacy &amp; Cookies</a><span aria-hidden="true" style="margin: 0 10px">·</span><button type="button" onclick="window.cartesianCookieSettings &amp;&amp; window.cartesianCookieSettings()" style="font: inherit; color: #E2B9B1; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer">Cookie settings</button></div>
+</div>
+
+<div style="max-width:1240px;margin:0 auto;padding:20px 32px 32px;border-top:1px solid #8A3A32;font-size:14px;color:#E2B9B1">
+© 2026 Cartesian Robotics #25153. All rights reserved.
+<span aria-hidden="true" style="margin:0 10px">·</span>
+<a href="/privacy" style="color:#E2B9B1">Privacy &amp; Cookies</a>
+<span aria-hidden="true" style="margin:0 10px">·</span>
+<button type="button" onclick="window.cartesianCookieSettings &amp;&amp; window.cartesianCookieSettings()" style="font:inherit;color:#E2B9B1;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer">Cookie settings</button>
+</div>
 </footer>
 
 </div>
