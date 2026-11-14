@@ -16,15 +16,14 @@ a{color:#3C4E6A}a:hover{color:#832A22}
 .crumb a{color:#E2B9B1}.crumb a:hover{color:#FFFFFF}
 .foot a{color:#F6E9E4;text-decoration:none}.foot a:hover{color:#FFFFFF;text-decoration:underline}
 a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 40px;align-items:baseline;padding:28px 0 32px;border-top:2px solid #3C4E6A;text-decoration:none;color:#1C2433;background:#F7F9F7}
-.row:hover{background:#FFFFFF}
-.row:hover .rt{color:#832A22}
-.row:focus-visible{outline:3px solid #3C4E6A;outline-offset:4px}
-.rk{font-size:15px;font-weight:600;color:#832A22}
-.rt{margin:0;font-size:clamp(36px,3.6vw,52px);line-height:0.95;font-weight:800;font-stretch:70%;color:#1C2433}
-.rd{margin:0;color:#4A5872;max-width:32em}
 .nm{position:relative;display:inline-block}.nsub{display:none;position:absolute;left:-16px;top:100%;z-index:50;margin:0;padding:14px 0 0;list-style:none;min-width:210px}.nsub li{background:#6E231D}.nsub li:first-child{border-top:2px solid #E2B9B1}.nsub a{display:block;padding:11px 18px;white-space:nowrap;font-size:15px}.nsub a small{display:block;font-size:12px;color:#E2B9B1}.nsub a:hover,.nsub a:focus-visible{background:#832A22}.nm:hover .nsub,.nm:focus-within .nsub{display:block}
 .nbtn{font:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}.nm.open .nsub{display:block}
+.rh{margin:0 0 14px;padding-left:14px;border-left:4px solid #832A22;font-size:clamp(30px,3vw,38px);line-height:1;font-weight:800;font-stretch:70%;color:#1C2433}
+.rs{margin:0 0 44px}
+.rl{margin:0;padding:0 0 0 38px;display:flex;flex-direction:column;gap:7px;font-size:17px;line-height:1.45}
+.rl a{color:#3C4E6A;text-decoration:underline;text-underline-offset:3px}.rl a:hover{color:#832A22}
+.rl .soon{color:#6B7C97}
+.rl em{font-style:italic}
 </style>
 <link rel="stylesheet" href="/ui-assets/descartes.css">
   <script defer src="/ui-assets/google-analytics.js"></script>
@@ -50,50 +49,93 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 <section style="background: #832A22; color: #F6E9E4">
 <div style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 64px">
 <nav class="crumb" aria-label="Breadcrumb" style="font-size: 15px; color: #E2B9B1; margin-bottom: 16px"><a href="/">Cartesian Robotics</a><span aria-hidden="true" style="margin: 0 8px">›</span><span aria-current="page" style="color: #F6E9E4">Resources</span></nav>
-<h1 style="margin: 0; font-size: clamp(56px, 7vw, 104px); line-height: 0.9; font-weight: 800; font-stretch: 70%; letter-spacing: -0.01em; color: #F6E9E4">Resources</h1>
+<h1 style="margin: 0; font-size: clamp(56px, 7vw, 104px); line-height: 0.9; font-weight: 800; font-stretch: 70%; letter-spacing: -0.01em; color: #F6E9E4">Documents &amp; Code</h1>
 </div>
 </section>
 
 <main class="paper">
-<section style="max-width: 1240px; margin: 0 auto; padding: 88px 32px 112px">
-
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 64px; margin-bottom: 56px; background: #F7F9F7; padding: 4px 0">
-<div style="flex: 1 1 360px; min-width: 0">
-<p style="margin: 0 0 10px; font-size: 16px; color: #832A22">Knowledge base</p>
-<h2 style="margin: 0; font-size: clamp(44px, 5vw, 72px); line-height: 0.92; font-weight: 800; font-stretch: 70%; color: #3C4E6A">Resources for FTC Teams</h2>
-</div>
-<p style="flex: 1 1 360px; min-width: 0; max-width: 30em; margin: 0; font-size: 19px; line-height: 1.55">We believe in open knowledge. Everything we've learned is here for you to use, adapt, and build upon.</p>
-</div>
-
-<div style="border-bottom: 2px solid #3C4E6A">
-<a class="row" href="/resources-buzzing-into-ftc">
-<span class="rk">Guide</span>
-<h3 class="rt">Buzzing Into FTC</h3>
-<p class="rd">The official FIRST and FTC documents we rely on every season: manuals, inspection, judging, awards, scoring and team management, collected in one place.</p>
-</a>
-<a class="row" href="/resources-software">
-<span class="rk">Course</span>
-<h3 class="rt">Software</h3>
-<p class="rd">Our five-module Java course, from SDK setup to PID control and vision, plus the libraries and documentation we build on.</p>
-</a>
-<a class="row" href="/resources-cad">
-<span class="rk">Course</span>
-<h3 class="rt">CAD &amp; Modeling</h3>
-<p class="rd">The design guides, CAD tools, parts suppliers and control-system documentation we use to build our robots in Onshape.</p>
-</a>
-<a class="row" href="/resources-library">
-<span class="rk">Reference</span>
-<h3 class="rt">Library</h3>
-<p class="rd">The community forums and statistics sites we use for questions, scouting and match data.</p>
-</a>
-<a class="row" href="/podcast">
-<span class="rk">Podcast</span>
-<h3 class="rt">BioBuzz Podcast</h3>
-<p class="rd">Our season podcast: the game, our strategy and what it's like building for FTC this year.</p>
-</a>
-</div>
-
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 96px">
+<div style="background: #F7F9F7; padding: 24px 12px 8px">
+<p style="margin: 0 0 40px; max-width: 40em; font-size: 19px; line-height: 1.6">Our technical portfolios and robot pages hold the full story of each season. Everything else we have learned and use is collected here, and the open-source <a href="/starterbot">Kaboom</a> project has complete CAD and ready-to-use code.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 0 56px">
+<div style="flex: 1 1 400px; min-width: 0">
+<section class="rs">
+<h2 class="rh">Software &amp; Controls</h2>
+<ul class="rl">
+<li><a href="/resources-software">Software: our five-module Java course</a></li>
+<li><a href="https://pedropathing.com/" target="_blank" rel="noopener noreferrer">Pedro Pathing</a></li>
+<li><a href="https://learnroadrunner.com/" target="_blank" rel="noopener noreferrer">Road Runner</a></li>
+<li><a href="https://github.com/FIRST-Tech-Challenge/FtcRobotController" target="_blank" rel="noopener noreferrer">Official FTC SDK (FtcRobotController)</a></li>
+<li><a href="https://docs.ftclib.org/ftclib/" target="_blank" rel="noopener noreferrer">FTCLib documentation</a></li>
+<li><a href="https://ftc-docs.firstinspires.org/en/latest/apriltag/vision_portal/apriltag_intro/apriltag-intro.html" target="_blank" rel="noopener noreferrer">AprilTag introduction</a></li>
+<li><a href="https://github.com/OpenFTC/EasyOpenCV" target="_blank" rel="noopener noreferrer">EasyOpenCV</a></li>
+</ul>
 </section>
+<section class="rs">
+<h2 class="rh">Computer Aided Design (CAD)</h2>
+<ul class="rl">
+<li><a href="/resources-cad">CAD &amp; Modeling: design guides, tools and parts suppliers</a></li>
+</ul>
+</section>
+<section class="rs">
+<h2 class="rh">Open Source</h2>
+<ul class="rl">
+<li><a href="/starterbot">Kaboom: open-source robot project with full CAD and Java code</a></li>
+<li><a href="https://github.com/mehmetucr/nfr-products-ftc-biobuzz-starterbot" target="_blank" rel="noopener noreferrer">Kaboom code on GitHub</a></li>
+</ul>
+</section>
+<section class="rs">
+<h2 class="rh">Robot CAD &amp; Code</h2>
+<ul class="rl">
+<li><a href="https://cad.onshape.com/documents/fa8d571e6355d2a19925abbb/w/a25f97cae79b07c091408aa0/e/b68507a2d71a80de647424bf?renderMode=0&amp;uiState=6af8c44a343e5dc41c03723a" target="_blank" rel="noopener noreferrer">Cerberon (DECODE) — CAD</a></li>
+<li class="soon">Cerberon (DECODE) — Code <span style="font-size:14px">— coming soon</span></li>
+<li><a href="https://cad.onshape.com/documents/59d4dd560ed8f6b161234d3a/w/7b02d02a0c95d1329f080c57/e/2da5f71503c684e7cbee8b56?renderMode=0&amp;uiState=6af8c4270c66d948bd448f33" target="_blank" rel="noopener noreferrer">HILDA (INTO THE DEEP) — CAD</a></li>
+<li class="soon">HILDA (INTO THE DEEP) — Code <span style="font-size:14px">— coming soon</span></li>
+<li class="soon">X (CENTERSTAGE) — CAD <span style="font-size:14px">— coming soon</span></li>
+<li class="soon">X (CENTERSTAGE) — Code <span style="font-size:14px">— coming soon</span></li>
+<li><a href="https://cad.onshape.com/documents/17509b83e990e2a10bd6c702/w/4ac065ba4f054a424f70f2f5/e/bac0efc49da2f2d61088f516?renderMode=0&amp;uiState=6af83c7e4bb5bfac52a57fd7" target="_blank" rel="noopener noreferrer">Kaboom (open source) — CAD</a></li>
+<li><a href="https://github.com/mehmetucr/nfr-products-ftc-biobuzz-starterbot" target="_blank" rel="noopener noreferrer">Kaboom (open source) — Code</a></li>
+</ul>
+</section>
+</div>
+<div style="flex: 1 1 400px; min-width: 0">
+<section class="rs">
+<h2 class="rh">Technical Portfolios</h2>
+<ul class="rl">
+<li><a href="/portfolio">Portfolio archive</a></li>
+<li><a href="/portfolio-age">Portfolio — AGE</a></li>
+<li><a href="/portfolio-dive">Portfolio — DIVE</a></li>
+<li><a href="/portfolio-show">Portfolio — SHOW</a></li>
+</ul>
+</section>
+<section class="rs">
+<h2 class="rh">Game &amp; Rules</h2>
+<ul class="rl">
+<li><a href="/resources-buzzing-into-ftc">Buzzing Into FTC: the official documents we rely on every season</a></li>
+<li><a href="https://ftc-docs.firstinspires.org/" target="_blank" rel="noopener noreferrer"><em>FIRST</em> Tech Challenge documentation</a></li>
+<li><a href="https://www.firstinspires.org/programs/ftc/game-and-season" target="_blank" rel="noopener noreferrer">Game and season materials</a></li>
+<li><a href="/robots/cerberon">Cerberon and the DECODE season</a></li>
+</ul>
+</section>
+<section class="rs">
+<h2 class="rh">Competition &amp; Scouting</h2>
+<ul class="rl">
+<li><a href="https://ftcscout.org/" target="_blank" rel="noopener noreferrer">FTCScout</a></li>
+<li><a href="https://ftc-events.firstinspires.org/" target="_blank" rel="noopener noreferrer"><em>FIRST</em> Tech Challenge events</a></li>
+<li><a href="/resources-library">Library: forums and statistics sites we use</a></li>
+</ul>
+</section>
+<section class="rs">
+<h2 class="rh">Learn &amp; Listen</h2>
+<ul class="rl">
+<li><a href="/learn">Learn: how Cartesian teaches robotics</a></li>
+<li><a href="/podcast">BioBuzz Podcast</a></li>
+</ul>
+</section>
+</div>
+</div>
+</div>
+</div>
 </main>
 
 <footer id="contact" class="foot" style="background: #6E231D; color: #EDCFC8">
