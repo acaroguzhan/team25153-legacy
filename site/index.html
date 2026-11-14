@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -26,42 +27,77 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 .rg{margin:0;font-size:12px;color:#4A5872}
 </style>
 <link rel="stylesheet" href="/ui-assets/descartes.css">
-  <script defer src="/ui-assets/google-analytics.js"></script>
+<script defer src="/ui-assets/google-analytics.js"></script>
 </head>
+
 <body>
+
 <style>
 #kaboom-popup-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(14,46,56,.72);opacity:1;visibility:visible;transition:opacity .2s ease,visibility .2s ease}
 #kaboom-popup-overlay.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
 #kaboom-popup{position:relative;width:min(520px,100%);box-sizing:border-box;padding:42px 34px 34px;border:3px solid #832A22;border-radius:8px;background:#F7F9F7;color:#1C2433;box-shadow:12px 12px 0 #BFE6F2;font-family:'Archivo','Helvetica Neue',Arial,sans-serif;text-align:center}
+#kaboom-popup .popup-eyebrow{margin:0 0 12px;color:#4A5872;font-size:13px;font-weight:700;letter-spacing:.14em}
 #kaboom-popup h2{margin:0 0 14px;color:#832A22;font-size:clamp(42px,10vw,72px);line-height:.9;font-weight:800;letter-spacing:-.02em}
-#kaboom-popup p{margin:0 auto 24px;max-width: 30em;font-size:18px;line-height:1.5;color:#3C4E6A}
+#kaboom-popup p{margin:0 auto 24px;max-width:30em;font-size:18px;line-height:1.5;color:#3C4E6A}
 #kaboom-popup-close{position:absolute;top:8px;right:12px;border:0;background:transparent;color:#832A22;cursor:pointer;font-size:32px;line-height:1;padding:4px 8px}
 #kaboom-popup-close:hover{color:#6E231D}
-#kaboom-popup-action{display:inline-block;border:0;border-radius:4px;background:#832A22;color:#F6E9E4;cursor:pointer;font:600 16px 'Archivo','Helvetica Neue',Arial,sans-serif;padding:13px 24px}
-#kaboom-popup-action:hover{background:#6E231D}
+#kaboom-popup-action{display:inline-block;border:0;border-radius:4px;background:#832A22;color:#F6E9E4;text-decoration:none;cursor:pointer;font:600 16px 'Archivo','Helvetica Neue',Arial,sans-serif;padding:13px 24px;transition:background .2s ease}
+#kaboom-popup-action:hover{background:#6E231D;color:#FFFFFF}
+#kaboom-popup-dismiss{display:block;margin:14px auto 0;border:0;background:transparent;color:#4A5872;cursor:pointer;font:500 14px 'Archivo','Helvetica Neue',Arial,sans-serif;padding:6px 12px}
+#kaboom-popup-dismiss:hover{text-decoration:underline}
 @media (max-width:600px){#kaboom-popup{padding:38px 22px 26px;box-shadow:7px 7px 0 #BFE6F2}#kaboom-popup p{font-size:16px}}
 </style>
+
 <div id="kaboom-popup-overlay" role="presentation">
 <div id="kaboom-popup" role="dialog" aria-modal="true" aria-labelledby="kaboom-popup-title">
+
 <button id="kaboom-popup-close" type="button" aria-label="Close popup">×</button>
-<h2 id="kaboom-popup-title">kaboom</h2>
-<p>Welcome to Cartesian Robotics. Think a problem through, then build the answer.</p>
-<button id="kaboom-popup-action" type="button">Continue</button>
+
+<p class="popup-eyebrow">MEET OUR EVERYBOT</p>
+
+<h2 id="kaboom-popup-title">KABOOM</h2>
+
+<p>
+Meet KABOOM, our Everybot! Explore its CAD design, engineering, and code to discover how we bring our ideas to life.
+</p>
+
+<a id="kaboom-popup-action" href="/robots/kaboom">
+View Details ↗
+</a>
+
+<button id="kaboom-popup-dismiss" type="button">
+Maybe later
+</button>
+
 </div>
 </div>
+
 <script>
 (function(){
   var overlay=document.getElementById('kaboom-popup-overlay');
   var closeButton=document.getElementById('kaboom-popup-close');
-  var actionButton=document.getElementById('kaboom-popup-action');
-  function closePopup(){overlay.classList.add('is-hidden');document.body.style.overflow='';}
+  var dismissButton=document.getElementById('kaboom-popup-dismiss');
+
+  function closePopup(){
+    overlay.classList.add('is-hidden');
+    document.body.style.overflow='';
+  }
+
   closeButton.addEventListener('click',closePopup);
-  actionButton.addEventListener('click',closePopup);
-  overlay.addEventListener('click',function(event){if(event.target===overlay)closePopup();});
-  document.addEventListener('keydown',function(event){if(event.key==='Escape')closePopup();});
+  dismissButton.addEventListener('click',closePopup);
+
+  overlay.addEventListener('click',function(event){
+    if(event.target===overlay)closePopup();
+  });
+
+  document.addEventListener('keydown',function(event){
+    if(event.key==='Escape')closePopup();
+  });
+
   document.body.style.overflow='hidden';
 })();
 </script>
+
 <div style="font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; color: #1C2433; font-size: 17px; line-height: 1.6">
 
 <header style="background: #832A22; border-bottom: 1px solid #6E231D">
@@ -103,6 +139,7 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 <h2 style="margin: 0 0 10px; font-size: 40px; line-height: 0.95; font-weight: 800; font-stretch: 70%; color: #3C4E6A">Our robots</h2>
 <a href="/portfolio" style="font-size: 15px; font-weight: 600">See our portfolios</a>
 </div>
+
 <div style="flex: 1 1 640px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border: 1px solid #CFDDD6; border-radius: 6px; overflow: hidden">
 
 <a class="rc" href="#">
@@ -196,6 +233,7 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 <p style="margin: 0 0 14px; max-width: 26em; font-size: 15px; line-height: 1.65">A student-led FTC robotics team that believes in the power of thinking and creating.</p>
 <p style="margin: 0; font-size: 22px; font-weight: 700; font-style: italic; font-stretch: 80%; color: #F6E9E4">"I think, therefore I can."</p>
 </div>
+
 <nav aria-label="Quick links" style="flex: 0 1 200px; font-size: 15px; line-height: 2">
 <h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 700; color: #F6E9E4">Quick links</h2>
 <a href="/awards" style="display: block">Team</a>
@@ -208,16 +246,20 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 <a href="/contact" style="display: block">Contact Us</a>
 <a href="/ask-descartes" style="display: block">Ask Descartes</a>
 </nav>
+
 <div style="flex: 1 1 260px; min-width: 0; font-size: 15px; line-height: 1.7">
 <h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 700; color: #F6E9E4">Contact</h2>
 <p style="margin: 0 0 12px">ODTÜ Geliştirme Vakfı Ankara Okulları<br>Üniversiteler, İhsan Doğramacı Blv No:5,<br>06800 Çankaya/Ankara</p>
 <p style="margin: 0"><a href="mailto:cartesian25153@gmail.com">cartesian25153@gmail.com</a><br><a href="https://instagram.com/cartesian25153">@cartesian25153</a></p>
 </div>
 </div>
+
 <div style="max-width: 1240px; margin: 0 auto; padding: 20px 32px 32px; border-top: 1px solid #8A3A32; font-size: 14px; color: #E2B9B1">© 2026 Cartesian Robotics #25153. All rights reserved.<span aria-hidden="true" style="margin: 0 10px">·</span><a href="/privacy" style="color: #E2B9B1">Privacy &amp; Cookies</a><span aria-hidden="true" style="margin: 0 10px">·</span><button type="button" onclick="window.cartesianCookieSettings &amp;&amp; window.cartesianCookieSettings()" style="font: inherit; color: #E2B9B1; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer">Cookie settings</button></div>
 </footer>
 
 </div>
+
 <script defer src="/ui-assets/descartes.js"></script>
+
 </body>
 </html>
