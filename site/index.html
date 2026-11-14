@@ -37,7 +37,16 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 #kaboom-popup{position:relative;width:min(560px,100%);box-sizing:border-box;padding:38px 34px 30px;border:3px solid #832A22;border-radius:8px;background:#F7F9F7;color:#1C2433;box-shadow:12px 12px 0 #BFE6F2;font-family:'Archivo','Helvetica Neue',Arial,sans-serif;text-align:center}
 #kaboom-popup .popup-eyebrow{margin:0 0 12px;color:#4A5872;font-size:13px;font-weight:700;letter-spacing:.14em}
 #kaboom-popup h2{margin:0 0 14px;color:#832A22;font-size:clamp(42px,10vw,68px);line-height:.9;font-weight:800;letter-spacing:-.02em}
-#kaboom-popup .popup-image{display:block;width:100%;height:190px;object-fit:contain;margin:0 auto 20px}
+#kaboom-popup .popup-image{
+display:block;
+width:100%;
+height:190px;
+object-fit:contain;
+object-position:center;
+margin:0 auto 20px;
+background:transparent;
+mix-blend-mode:multiply;
+}
 #kaboom-popup p.popup-description{margin:0 auto 24px;max-width:30em;font-size:17px;line-height:1.5;color:#3C4E6A}
 #kaboom-popup-close{position:absolute;top:8px;right:12px;border:0;background:transparent;color:#832A22;cursor:pointer;font-size:32px;line-height:1;padding:4px 8px}
 #kaboom-popup-close:hover{color:#6E231D}
@@ -69,7 +78,7 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 
 <h2 id="kaboom-popup-title">KABOOM</h2>
 
-<img class="popup-image" src="kaboom.png" alt="Cartesian Robotics KABOOM Starterbot">
+<img class="popup-image" src="/kaboom.png" alt="Cartesian Robotics KABOOM Starterbot">
 
 <p class="popup-description">Explore KABOOM's CAD design, engineering, and code to discover how we bring our ideas to life.</p>
 
@@ -176,7 +185,7 @@ Maybe later
 
 <a class="rc" href="/starterbot">
 <div class="ri">
-<img src="kaboom.png" alt="KABOOM Starterbot">
+<img src="/kaboom.png" alt="KABOOM Starterbot">
 </div>
 <p class="rs">STARTERBOT</p>
 <h3 class="rn">Kaboom</h3>
