@@ -170,7 +170,11 @@ export function staticPages(SITE_DIR) {
   return async function serveStaticPage(req, res, next) {
     if (req.method !== 'GET' && req.method !== 'HEAD') return next()
     const p = req.path.replace(/\/+$/, '') || '/'
-    const file = STATIC[p]?.file
+    // Robot pages are flat files too (robots-<slug>.html). They have no STATIC
+    // entry on purpose, so buildMeta keeps resolving the robot's CMS metadata;
+    // a robot without a file falls through to the React page.
+    const robot = p.match(/^\/robots\/([a-z0-9-]+)$/)
+    const file = STATIC[p]?.file || (robot && `robots-${robot[1]}.html`)
     if (!file) return next()
     let html
     try {
