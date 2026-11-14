@@ -28,6 +28,7 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 .dt{margin:0 0 4px;font-size:15px;font-weight:600;color:#832A22}
 .dd{margin:0;font-size:18px;line-height:1.55}
 .nm{position:relative;display:inline-block}.nsub{display:none;position:absolute;left:-16px;top:100%;z-index:50;margin:0;padding:14px 0 0;list-style:none;min-width:210px}.nsub li{background:#6E231D}.nsub li:first-child{border-top:2px solid #E2B9B1}.nsub a{display:block;padding:11px 18px;white-space:nowrap;font-size:15px}.nsub a small{display:block;font-size:12px;color:#E2B9B1}.nsub a:hover,.nsub a:focus-visible{background:#832A22}.nm:hover .nsub,.nm:focus-within .nsub{display:block}
+.nbtn{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}.nm.open .nsub{display:block}
 </style>
 <link rel="stylesheet" href="/ui-assets/descartes.css">
   <script defer src="/ui-assets/google-analytics.js"></script>
@@ -40,7 +41,7 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 <a href="/" aria-label="Cartesian Robotics home" style="display: block; line-height: 0"><img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height: 34px; width: auto"></a>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; font-size: 16px">
 <a class="navlink" href="/awards">Team</a>
-<div class="nm"><a class="navlink" href="/#robots">Our robots</a><ul class="nsub"><li><a class="navlink" href="/robots/cerberon">Cerberon<small>DECODE · 2025–26</small></a></li><li><a class="navlink" href="/robots/hilda">HILDA<small>INTO THE DEEP · 2024–25</small></a></li><li><a class="navlink" href="/robots/centerstage">X<small>CENTERSTAGE · 2023–24</small></a></li></ul></div>
+<div class="nm"><button type="button" class="navlink nbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Our robots</button><ul class="nsub"><li><a class="navlink" href="/robots/cerberon">Cerberon<small>DECODE · 2025–26</small></a></li><li><a class="navlink" href="/robots/hilda">HILDA<small>INTO THE DEEP · 2024–25</small></a></li><li><a class="navlink" href="/robots/centerstage">X<small>CENTERSTAGE · 2023–24</small></a></li></ul></div>
 <a class="navlink" href="/portfolio">Portfolio</a>
 <a class="navlink" href="/learn">Learn</a>
 <a class="navlink" href="/resources">Resources</a>
