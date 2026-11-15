@@ -153,6 +153,14 @@ export const STATIC = {
     description:
       'The FTC community forums and statistics sites we use for questions and scouting: r/FTC, Chief Delphi, FTC Secrets, The Orange Alliance and more.',
   },
+  '/branding': {
+    file: 'branding.html',
+    parent: '/resources',
+    sitemap: '0.4',
+    title: 'Branding & Identity Standards',
+    description:
+      'Cartesian Robotics #25153 identity standards: wordmark files, colour palette, typography, clear-space rules and the Descartes mascot, with a downloadable brand kit.',
+  },
   '/support': {
     file: 'support.html',
     sitemap: '0.7',

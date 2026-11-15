@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartesian Robotics #25153 — branding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&amp;display=swap">
+<style>
+body{margin:0;background:#F7F9F7}
+a{color:#3C4E6A}a:hover{color:#832A22}
+.paper{background-color:#F7F9F7;background-image:linear-gradient(#CFDDD6 1px,transparent 1px),linear-gradient(90deg,#CFDDD6 1px,transparent 1px),linear-gradient(#E4ECE8 1px,transparent 1px),linear-gradient(90deg,#E4ECE8 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.plain{background-color:#F7F9F7}
+.navlink{color:#F6E9E4;text-decoration:none}.navlink:hover{color:#FFFFFF;text-decoration:underline}
+.crumb a{color:#E2B9B1}.crumb a:hover{color:#FFFFFF}
+.foot a{color:#F6E9E4;text-decoration:none}.foot a:hover{color:#FFFFFF;text-decoration:underline}
+a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
+.nm{position:relative;display:inline-block}.nsub{display:none;position:absolute;left:-16px;top:100%;z-index:50;margin:0;padding:14px 0 0;list-style:none;min-width:210px}.nsub li{background:#6E231D}.nsub li:first-child{border-top:2px solid #E2B9B1}.nsub a{display:block;padding:11px 18px;white-space:nowrap;font-size:15px}.nsub a small{display:block;font-size:12px;color:#E2B9B1}.nsub a:hover,.nsub a:focus-visible{background:#832A22}.nm:hover .nsub,.nm:focus-within .nsub{display:block}
+.nbtn{font:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}.nm.open .nsub{display:block}
+.acct{display:inline-flex;align-items:center;margin-left:6px;color:#F6E9E4;line-height:0;border-radius:50%}.acct:hover{color:#FFFFFF}.acct svg{display:block}@media(max-width:760px){header>div{position:relative}.acct{position:absolute;top:18px;right:32px;margin:0}}
+.bh{margin:0 0 6px;font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#3C4E6A}
+.bt{margin:0 0 28px;padding-left:18px;border-left:6px solid #832A22;font-size:clamp(48px,6vw,84px);line-height:.95;font-weight:800;font-stretch:70%;color:#1C2433}
+.h2{margin:56px 0 14px;font-size:clamp(34px,3.4vw,44px);line-height:1;font-weight:800;font-stretch:70%;color:#1C2433}
+.h3{margin:34px 0 12px;font-size:22px;line-height:1.1;font-weight:800;font-stretch:80%;color:#1C2433}
+.btn{display:inline-block;padding:15px 22px;background:#832A22;color:#F6E9E4;border-radius:4px;font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.btn:hover{background:#6E231D;color:#FFFFFF}
+.panel{background:#FFFFFF;border:1px solid #CFDDD6;border-radius:4px;padding:8px 36px 40px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{border:1px solid #CFDDD6;border-radius:4px;overflow:hidden;background:#FFFFFF}
+.card .pic{height:150px;display:flex;align-items:center;justify-content:center;padding:26px}
+.card .pic img{display:block;max-width:100%;max-height:100%;width:auto;height:auto}
+.card p{margin:0;padding:12px 16px;font-size:14px;color:#4A5872;border-top:1px solid #CFDDD6}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.sw div{border:1px solid #CFDDD6;border-radius:4px;overflow:hidden;background:#FFFFFF}
+.sw i{display:block;height:84px}
+.sw b{display:block;padding:12px 14px 0;font-size:16px}
+.sw code{display:block;padding:2px 14px 0;white-space:nowrap;font:600 14px/1.5 ui-monospace,Menlo,monospace;color:#3C4E6A}
+.sw span{display:block;padding:6px 14px 14px;font-size:14px;line-height:1.45;color:#4A5872}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px 40px;margin:0;padding:0;list-style:none}
+.rules li{padding-left:28px;position:relative;line-height:1.5}
+.rules li:before{position:absolute;left:0;top:0;font-weight:800}
+.do li:before{content:"✓";color:#0F6E56}.dont li:before{content:"✕";color:#832A22}
+.files p{margin:0 0 10px}
+.files a{color:#3C4E6A;text-decoration:underline;text-underline-offset:3px}.files a:hover{color:#832A22}
+.files .g{margin:28px 0 12px;font-weight:700}
+.files .sep{margin:0 8px;color:#8C9AAE}
+.spec-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 36px;padding:18px 0;border-top:1px solid #CFDDD6}
+.spec-row:first-of-type{border-top:0}
+.spec-row dt{flex:0 0 180px;font-weight:700;color:#3C4E6A}.spec-row dd{margin:0;flex:1 1 300px}
+@media(max-width:760px){.panel{padding:4px 18px 28px}.spec-row dt{flex-basis:100%}}
+</style>
+<link rel="stylesheet" href="/ui-assets/descartes.css">
+  <script defer src="/ui-assets/google-analytics.js"></script>
+</head>
+<body>
+<div style="font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; color: #1C2433; font-size: 17px; line-height: 1.6">
+
+<header style="background: #832A22; border-bottom: 1px solid #6E231D">
+<div style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
+<a href="/" aria-label="Cartesian Robotics home" style="display: block; line-height: 0"><img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height: 34px; width: auto"></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; font-size: 16px">
+<a class="navlink" href="/awards">Team</a>
+<div class="nm"><button type="button" class="navlink nbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Our robots</button><ul class="nsub"><li><a class="navlink" href="/robots/cerberon">Cerberon<small>DECODE · 2025–26</small></a></li><li><a class="navlink" href="/robots/hilda">HILDA<small>INTO THE DEEP · 2024–25</small></a></li><li><a class="navlink" href="/robots/centerstage">X<small>CENTERSTAGE · 2023–24</small></a></li></ul></div>
+<a class="navlink" href="/portfolio">Portfolio</a>
+<a class="navlink" href="/resources" aria-current="page" style="text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px">Resources</a>
+<a class="navlink" href="/podcast">Podcast</a>
+<a class="navlink" href="/support">Support us</a>
+<a class="acct" href="/learn" aria-label="Learning Center sign in" title="Learning Center sign in"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="acct-clip"><circle cx="20" cy="20" r="17.4"/></clipPath></defs><circle cx="20" cy="20" r="18.4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="20" cy="14.6" r="6" fill="currentColor"/><ellipse cx="20" cy="40" rx="16.5" ry="12.5" fill="currentColor" clip-path="url(#acct-clip)"/></svg></a>
+</nav>
+</div>
+</header>
+
+<section style="background: #832A22; color: #F6E9E4">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 64px">
+<nav class="crumb" aria-label="Breadcrumb" style="font-size: 15px; color: #E2B9B1; margin-bottom: 16px"><a href="/">Cartesian Robotics</a><span aria-hidden="true" style="margin: 0 8px">›</span><a href="/resources">Resources</a><span aria-hidden="true" style="margin: 0 8px">›</span><span aria-current="page" style="color: #F6E9E4">Branding</span></nav>
+<h1 style="margin: 0; font-size: clamp(56px, 7vw, 104px); line-height: 0.9; font-weight: 800; font-stretch: 70%; letter-spacing: -0.01em; color: #F6E9E4">Branding</h1>
+</div>
+</section>
+
+<main class="paper">
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 104px">
+<div style="background: #F7F9F7; padding: 4px 0 8px">
+
+<p style="margin: 0 0 24px; max-width: 46em; font-size: 19px; line-height: 1.6">Cartesian Robotics #25153 has developed these identity standards to help strengthen our brand through consistent display. They keep our printed and electronic communications consistent, both inside the team and in front of the public.</p>
+<p style="margin: 0 0 32px"><a class="btn" href="/ui-assets/brand/cartesian-brand-kit.zip" download>Download the brand kit</a></p>
+
+<div class="panel">
+
+<h2 class="h2" style="margin-top:36px">Name</h2>
+<dl style="margin:0">
+<div class="spec-row"><dt>Full name</dt><dd>Cartesian Robotics #25153. Use the full name, with the team number, on first mention.</dd></div>
+<div class="spec-row"><dt>Short name</dt><dd>Cartesian. Fine once the full name has been used.</dd></div>
+<div class="spec-row"><dt>Motto</dt><dd><em>"I think, therefore I can."</em></dd></div>
+<div class="spec-row"><dt>Programs</dt><dd><em>FIRST</em> and <em>FIRST</em> Tech Challenge are trademarks of FIRST. Their logos and the season logos are used under <a href="https://www.firstinspires.org/about/brand" target="_blank" rel="noopener noreferrer" style="color:#3C4E6A">FIRST's brand guidelines</a>, not ours.</dd></div>
+</dl>
+
+<h2 class="h2">Wordmark</h2>
+<p style="margin:0 0 18px;max-width:46em">The Cartesian wordmark is our primary identifier. Use the file that matches the background; never recolour it by hand.</p>
+<div class="cards">
+<div class="card"><div class="pic" style="background:#F7F9F7"><img src="/ui-assets/brand/cartesian-wordmark-crimson.png" alt="Standard — crimson on light backgrounds"></div><p>Standard — crimson on light backgrounds</p></div>
+<div class="card"><div class="pic" style="background:#FFFFFF"><img src="/ui-assets/brand/cartesian-wordmark-black.png" alt="Monochrome — black, for one-colour print"></div><p>Monochrome — black, for one-colour print</p></div>
+<div class="card"><div class="pic" style="background:#832A22"><img src="/ui-assets/brand/cartesian-wordmark-white.png" alt="White — on crimson or other dark backgrounds"></div><p>White — on crimson or other dark backgrounds</p></div>
+</div>
+
+<h3 class="h3">Clear space and size</h3>
+<ul class="rules" style="grid-template-columns:1fr">
+<li style="padding-left:0">Keep clear space on every side equal to half the height of the wordmark.</li>
+<li style="padding-left:0">Minimum width: 120 pixels on screen, 30 mm in print.</li>
+<li style="padding-left:0">Scale in proportion only. Do not stretch or squash it.</li>
+</ul>
+
+<h3 class="h3">Do and don't</h3>
+<div class="rules-wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px 40px">
+<ul class="rules do" style="grid-template-columns:1fr">
+<li>Use the files provided below.</li>
+<li>Place the wordmark on plain Paper, white or Crimson backgrounds.</li>
+<li>Use the white wordmark on Crimson and the crimson wordmark on light backgrounds.</li>
+</ul>
+<ul class="rules dont" style="grid-template-columns:1fr">
+<li>Recolour, outline, add shadows or other effects.</li>
+<li>Place it on busy photos or low-contrast colours.</li>
+<li>Add text, team numbers or other logos inside its clear space.</li>
+</ul>
+</div>
+
+<h2 class="h2">Colour</h2>
+<p style="margin:0 0 18px;max-width:46em">Crimson leads. Slate blue and Ink support it. Paper, with its Cartesian grid, is the page.</p>
+<div class="sw"><div><i style="background:#832A22"></i><b>Crimson</b><code>#832A22</code><code style="font-weight:500;color:#4A5872">rgb(131, 42, 34)</code><span>Primary. Header bands, accents, buttons, the wordmark.</span></div><div><i style="background:#6E231D"></i><b>Deep crimson</b><code>#6E231D</code><code style="font-weight:500;color:#4A5872">rgb(110, 35, 29)</code><span>Footer, hover and pressed states, borders on crimson.</span></div><div><i style="background:#3C4E6A"></i><b>Slate blue</b><code>#3C4E6A</code><code style="font-weight:500;color:#4A5872">rgb(60, 78, 106)</code><span>Secondary headings, links, rules and labels.</span></div><div><i style="background:#1C2433"></i><b>Ink</b><code>#1C2433</code><code style="font-weight:500;color:#4A5872">rgb(28, 36, 51)</code><span>Body text and primary headings on light backgrounds.</span></div><div><i style="background:#F7F9F7;border-bottom:1px solid #CFDDD6"></i><b>Paper</b><code>#F7F9F7</code><code style="font-weight:500;color:#4A5872">rgb(247, 249, 247)</code><span>Page background, always with the Cartesian grid.</span></div><div><i style="background:#F6E9E4;border-bottom:1px solid #CFDDD6"></i><b>Cream</b><code>#F6E9E4</code><code style="font-weight:500;color:#4A5872">rgb(246, 233, 228)</code><span>Text and wordmark on crimson.</span></div><div><i style="background:#E2B9B1"></i><b>Blush</b><code>#E2B9B1</code><code style="font-weight:500;color:#4A5872">rgb(226, 185, 177)</code><span>Secondary text and accent rules on crimson.</span></div><div><i style="background:#CFDDD6"></i><b>Grid</b><code>#CFDDD6</code><code style="font-weight:500;color:#4A5872">rgb(207, 221, 214)</code><span>Cartesian grid lines and card borders.</span></div></div>
+
+<h2 class="h2">Typography</h2>
+<dl style="margin:0">
+<div class="spec-row"><dt>Typeface</dt><dd><a href="https://fonts.google.com/specimen/Archivo" target="_blank" rel="noopener noreferrer" style="color:#3C4E6A">Archivo</a>, free from Google Fonts.</dd></div>
+<div class="spec-row"><dt>Headings</dt><dd><span style="font-size:40px;line-height:1;font-weight:800;font-stretch:70%;color:#1C2433">Cartesian Robotics</span><br><span style="font-size:15px;color:#4A5872">ExtraBold (800), condensed width (70–75%).</span></dd></div>
+<div class="spec-row"><dt>Body</dt><dd>Our technical portfolios and robot pages hold the full story of each season.<br><span style="font-size:15px;color:#4A5872">Regular (400), 17–19 px, line height 1.6.</span></dd></div>
+</dl>
+
+<h2 class="h2">Mascot</h2>
+<p style="margin:0 0 18px;max-width:46em">Descartes, the philosopher behind our name, is our mascot and the face of Ask Descartes. Use him as supplied, without cropping or recolouring.</p>
+<div class="cards" style="grid-template-columns:minmax(220px,300px)">
+<div class="card"><div class="pic" style="background:#FFFFFF"><img src="/ui-assets/brand/descartes-mascot.png" alt="Descartes — transparent background"></div><p>Descartes — transparent background</p></div>
+</div>
+
+</div>
+
+<div class="files">
+<h2 class="h2">Files</h2>
+<p style="max-width:50em">The following files may only be used in accordance with these identity standards. PNG files, with transparent backgrounds, are intended for websites, slides and other screen applications and can be placed on the backgrounds described above. We do not currently publish vector (EPS, SVG) or Office (EMF) versions; ask us if you need one for print.</p>
+
+<p class="g">Cartesian Wordmark</p>
+<p>Cartesian Wordmark — <a href="/ui-assets/brand/cartesian-wordmark-crimson.png" download>PNG</a><span class="sep" aria-hidden="true"></span><span style="color:#6B7C97;font-size:15px">2544 × 742 · 20 KB</span></p>
+<p>Cartesian Wordmark Monochrome — <a href="/ui-assets/brand/cartesian-wordmark-black.png" download>PNG</a><span class="sep" aria-hidden="true"></span><span style="color:#6B7C97;font-size:15px">2544 × 742 · 20 KB</span></p>
+<p>Cartesian Wordmark White — <a href="/ui-assets/brand/cartesian-wordmark-white.png" download>PNG</a><span class="sep" aria-hidden="true"></span><span style="color:#6B7C97;font-size:15px">2544 × 742 · 21 KB</span></p>
+
+<p class="g">Mascot</p>
+<p>Descartes Mascot — <a href="/ui-assets/brand/descartes-mascot.png" download>PNG</a><span class="sep" aria-hidden="true"></span><span style="color:#6B7C97;font-size:15px">820 × 934 · 730 KB</span></p>
+
+<p class="g">Everything</p>
+<p>Brand kit — <a href="/ui-assets/brand/cartesian-brand-kit.zip" download>ZIP</a><span class="sep" aria-hidden="true"></span><span style="color:#6B7C97;font-size:15px">all of the above plus a one-page summary · 781 KB</span></p>
+
+<p style="margin-top:34px;max-width:50em">Need something else, such as a banner, poster or presentation template? Email <a href="mailto:cartesian25153@gmail.com">cartesian25153@gmail.com</a> and we will help.</p>
+</div>
+
+</div>
+</section>
+</main>
+
+<footer id="contact" class="foot" style="background: #6E231D; color: #EDCFC8">
+<div style="max-width: 1240px; margin: 0 auto; padding: 64px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px 64px">
+<div style="flex: 1.4 1 300px; min-width: 0">
+<img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height: 40px; width: auto; display: block; margin-bottom: 20px">
+<p style="margin: 0 0 14px; max-width: 26em; font-size: 15px; line-height: 1.65">A student-led FTC robotics team that believes in the power of thinking and creating.</p>
+<p style="margin: 0; font-size: 22px; font-weight: 700; font-style: italic; font-stretch: 80%; color: #F6E9E4">"I think, therefore I can."</p>
+</div>
+<nav aria-label="Quick links" style="flex: 0 1 200px; font-size: 15px; line-height: 2">
+<h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 700; color: #F6E9E4">Quick links</h2>
+<a href="/awards" style="display: block">Team</a>
+<a href="/#robots" style="display: block">Our Robots</a>
+<a href="/portfolio" style="display: block">Portfolio</a>
+<a href="/learn" style="display: block">Learn</a>
+<a href="/resources" style="display: block">Resources</a>
+<a href="/support" style="display: block">Support Us</a>
+<a href="/join" style="display: block">Join Us</a>
+<a href="/contact" style="display: block">Contact Us</a>
+<a href="/ask-descartes" style="display: block">Ask Descartes</a>
+</nav>
+<div style="flex: 1 1 260px; min-width: 0; font-size: 15px; line-height: 1.7">
+<h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 700; color: #F6E9E4">Contact</h2>
+<p style="margin: 0 0 12px">ODTÜ Geliştirme Vakfı Ankara Okulları<br>Üniversiteler, İhsan Doğramacı Blv No:5,<br>06800 Çankaya/Ankara</p>
+<p style="margin: 0"><a href="mailto:cartesian25153@gmail.com">cartesian25153@gmail.com</a><br><a href="https://instagram.com/cartesian25153">@cartesian25153</a></p>
+</div>
+</div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 20px 32px 32px; border-top: 1px solid #8A3A32; font-size: 14px; color: #E2B9B1">© 2026 Cartesian Robotics #25153. All rights reserved.<span aria-hidden="true" style="margin: 0 10px">·</span><a href="/privacy" style="color: #E2B9B1">Privacy &amp; Cookies</a><span aria-hidden="true" style="margin: 0 10px">·</span><button type="button" onclick="window.cartesianCookieSettings &amp;&amp; window.cartesianCookieSettings()" style="font: inherit; color: #E2B9B1; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer">Cookie settings</button></div>
+</footer>
+
+</div>
+<script defer src="/ui-assets/descartes.js"></script>
+</body>
+</html>
