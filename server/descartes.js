@@ -8,6 +8,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { DESCARTES_SYSTEM_PROMPT } from '../src/components/descartes/ftcKnowledge.js'
+import { DATA_DIR } from './store.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const MANUAL_FILE = path.join(__dirname, '..', 'src', 'components', 'descartes', 'manual-index.json')
@@ -20,6 +21,17 @@ const MODELS = [
   'baidu/ernie-5.5-flash-preview:free',
   'openrouter/free',
 ].filter(Boolean)
+
+// Key lookup: env var first, then DATA_DIR/openrouter.key (on the persistent
+// volume, never in git; read per request so a new key needs no restart).
+function getApiKey() {
+  if (process.env.OPENROUTER_API_KEY) return process.env.OPENROUTER_API_KEY
+  try {
+    const fromFile = fs.readFileSync(path.join(DATA_DIR, 'openrouter.key'), 'utf8').trim()
+    if (fromFile) return fromFile
+  } catch {}
+  return process.env.VITE_OPENROUTER_API_KEY
+}
 
 const MAX_MESSAGES = 20
 const MAX_CHARS = 2000
@@ -84,7 +96,7 @@ function clientIp(req) {
 
 export function registerDescartes(app) {
   app.post('/api/descartes', async (req, res) => {
-    const key = process.env.OPENROUTER_API_KEY || process.env.VITE_OPENROUTER_API_KEY
+    const key = getApiKey()
     if (!key) return res.status(503).json({ error: 'The assistant is not available right now.' })
 
     const input = req.body?.messages
