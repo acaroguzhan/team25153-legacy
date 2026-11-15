@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartesian Robotics #25153 — media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&amp;display=swap">
+<style>
+body{margin:0;background:#F7F9F7}
+a{color:#3C4E6A}a:hover{color:#832A22}
+.paper{background-color:#F7F9F7;background-image:linear-gradient(#CFDDD6 1px,transparent 1px),linear-gradient(90deg,#CFDDD6 1px,transparent 1px),linear-gradient(#E4ECE8 1px,transparent 1px),linear-gradient(90deg,#E4ECE8 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.plain{background-color:#F7F9F7}
+.navlink{color:#F6E9E4;text-decoration:none}.navlink:hover{color:#FFFFFF;text-decoration:underline}
+.crumb a{color:#E2B9B1}.crumb a:hover{color:#FFFFFF}
+.foot a{color:#F6E9E4;text-decoration:none}.foot a:hover{color:#FFFFFF;text-decoration:underline}
+a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
+.nm{position:relative;display:inline-block}.nsub{display:none;position:absolute;left:-16px;top:100%;z-index:50;margin:0;padding:14px 0 0;list-style:none;min-width:210px}.nsub li{background:#6E231D}.nsub li:first-child{border-top:2px solid #E2B9B1}.nsub a{display:block;padding:11px 18px;white-space:nowrap;font-size:15px}.nsub a small{display:block;font-size:12px;color:#E2B9B1}.nsub a:hover,.nsub a:focus-visible{background:#832A22}.nm:hover .nsub,.nm:focus-within .nsub{display:block}
+.nbtn{font:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}.nm.open .nsub{display:block}
+.acct{display:inline-flex;align-items:center;margin-left:6px;color:#F6E9E4;line-height:0;border-radius:50%}.acct:hover{color:#FFFFFF}.acct svg{display:block}@media(max-width:760px){header>div{position:relative}.acct{position:absolute;top:18px;right:32px;margin:0}}
+[hidden]{display:none!important}
+.h2{margin:0 0 6px;font-size:clamp(34px,3.4vw,46px);line-height:1;font-weight:800;font-stretch:70%;color:#1C2433}
+.lab{margin:0 0 4px;display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700;font-stretch:75%;color:#3C4E6A}
+.lab:before{content:"";width:3px;height:16px;background:#832A22}
+.sec{padding:64px 0 24px;border-bottom:1px solid #CFDDD6}.sec:last-of-type{border-bottom:0}
+.lead{margin:0 0 28px;max-width:44em;color:#3C4E6A}
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.gal figure{grid-column:span 2;margin:0;display:flex;flex-direction:column;background:#FFFFFF;border:1px solid #CFDDD6;border-radius:4px;overflow:hidden}
+.gal a{display:block;line-height:0}
+.gal img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:opacity .15s}
+.gal a:hover img{opacity:.9}
+.gal figcaption{padding:11px 14px;font-size:14px;line-height:1.4;color:#3C4E6A}
+.gal .feat{grid-column:span 4;grid-row:span 2}
+.gal .feat a{flex:1;min-height:0}.gal .feat img{height:100%;aspect-ratio:auto}
+.gal figure:nth-last-child(-n+2){grid-column:span 3}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.vt{background:#FFFFFF;border:1px solid #CFDDD6;border-radius:4px;overflow:hidden}
+.vs{position:relative;aspect-ratio:16/9;background:#3C4E6A center/cover no-repeat}
+.vs button{position:absolute;inset:0;width:100%;border:0;padding:0;background:rgba(14,46,56,.12);cursor:pointer}
+.vs iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:#832A22;display:flex;align-items:center;justify-content:center}
+.vs button:hover .play{background:#6E231D}
+.vt p{margin:0;padding:12px 14px 14px;font-size:15px;line-height:1.4;color:#1C2433}
+.vt p span{display:block;margin-bottom:2px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#832A22}
+.pod{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:24px 28px;background:#832A22;color:#F6E9E4;border-radius:4px;text-decoration:none}
+.pod:hover{background:#6E231D;color:#FFFFFF}
+.pod b{font-size:30px;line-height:1;font-weight:800;font-stretch:72%}
+.pod span{flex:1 1 320px;color:#F6E9E4}
+dialog#lb{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;overflow:visible;color:#F6E9E4}
+dialog#lb::backdrop{background:rgba(14,46,56,.9)}
+#lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px}
+#lb img{display:block;max-width:92vw;max-height:78vh;width:auto;height:auto;border-radius:3px;background:#1C2433}
+#lb figcaption{max-width:80ch;text-align:center;font-size:16px}
+#lb button{position:fixed;border:0;background:rgba(246,233,228,.14);color:#F6E9E4;border-radius:50%;width:48px;height:48px;font-size:26px;line-height:1;cursor:pointer}
+#lb button:hover{background:#832A22}
+#lb .x{top:16px;right:16px}#lb .pv{left:12px;top:50%;margin-top:-24px}#lb .nx{right:12px;top:50%;margin-top:-24px}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal figure,.gal figure:nth-last-child(-n+2){grid-column:auto}.gal .feat{grid-column:span 2;grid-row:auto}.gal .feat a{flex:none}.gal .feat img{height:auto;aspect-ratio:4/3}}
+@media(max-width:560px){.gal{grid-template-columns:1fr}.gal .feat{grid-column:auto}.pod b{font-size:26px}}
+</style>
+<link rel="stylesheet" href="/ui-assets/descartes.css">
+  <script defer src="/ui-assets/google-analytics.js"></script>
+</head>
+<body>
+<div style="font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; color: #1C2433; font-size: 17px; line-height: 1.6">
+
+<header style="background: #832A22; border-bottom: 1px solid #6E231D">
+<div style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
+<a href="/" aria-label="Cartesian Robotics home" style="display: block; line-height: 0"><img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height: 34px; width: auto"></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; font-size: 16px">
+<a class="navlink" href="/awards">Team</a>
+<div class="nm"><button type="button" class="navlink nbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Our robots</button><ul class="nsub"><li><a class="navlink" href="/robots/cerberon">Cerberon<small>DECODE · 2025–26</small></a></li><li><a class="navlink" href="/robots/hilda">HILDA<small>INTO THE DEEP · 2024–25</small></a></li><li><a class="navlink" href="/robots/centerstage">X<small>CENTERSTAGE · 2023–24</small></a></li></ul></div>
+<a class="navlink" href="/portfolio">Portfolio</a>
+<a class="navlink" href="/media" aria-current="page" style="text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px">Media</a>
+<a class="navlink" href="/resources">Resources</a>
+<a class="navlink" href="/podcast">Podcast</a>
+<a class="navlink" href="/support">Support us</a>
+<a class="acct" href="/learn" aria-label="Learning Center sign in" title="Learning Center sign in"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="acct-clip"><circle cx="20" cy="20" r="17.4"/></clipPath></defs><circle cx="20" cy="20" r="18.4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="20" cy="14.6" r="6" fill="currentColor"/><ellipse cx="20" cy="40" rx="16.5" ry="12.5" fill="currentColor" clip-path="url(#acct-clip)"/></svg></a>
+</nav>
+</div>
+</header>
+
+<section style="background: #832A22; color: #F6E9E4">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 64px">
+<nav class="crumb" aria-label="Breadcrumb" style="font-size: 15px; color: #E2B9B1; margin-bottom: 16px"><a href="/">Cartesian Robotics</a><span aria-hidden="true" style="margin: 0 8px">›</span><span aria-current="page" style="color: #F6E9E4">Media</span></nav>
+<h1 style="margin: 0; font-size: clamp(56px, 7vw, 104px); line-height: 0.9; font-weight: 800; font-stretch: 70%; letter-spacing: -0.01em; color: #F6E9E4">Media</h1>
+</div>
+</section>
+
+<main class="paper">
+<div style="max-width: 1240px; margin: 0 auto; padding: 8px 32px 104px">
+<div style="background: #F7F9F7; padding: 4px 0">
+
+<section class="sec" id="photos" style="padding-top:56px">
+<p class="lab">Photos</p>
+<h2 class="h2">On the road, November 2025</h2>
+<p class="lead">The team, the pits and the stands from our competition days. Click any photo to enlarge it.</p>
+<div class="gal">
+<figure class="feat"><a href="/ui-assets/gallery/photo-01.jpg" data-full="/ui-assets/gallery/photo-01.jpg" data-cap="The whole team with Cerberon"><img src="/ui-assets/gallery/photo-01-sm.jpg" width="800" height="600" alt="The whole team with Cerberon"></a><figcaption>The whole team with Cerberon</figcaption></figure>
+<figure><a href="/ui-assets/gallery/photo-02.jpg" data-full="/ui-assets/gallery/photo-02.jpg" data-cap="At the pit with Cerberon and our 25153 display"><img src="/ui-assets/gallery/photo-02-sm.jpg" width="800" height="600" alt="At the pit with Cerberon and our 25153 display" loading="lazy"></a><figcaption>At the pit with Cerberon and our 25153 display</figcaption></figure>
+<figure><a href="/ui-assets/gallery/photo-03.jpg" data-full="/ui-assets/gallery/photo-03.jpg" data-cap="Cartesian banner in the stands"><img src="/ui-assets/gallery/photo-03-sm.jpg" width="800" height="450" alt="Cartesian banner in the stands" loading="lazy"></a><figcaption>Cartesian banner in the stands</figcaption></figure>
+<figure><a href="/ui-assets/gallery/photo-04.jpg" data-full="/ui-assets/gallery/photo-04.jpg" data-cap="Working on the robot at the pit table"><img src="/ui-assets/gallery/photo-04-sm.jpg" width="800" height="450" alt="Working on the robot at the pit table" loading="lazy"></a><figcaption>Working on the robot at the pit table</figcaption></figure>
+<figure><a href="/ui-assets/gallery/photo-05.jpg" data-full="/ui-assets/gallery/photo-05.jpg" data-cap="Team members at our pit"><img src="/ui-assets/gallery/photo-05-sm.jpg" width="800" height="450" alt="Team members at our pit" loading="lazy"></a><figcaption>Team members at our pit</figcaption></figure>
+<figure><a href="/ui-assets/gallery/photo-06.jpg" data-full="/ui-assets/gallery/photo-06.jpg" data-cap="Cartesian flag at the venue"><img src="/ui-assets/gallery/photo-06-sm.jpg" width="800" height="450" alt="Cartesian flag at the venue" loading="lazy"></a><figcaption>Cartesian flag at the venue</figcaption></figure>
+<figure><a href="/ui-assets/gallery/photo-07.jpg" data-full="/ui-assets/gallery/photo-07.jpg" data-cap="Team banners and our number, 25153, in the stands"><img src="/ui-assets/gallery/photo-07-sm.jpg" width="800" height="450" alt="Team banners and our number, 25153, in the stands" loading="lazy"></a><figcaption>Team banners and our number, 25153, in the stands</figcaption></figure>
+<figure><a href="/ui-assets/gallery/photo-08.jpg" data-full="/ui-assets/gallery/photo-08.jpg" data-cap="Meeting other teams at their pits"><img src="/ui-assets/gallery/photo-08-sm.jpg" width="800" height="450" alt="Meeting other teams at their pits" loading="lazy"></a><figcaption>Meeting other teams at their pits</figcaption></figure>
+<figure><a href="/ui-assets/gallery/photo-09.jpg" data-full="/ui-assets/gallery/photo-09.jpg" data-cap="Team members in the venue lobby"><img src="/ui-assets/gallery/photo-09-sm.jpg" width="800" height="450" alt="Team members in the venue lobby" loading="lazy"></a><figcaption>Team members in the venue lobby</figcaption></figure>
+<figure><a href="/ui-assets/gallery/photo-10.jpg" data-full="/ui-assets/gallery/photo-10.jpg" data-cap="Match scoreboard at Piri Reis University"><img src="/ui-assets/gallery/photo-10-sm.jpg" width="800" height="450" alt="Match scoreboard at Piri Reis University" loading="lazy"></a><figcaption>Match scoreboard at Piri Reis University</figcaption></figure>
+<figure><a href="/ui-assets/gallery/photo-11.jpg" data-full="/ui-assets/gallery/photo-11.jpg" data-cap="Our Sustain Award"><img src="/ui-assets/gallery/photo-11-sm.jpg" width="800" height="573" alt="Our Sustain Award" loading="lazy"></a><figcaption>Our Sustain Award</figcaption></figure>
+</div>
+</section>
+
+<section class="sec" id="videos">
+<p class="lab">Videos</p>
+<h2 class="h2">Game reveals</h2>
+<p class="lead">The official game animations for the three seasons we have played. Videos load from YouTube only when you press play.</p>
+<div class="vgrid"><div class="vt"><div class="vs" data-id="LCqWA6gSCXA" data-title="2025–2026 DECODE presented by RTX Game Animation" style="background-image:url(/ui-assets/thumb-LCqWA6gSCXA.jpg)"><button type="button" aria-label="Play video: 2025–2026 DECODE presented by RTX Game Animation"><span class="play"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M8 5v14l11-7z"/></svg></span></button></div><p><span>DECODE · 2025–26</span>2025–2026 DECODE presented by RTX Game Animation</p></div><div class="vt"><div class="vs" data-id="ewlDPvRK4U4" data-title="2024–2025 FIRST Tech Challenge INTO THE DEEP Game Animation" style="background-image:url(/ui-assets/thumb-ewlDPvRK4U4.jpg)"><button type="button" aria-label="Play video: 2024–2025 FIRST Tech Challenge INTO THE DEEP Game Animation"><span class="play"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M8 5v14l11-7z"/></svg></span></button></div><p><span>INTO THE DEEP · 2024–25</span>2024–2025 FIRST Tech Challenge INTO THE DEEP Game Animation</p></div><div class="vt"><div class="vs" data-id="6e-5Uo1dRic" data-title="2023–2024 FIRST Tech Challenge CENTERSTAGE Game Animation" style="background-image:url(/ui-assets/thumb-6e-5Uo1dRic.jpg)"><button type="button" aria-label="Play video: 2023–2024 FIRST Tech Challenge CENTERSTAGE Game Animation"><span class="play"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M8 5v14l11-7z"/></svg></span></button></div><p><span>CENTERSTAGE · 2023–24</span>2023–2024 FIRST Tech Challenge CENTERSTAGE Game Animation</p></div></div>
+</section>
+
+<section class="sec" id="audio">
+<p class="lab">Audio</p>
+<h2 class="h2">Podcast</h2>
+<p class="lead">Our season podcast, in English.</p>
+<a class="pod" href="/podcast"><b>BIOBUZZ Podcast</b><span>The game, our strategy and what it is like building an FTC robot this season.</span></a>
+</section>
+
+<section class="sec" id="press">
+<p class="lab">Press &amp; publicity</p>
+<h2 class="h2">Use our media</h2>
+<p class="lead" style="margin-bottom:0">Logos, colours and the brand kit are on the <a href="/branding">Branding page</a>. For photo, footage or interview requests, email <a href="mailto:cartesian25153@gmail.com">cartesian25153@gmail.com</a>.</p>
+</section>
+
+</div>
+</div>
+</main>
+
+<dialog id="lb" aria-label="Photo viewer"><figure><img alt=""><figcaption></figcaption></figure>
+<button class="x" type="button" aria-label="Close">×</button><button class="pv" type="button" aria-label="Previous photo">‹</button><button class="nx" type="button" aria-label="Next photo">›</button></dialog>
+
+<footer id="contact" class="foot" style="background: #6E231D; color: #EDCFC8">
+<div style="max-width: 1240px; margin: 0 auto; padding: 64px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px 64px">
+<div style="flex: 1.4 1 300px; min-width: 0">
+<img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height: 40px; width: auto; display: block; margin-bottom: 20px">
+<p style="margin: 0 0 14px; max-width: 26em; font-size: 15px; line-height: 1.65">A student-led FTC robotics team that believes in the power of thinking and creating.</p>
+<p style="margin: 0; font-size: 22px; font-weight: 700; font-style: italic; font-stretch: 80%; color: #F6E9E4">"I think, therefore I can."</p>
+</div>
+<nav aria-label="Quick links" style="flex: 0 1 200px; font-size: 15px; line-height: 2">
+<h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 700; color: #F6E9E4">Quick links</h2>
+<a href="/awards" style="display: block">Team</a>
+<a href="/#robots" style="display: block">Our Robots</a>
+<a href="/portfolio" style="display: block">Portfolio</a>
+<a href="/media" style="display: block">Media</a>
+<a href="/learn" style="display: block">Learn</a>
+<a href="/resources" style="display: block">Resources</a>
+<a href="/support" style="display: block">Support Us</a>
+<a href="/join" style="display: block">Join Us</a>
+<a href="/contact" style="display: block">Contact Us</a>
+<a href="/ask-descartes" style="display: block">Ask Descartes</a>
+</nav>
+<div style="flex: 1 1 260px; min-width: 0; font-size: 15px; line-height: 1.7">
+<h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 700; color: #F6E9E4">Contact</h2>
+<p style="margin: 0 0 12px">ODTÜ Geliştirme Vakfı Ankara Okulları<br>Üniversiteler, İhsan Doğramacı Blv No:5,<br>06800 Çankaya/Ankara</p>
+<p style="margin: 0"><a href="mailto:cartesian25153@gmail.com">cartesian25153@gmail.com</a><br><a href="https://instagram.com/cartesian25153">@cartesian25153</a></p>
+</div>
+</div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 20px 32px 32px; border-top: 1px solid #8A3A32; font-size: 14px; color: #E2B9B1">© 2026 Cartesian Robotics #25153. All rights reserved.<span aria-hidden="true" style="margin: 0 10px">·</span><a href="/privacy" style="color: #E2B9B1">Privacy &amp; Cookies</a><span aria-hidden="true" style="margin: 0 10px">·</span><button type="button" onclick="window.cartesianCookieSettings &amp;&amp; window.cartesianCookieSettings()" style="font: inherit; color: #E2B9B1; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer">Cookie settings</button></div>
+</footer>
+
+</div>
+<script>(function(){
+  document.querySelectorAll('.vs').forEach(function(s){s.addEventListener('click',function(){
+    s.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+s.dataset.id+'?autoplay=1&rel=0" title="'+s.dataset.title+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'},{once:true})})
+  var lb=document.getElementById('lb'),img=lb.querySelector('img'),cap=lb.querySelector('figcaption'),links=[].slice.call(document.querySelectorAll('.gal a')),cur=0
+  function show(i){cur=(i+links.length)%links.length;var a=links[cur];img.src=a.dataset.full;img.alt=a.dataset.cap;cap.textContent=a.dataset.cap}
+  links.forEach(function(a,i){a.addEventListener('click',function(e){if(!lb.showModal)return;e.preventDefault();show(i);lb.showModal()})})
+  lb.querySelector('.x').addEventListener('click',function(){lb.close()})
+  lb.querySelector('.pv').addEventListener('click',function(){show(cur-1)})
+  lb.querySelector('.nx').addEventListener('click',function(){show(cur+1)})
+  lb.addEventListener('click',function(e){if(e.target===lb)lb.close()})
+  lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)})
+})();</script>
+<script defer src="/ui-assets/descartes.js"></script>
+</body>
+</html>
