@@ -33,10 +33,20 @@
 .dsc-msg { margin: 0; }
 .dsc-who { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #4A5872; }
 .dsc-msg.user .dsc-who { color: #832A22; }
-.dsc-text { margin: 0; font-size: 16px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dsc-text { margin: 0; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+.dsc-text p { margin: 0 0 8px; }
+.dsc-text ul, .dsc-text ol { margin: 0 0 8px; padding-left: 22px; }
+.dsc-text li { margin: 0 0 4px; }
+.dsc-text > :last-child { margin-bottom: 0; }
+.dsc-text strong { font-weight: 700; color: #1C2433; }
+.dsc-text code { padding: 1px 5px; border-radius: 3px; background: #EEF1F0; font: 600 14px ui-monospace, Menlo, monospace; }
+.dsc-streaming .dsc-text > :last-child::after, .dsc-streaming .dsc-text > :last-child > li:last-child::after { content: ""; display: inline-block; width: 7px; height: 1.05em; margin-left: 3px; vertical-align: text-bottom; background: #832A22; animation: dsc-blink 1s steps(2, start) infinite; }
+@keyframes dsc-blink { to { visibility: hidden; } }
 .dsc-msg.error .dsc-text { color: #A32D2D; }
 .dsc-text a { color: #3C4E6A; font-weight: 600; white-space: nowrap; }
 .dsc-text a:hover { color: #832A22; }
+.dsc-text a.dsc-cite { display: inline-block; margin: 0 1px; padding: 0 6px; border: 1px solid #CFDDD6; border-radius: 3px; background: #F7F9F7; font-size: 12.5px; line-height: 1.55; text-decoration: none; vertical-align: 1px; }
+.dsc-text a.dsc-cite:hover { border-color: #832A22; background: #FFFFFF; }
 .dsc-typing .dsc-text { color: #4A5872; }
 
 .dsc-form { display: flex; border-top: 2px solid #832A22; }

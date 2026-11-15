@@ -73,25 +73,53 @@
   panel.appendChild(head); panel.appendChild(log); panel.appendChild(form); panel.appendChild(note);
   root.appendChild(launch); root.appendChild(scrim); root.appendChild(panel);
 
-  /* Message text: plain text only, with "[[83]](#83)" citations turned into manual links. */
-  function fillText(node, text) {
-    var clean = String(text).replace(/\*\*/g, '');
-    var re = /\[\[(\d{1,3})\]\]\(#\d+\)|\[(\d{1,3})\]\(#\d+\)/g, last = 0, m;
-    while ((m = re.exec(clean))) {
-      if (m.index > last) node.appendChild(document.createTextNode(clean.slice(last, m.index)));
-      var page = m[1] || m[2];
-      var a = el('a', null, '[p. ' + page + ']');
-      a.href = MANUAL + '#page=' + page; a.target = '_blank'; a.rel = 'noopener';
-      node.appendChild(a);
+  /* Message text: a tiny safe Markdown subset (paragraphs, - lists, **bold**, *italic*, `code`)
+     built with DOM nodes only, plus "[[83]](#83)" citations turned into manual links. */
+  function inline(parent, str) {
+    var re = /\[\[(\d{1,3})\]\]\(#\d+\)|\[(\d{1,3})\]\(#\d+\)|\*\*([^*]+?)\*\*|\*([^*\s][^*]*?)\*|`([^`]+)`/g, last = 0, m;
+    while ((m = re.exec(str))) {
+      if (m.index > last) parent.appendChild(document.createTextNode(str.slice(last, m.index)));
+      if (m[1] || m[2]) {
+        var page = m[1] || m[2];
+        var a = el('a', 'dsc-cite', 'p. ' + page);
+        a.href = MANUAL + '#page=' + page; a.target = '_blank'; a.rel = 'noopener';
+        parent.appendChild(a);
+      } else if (m[3]) parent.appendChild(el('strong', null, m[3]));
+      else if (m[4]) parent.appendChild(el('em', null, m[4]));
+      else parent.appendChild(el('code', null, m[5]));
       last = re.lastIndex;
     }
-    if (last < clean.length) node.appendChild(document.createTextNode(clean.slice(last)));
+    if (last < str.length) parent.appendChild(document.createTextNode(str.slice(last)));
+  }
+  /* While text is still arriving, hide a half-typed **bold marker or [[citation so raw symbols never flash. */
+  function stripPartial(t) {
+    t = t.replace(/(^|[^*])\*$/, '$1');
+    if ((t.match(/\*\*/g) || []).length % 2) { var i = t.lastIndexOf('**'); t = t.slice(0, i) + t.slice(i + 2); }
+    return t.replace(/\[\[?\d*\]?\]?\(?#?\d*$/, '');
+  }
+  function renderMd(node, text) {
+    node.textContent = '';
+    var list = null, para = null;
+    String(text).replace(/\r/g, '').split('\n').forEach(function (line) {
+      var li = line.match(/^\s*(?:[-*\u2022]|\d+[.)])\s+(.*)$/);
+      if (li) {
+        para = null;
+        var ordered = /^\s*\d/.test(line);
+        if (!list || list.ordered !== ordered) { list = el(ordered ? 'ol' : 'ul'); list.ordered = ordered; node.appendChild(list); }
+        var item = el('li'); inline(item, li[1]); list.appendChild(item);
+      } else if (!line.trim()) { list = null; para = null; }
+      else {
+        list = null;
+        if (!para) { para = el('p'); node.appendChild(para); } else para.appendChild(document.createElement('br'));
+        inline(para, line.trim());
+      }
+    });
   }
   function addMsg(role, text, extra) {
     var wrap = el('div', 'dsc-msg ' + role + (extra ? ' ' + extra : ''));
     wrap.appendChild(el('span', 'dsc-who', role === 'user' ? 'You' : 'Descartes'));
-    var body = el('p', 'dsc-text');
-    if (role === 'assistant') fillText(body, text); else body.textContent = text;
+    var body = el('div', 'dsc-text');
+    if (role === 'assistant') renderMd(body, text); else body.textContent = text;
     wrap.appendChild(body);
     log.appendChild(wrap);
     log.scrollTop = log.scrollHeight;
@@ -124,19 +152,62 @@
     state.messages.push({ role: 'user', content: q });
     addMsg('user', q);
     var typing = addMsg('assistant', 'Thinking…', 'dsc-typing');
+    var body = typing.querySelector('.dsc-text');
     fetch('/api/descartes', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: state.messages.slice(-12) })
+      body: JSON.stringify({ messages: state.messages.slice(-12), stream: true })
     }).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (d) {
-        if (!r.ok || !d.reply) throw new Error(d && d.error ? d.error : 'The assistant is unavailable right now. Please try again.');
-        return d.reply;
+      var ct = r.headers.get('content-type') || '';
+      if (!r.ok || ct.indexOf('text/event-stream') < 0) {
+        return r.json().catch(function () { return {}; }).then(function (d) {
+          if (!r.ok || !d.reply) throw new Error(d && d.error ? d.error : 'The assistant is unavailable right now. Please try again.');
+          renderMd(body, d.reply); typing.classList.remove('dsc-typing');
+          return d.reply;
+        });
+      }
+      /* Server-sent events: {"d": more text}, {"r": full replacement}, {"err": message}, then [DONE].
+         Free AI models send their answer in a few big bursts, so the text is revealed smoothly here. */
+      var reader = r.body.getReader(), dec = new TextDecoder(), buf = '', target = '', shown = 0, finished = false, raf = null;
+      var instant = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      return new Promise(function (resolve, reject) {
+        function frame() {
+          var backlog = target.length - shown;
+          if (backlog > 0) {
+            shown = instant ? target.length : Math.min(target.length, shown + Math.max(6, Math.ceil(backlog / 70)));
+            renderMd(body, !finished || shown < target.length ? stripPartial(target.slice(0, shown)) : target.slice(0, shown));
+            log.scrollTop = log.scrollHeight;
+          }
+          if (finished && shown >= target.length) { raf = null; return resolve(target); }
+          raf = requestAnimationFrame(frame);
+        }
+        function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+        function fail(e) { if (raf) cancelAnimationFrame(raf); reject(e); }
+        function pump() {
+          return reader.read().then(function (x) {
+            if (x.done) { finished = true; kick(); return; }
+            buf += dec.decode(x.value, { stream: true });
+            var nl;
+            while ((nl = buf.indexOf('\n')) >= 0) {
+              var line = buf.slice(0, nl).trim(); buf = buf.slice(nl + 1);
+              if (line.indexOf('data:') !== 0) continue;
+              var payload = line.slice(5).trim();
+              if (payload === '[DONE]') { reader.cancel(); finished = true; kick(); return; }
+              var j; try { j = JSON.parse(payload); } catch (e) { continue; }
+              if (j.err) throw new Error(j.err);
+              if (j.d) target += j.d; else if (j.r != null) { target = j.r; if (shown > target.length) shown = target.length; } else continue;
+              typing.classList.remove('dsc-typing'); typing.classList.add('dsc-streaming');
+              kick();
+            }
+            return pump();
+          });
+        }
+        pump().catch(fail);
       });
     }).then(function (reply) {
-      typing.remove();
+      if (!reply) throw new Error('The assistant is unavailable right now. Please try again.');
+      typing.classList.remove('dsc-typing', 'dsc-streaming');
       state.messages.push({ role: 'assistant', content: reply });
-      addMsg('assistant', reply);
     }).catch(function (err) {
       typing.remove();
       state.messages.pop();               /* drop the unanswered question */
