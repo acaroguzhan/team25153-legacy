@@ -17,7 +17,9 @@ export const SITE = {
   country: 'Türkiye',
   motto: 'I think, therefore I can.',
   founded: '2022',
-  ogImage: '/og-cover.png',
+  ogImage: '/og-card.png',
+  // Same card in the three aspect ratios Google asks for in structured data.
+  cardImages: ['/card-16x9.png', '/card-4x3.png', '/card-1x1.png'],
 }
 
 const DEFAULT_DESC =
@@ -330,7 +332,7 @@ function organizationJsonLd(content) {
     ],
     url: SITE.origin,
     logo: SITE.origin + '/cartesian-logo.png',
-    image: SITE.origin + SITE.ogImage,
+    image: [SITE.ogImage, ...SITE.cardImages].map((u) => SITE.origin + u),
     description: DEFAULT_DESC,
     slogan: SITE.motto,
     foundingDate: SITE.founded,
@@ -424,6 +426,19 @@ export function buildMeta(pathname, content = {}) {
       alternateName: ['Cartesian Robotics', `FTC Team ${SITE.team}`],
       url: SITE.origin + '/',
       inLanguage: 'en',
+    })
+    // Tells Google which image represents the home page, so it stops picking a robot render.
+    jsonLd.push({
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      url: SITE.origin + '/',
+      name: title,
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: SITE.origin + SITE.ogImage,
+        width: 1200,
+        height: 630,
+      },
     })
   }
   const crumbs = breadcrumbJsonLd(path, meta.title)

@@ -43,6 +43,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
 const DIST = path.join(ROOT, 'dist')
 const PORT = process.env.PORT || 4000
+const NOINDEX_IMAGES = new Set(['cerberon.png', 'hilda.png', 'centerstage.png', 'kaboom-robot.png'])
 
 await ensureSeed()
 await runContentMigrations()
@@ -465,6 +466,9 @@ if (fs.existsSync(DIST)) {
           'Cache-Control',
           filePath.endsWith('.html') ? 'no-cache' : 'public, max-age=3600',
         )
+        // Low-resolution CAD renders: keep them out of Google Images and out of
+        // the home-page thumbnail; og-card.png is the image we want shown.
+        if (NOINDEX_IMAGES.has(path.basename(filePath))) res.setHeader('X-Robots-Tag', 'noindex')
       },
     }))
   }
