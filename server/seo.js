@@ -187,7 +187,7 @@ export function staticPages(SITE_DIR) {
       html = html
         .replace(/<title>[\s\S]*?<\/title>\s*/i, '')
         .replace(/<meta\s+name="(?:description|robots)"[^>]*>\s*/gi, '')
-        .replace(/<\/head>/i, `    ${tags}\n    <link rel="icon" href="/favicon.ico" sizes="48x48" />\n    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />\n    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />\n    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />\n</head>`)
+        .replace(/<\/head>/i, `    ${tags}\n    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />\n    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2" />\n    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2" />\n    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />\n</head>`)
     } catch (e) {
       console.error('SEO injection failed for static page:', e)
     }
