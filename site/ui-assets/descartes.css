@@ -26,6 +26,11 @@
 .dsc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; background: #832A22; color: #F6E9E4; }
 .dsc-title { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.2; color: #FFFFFF; }
 .dsc-sub { margin: 2px 0 0; font-size: 13px; color: #E2B9B1; }
+.dsc-tools { display: flex; align-items: center; gap: 4px; flex: none; }
+.dsc-full-btn { flex: none; width: 40px; height: 40px; border: 0; background: transparent; color: #F6E9E4; cursor: pointer; display: grid; place-items: center; border-radius: 4px; }
+.dsc-full-btn:hover { background: rgba(255, 255, 255, .14); }
+.dsc-full-btn:focus-visible { outline: 3px solid #BFE6F2; outline-offset: 2px; }
+.dsc-full-btn svg { display: block; }
 .dsc-close { flex: none; width: 40px; height: 40px; border: 0; background: transparent; color: #F6E9E4; cursor: pointer; display: grid; place-items: center; border-radius: 4px; }
 .dsc-close:hover { background: rgba(255, 255, 255, .14); }
 
@@ -57,6 +62,16 @@
 .dsc-send:hover { background: #6E231D; }
 .dsc-send:disabled { background: #B58A85; cursor: default; }
 .dsc-note { margin: 0; padding: 10px 20px 12px; font-size: 12.5px; line-height: 1.4; color: #4A5872; background: #F7F9F7; }
+
+/* Full screen: the panel fills the viewport and the conversation sits in a readable centred column. */
+.dsc-panel.dsc-full { inset: 0; right: 0; bottom: 0; width: 100vw; height: 100vh; height: 100dvh; border: 0; border-radius: 0; }
+.dsc-full { --dsc-gutter: max(20px, calc((100vw - 820px) / 2)); }
+.dsc-full .dsc-head { padding-left: var(--dsc-gutter); padding-right: max(12px, calc(var(--dsc-gutter) - 8px)); }
+.dsc-full .dsc-log { padding: 28px var(--dsc-gutter); gap: 22px; }
+.dsc-full .dsc-text { font-size: 17.5px; line-height: 1.6; }
+.dsc-full .dsc-input { padding-left: var(--dsc-gutter); font-size: 17px; height: 62px; }
+.dsc-full .dsc-send { width: 72px; }
+.dsc-full .dsc-note { padding-left: var(--dsc-gutter); padding-right: var(--dsc-gutter); }
 
 @media (max-width: 520px) {
   .dsc-launch { right: 16px; bottom: 16px; }
