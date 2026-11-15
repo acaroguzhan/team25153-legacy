@@ -63,6 +63,38 @@ mix-blend-mode:multiply;
 .nm{position:relative;display:inline-block}.nsub{display:none;position:absolute;left:-16px;top:100%;z-index:50;margin:0;padding:14px 0 0;list-style:none;min-width:210px}.nsub li{background:#6E231D}.nsub li:first-child{border-top:2px solid #E2B9B1}.nsub a{display:block;padding:11px 18px;white-space:nowrap;font-size:15px}.nsub a small{display:block;font-size:12px;color:#E2B9B1}.nsub a:hover,.nsub a:focus-visible{background:#832A22}.nm:hover .nsub,.nm:focus-within .nsub{display:block}
 .nbtn{font:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}.nm.open .nsub{display:block}
 .acct{display:inline-flex;align-items:center;margin-left:6px;color:#F6E9E4;line-height:0;border-radius:50%}.acct:hover{color:#FFFFFF}.acct svg{display:block}@media(max-width:760px){header>div{position:relative}.acct{position:absolute;top:18px;right:32px;margin:0}}
+
+.rp{max-width:1240px;margin:0 auto;padding:72px 32px 88px}
+.rp-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:26px}
+.rp-head>*{background:#F7F9F7}
+.rp-head h2{margin:0;font-size:clamp(40px,4.6vw,64px);line-height:.95;font-weight:800;font-stretch:72%;color:#3C4E6A}
+.rp-grid{display:grid;grid-template-columns:5fr 7fr;border:1px solid #CFDDD6;border-radius:6px;overflow:hidden;background:#FFFFFF}
+.rp-list{display:flex;flex-direction:column;background:#F7F9F7;border-right:1px solid #CFDDD6}
+.rp-row{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:22px 30px 20px;border:0;border-top:1px solid #CFDDD6;background:none;font:inherit;text-align:left;width:100%;cursor:pointer;text-decoration:none;color:#3C4E6A}
+.rp-row:first-child{border-top:0}
+.rp-row .n{font-size:clamp(36px,3.8vw,54px);line-height:.95;font-weight:800;font-stretch:70%;letter-spacing:-.005em}
+.rp-row .s{font-size:14px;font-weight:600;color:#4A5872;white-space:nowrap}
+.rp-row:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:#832A22;transform:scaleY(0);transform-origin:top;transition:transform .18s}
+.rp-row:hover,.rp-row[aria-current="true"]{background:#FFFFFF;color:#832A22}
+.rp-row[aria-current="true"]:before{transform:scaleY(1)}
+.rp-row:focus-visible{outline:3px solid #3C4E6A;outline-offset:-3px}
+.rp-stage{position:relative;display:flex;flex-direction:column;min-height:460px;background-color:#FFFFFF;background-image:linear-gradient(rgba(131,42,34,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(131,42,34,.05) 1px,transparent 1px);background-size:32px 32px}
+.rp-meta{position:absolute;top:24px;left:30px;margin:0;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#832A22}
+.rp-img{flex:1;display:flex;align-items:center;justify-content:center;padding:70px 40px 10px}
+.rp-img img{display:block;max-width:100%;max-height:330px;width:auto;height:auto;transition:opacity .18s}
+.rp-img .q{font-size:170px;line-height:1;font-weight:800;font-stretch:70%;color:#E2B9B1}
+.rp-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:18px 30px;border-top:1px solid #CFDDD6;background:rgba(255,255,255,.94)}
+.rp-tag{margin:0;flex:1 1 260px;font-size:18px;font-style:italic;color:#3C4E6A}
+.rp-cta{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;background:#832A22;color:#F6E9E4;border-radius:4px;font-size:16px;font-weight:700;text-decoration:none}
+.rp-cta:hover{background:#6E231D;color:#FFFFFF}.rp-cta[hidden]{display:none}
+@media(max-width:860px){
+.rp{padding:56px 20px 64px}.rp-grid{grid-template-columns:1fr}
+.rp-list{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid #CFDDD6}
+.rp-row{flex:none;width:auto;padding:16px 20px;border-top:0;border-left:1px solid #CFDDD6}.rp-row:first-child{border-left:0}
+.rp-row .n{font-size:30px}.rp-row .s{display:none}
+.rp-row:before{left:0;right:0;top:auto;bottom:0;width:auto;height:5px;transform:scaleX(0);transform-origin:left}.rp-row[aria-current="true"]:before{transform:scaleX(1)}
+.rp-stage{min-height:380px}.rp-img{padding:64px 20px 8px}.rp-img img{max-height:240px}.rp-img .q{font-size:120px}
+}
 </style>
 
 <link rel="stylesheet" href="/ui-assets/descartes.css">
@@ -173,66 +205,28 @@ Maybe later
 
 <main class="paper">
 
-<section id="robots" style="max-width:1240px;margin:0 auto;padding:72px 32px 80px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px 64px">
+<section id="robots" class="rp">
 
-<div style="flex:0 1 260px;min-width:0;background:#F7F9F7;padding:4px 0">
-<h2 style="margin:0 0 10px;font-size:40px;line-height:.95;font-weight:800;font-stretch:70%;color:#3C4E6A">Our robots</h2>
+<div class="rp-head">
+<h2>Our robots</h2>
 <a href="/portfolio" style="font-size:15px;font-weight:600">See our portfolios</a>
 </div>
 
-<div style="flex:1 1 640px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border:1px solid #CFDDD6;border-radius:6px;overflow:hidden">
-
-<a class="rc" href="#">
-<div class="ri">
-<span aria-hidden="true" style="font-size:64px;line-height:1;font-weight:800;font-stretch:75%;color:#E2B9B1">?</span>
+<div class="rp-grid">
+<div class="rp-list" role="group" aria-label="Choose a robot">
+<button type="button" class="rp-row" data-name="Hornet" data-season="2026 – 27" data-game="BIOBUZZ" data-tag="Our next robot is in the works." data-img="" data-href="" data-cta=""><span class="n">Hornet</span><span class="s">2026 – 27</span></button>
+<a class="rp-row" href="/starterbot" data-name="Kaboom" data-season="Starterbot" data-game="FTC STARTERBOT" data-tag="Explore KABOOM's CAD design, engineering and code." data-img="/kaboom.png" data-href="/starterbot" data-cta="Explore Kaboom"><span class="n">Kaboom</span><span class="s">Starterbot</span></a>
+<a class="rp-row" href="/robots/cerberon" data-name="Cerberon" data-season="2025 – 26" data-game="FTC DECODE" data-tag="Power. Precision. Three Heads Forward." data-img="/ui-assets/cerberon.png" data-href="/robots/cerberon" data-cta="Meet Cerberon" aria-current="true"><span class="n">Cerberon</span><span class="s">2025 – 26</span></a>
+<a class="rp-row" href="/robots/hilda" data-name="Hilda" data-season="2024 – 25" data-game="FTC INTO THE DEEP" data-tag="Into the Deep, Beyond All Limits." data-img="/ui-assets/hilda.png" data-href="/robots/hilda" data-cta="Meet Hilda"><span class="n">Hilda</span><span class="s">2024 – 25</span></a>
+<a class="rp-row" href="/robots/centerstage" data-name="X" data-season="2023 – 24" data-game="FTC CENTERSTAGE" data-tag="Precision on Every Axis." data-img="/ui-assets/centerstage.png" data-href="/robots/centerstage" data-cta="Meet X"><span class="n">X</span><span class="s">2023 – 24</span></a>
 </div>
-<p class="rs">2026 – 27</p>
-<h3 class="rn">Hornet</h3>
-<span class="rd" aria-hidden="true"></span>
-<p class="rg">Coming soon</p>
-</a>
-
-<a class="rc" href="/starterbot">
-<div class="ri">
-<img src="/kaboom.png" alt="KABOOM Starterbot">
+<div class="rp-stage" aria-live="polite">
+<p class="rp-meta">2025 – 26 · FTC DECODE</p>
+<div class="rp-img"><img src="/ui-assets/cerberon.png" alt="CAD render of robot Cerberon"></div>
+<div class="rp-foot"><p class="rp-tag">Power. Precision. Three Heads Forward.</p><a class="rp-cta" href="/robots/cerberon">Meet Cerberon &rarr;</a></div>
 </div>
-<p class="rs">STARTERBOT</p>
-<h3 class="rn">Kaboom</h3>
-<span class="rd" aria-hidden="true"></span>
-<p class="rg">FTC STARTERBOT</p>
-</a>
-
-<a class="rc" href="/robots/cerberon">
-<div class="ri">
-<img src="/ui-assets/cerberon.png" alt="CAD render of robot Cerberon">
 </div>
-<p class="rs">2025 – 26</p>
-<h3 class="rn">Cerberon</h3>
-<span class="rd" aria-hidden="true"></span>
-<p class="rg">FTC DECODE</p>
-</a>
 
-<a class="rc" href="/robots/hilda">
-<div class="ri">
-<img src="/ui-assets/hilda.png" alt="CAD render of robot Hilda">
-</div>
-<p class="rs">2024 – 25</p>
-<h3 class="rn">Hilda</h3>
-<span class="rd" aria-hidden="true"></span>
-<p class="rg">FTC INTO THE DEEP</p>
-</a>
-
-<a class="rc" href="/robots/centerstage">
-<div class="ri">
-<img src="/ui-assets/centerstage.png" alt="CAD render of robot X">
-</div>
-<p class="rs">2023 – 24</p>
-<h3 class="rn">X</h3>
-<span class="rd" aria-hidden="true"></span>
-<p class="rg">FTC CENTERSTAGE</p>
-</a>
-
-</div>
 </section>
 
 <section style="background:#FFFFFF;border-top:1px solid #CFDDD6;border-bottom:1px solid #CFDDD6">
@@ -340,6 +334,24 @@ Maybe later
 
 </div>
 
+<script>
+(function(){
+  var rows=[].slice.call(document.querySelectorAll('.rp-row')),meta=document.querySelector('.rp-meta'),box=document.querySelector('.rp-img'),tag=document.querySelector('.rp-tag'),cta=document.querySelector('.rp-cta')
+  rows.forEach(function(r){if(r.dataset.img)new Image().src=r.dataset.img})
+  function select(r){
+    rows.forEach(function(x){x.removeAttribute('aria-current')});r.setAttribute('aria-current','true')
+    var d=r.dataset;meta.textContent=d.season+' \u00b7 '+d.game;tag.textContent=d.tag
+    if(d.img){var img=document.createElement('img');img.src=d.img;img.alt='CAD render of robot '+d.name;box.replaceChildren(img)}
+    else{var q=document.createElement('span');q.className='q';q.setAttribute('aria-hidden','true');q.textContent='?';box.replaceChildren(q)}
+    if(d.href){cta.hidden=false;cta.href=d.href;cta.textContent=d.cta+' \u2192'}else{cta.hidden=true}
+  }
+  rows.forEach(function(r){
+    r.addEventListener('mouseenter',function(){select(r)})
+    r.addEventListener('focus',function(){select(r)})
+    r.addEventListener('click',function(e){if(!r.dataset.href||matchMedia('(hover:none)').matches){e.preventDefault();select(r)}})
+  })
+})();
+</script>
 <script defer src="/ui-assets/descartes.js"></script>
 
 </body>
