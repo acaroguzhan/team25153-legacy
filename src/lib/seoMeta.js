@@ -153,13 +153,6 @@ export const STATIC = {
     description:
       'The FTC community forums and statistics sites we use for questions and scouting: r/FTC, Chief Delphi, FTC Secrets, The Orange Alliance and more.',
   },
-  '/media': {
-    file: 'media.html',
-    sitemap: '0.6',
-    title: 'Photos, Videos & Podcast',
-    description:
-      'Photos from our FTC competition days, the game reveal videos for DECODE, INTO THE DEEP and CENTERSTAGE, and the BIOBUZZ podcast from Cartesian Robotics #25153.',
-  },
   '/branding': {
     file: 'branding.html',
     parent: '/resources',
