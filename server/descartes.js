@@ -36,16 +36,66 @@ function getApiKey() {
 const MAX_MESSAGES = 20
 const MAX_CHARS = 2000
 
-let manualContext = null
-function getManualContext() {
-  if (manualContext === null) {
+// Sending the whole manual (~83k tokens) with every message made answers slow
+// and tripped upstream rate limits. Instead, rank the pages against the
+// question and send only the best few.
+const STOP = new Set(
+  ('a an the and or of to in on for with is are was were be do does did how what when where why which who can could should would will ' +
+    'i you we it this that these those my our your their at as by from about into than then if there any all not no yes me us ' +
+    'hi hello hey thanks thank please ok okay yo sup').split(' '),
+)
+const tokenize = (t) => (String(t).toLowerCase().match(/[a-z0-9\u011f\u00fc\u015f\u0131\u00f6\u00e7]+/g) || []).filter((w) => w.length > 1 && !STOP.has(w))
+const TOP_PAGES = 6
+const MIN_SCORE = 3
+
+let manualIndex = null
+function getManualIndex() {
+  if (manualIndex === null) {
     const pages = JSON.parse(fs.readFileSync(MANUAL_FILE, 'utf8'))
-    manualContext =
-      '\n\n--- FULL COMPETITION MANUAL (all pages) ---\n' +
-      pages.map((p) => `[SAYFA ${p.page}]:\n${p.content}\n\n`).join('') +
-      '--- END OF MANUAL ---\n'
+    const df = new Map()
+    const docs = pages.map((p) => {
+      const tf = new Map()
+      for (const w of tokenize(p.content)) tf.set(w, (tf.get(w) || 0) + 1)
+      for (const w of tf.keys()) df.set(w, (df.get(w) || 0) + 1)
+      return { page: p.page, content: p.content, tf }
+    })
+    manualIndex = { docs, df, n: docs.length }
   }
-  return manualContext
+  return manualIndex
+}
+
+export function selectPages(query) {
+  const terms = [...new Set(tokenize(query))]
+  if (!terms.length) return []
+  const { docs, df, n } = getManualIndex()
+  const scored = docs
+    .map((d) => {
+      let score = 0
+      for (const t of terms) {
+        const f = d.tf.get(t)
+        if (f) score += (1 + Math.log(f)) * Math.log(1 + n / df.get(t))
+      }
+      return { d, score }
+    })
+    .filter((x) => x.score >= MIN_SCORE)
+    .sort((x, y) => y.score - x.score)
+    .slice(0, TOP_PAGES)
+  return scored.map((x) => x.d).sort((x, y) => x.page - y.page)
+}
+
+function manualContextFor(input) {
+  const users = input.filter((m) => m.role === 'user')
+  const last = users[users.length - 1]?.content || ''
+  const prev = users.length > 1 ? users[users.length - 2].content : ''
+  // Short follow-ups ("and in auto?") borrow context from the previous question.
+  const query = last.length < 50 ? `${prev} ${last}` : last
+  const pages = selectPages(query)
+  if (!pages.length) return '\n\n(No manual pages matched this message; answer from general FTC knowledge and do not cite pages.)'
+  return (
+    '\n\n--- MOST RELEVANT MANUAL PAGES (excerpts, not the full manual) ---\n' +
+    pages.map((p) => `[SAYFA ${p.page}]:\n${p.content}\n\n`).join('') +
+    '--- END OF EXCERPTS ---\n'
+  )
 }
 
 // The free model sometimes leaks its reasoning; strip it before replying.
@@ -119,12 +169,19 @@ export function registerDescartes(app) {
       return res.status(429).json({ error: 'Too many questions for now. Please try again in a few minutes.' })
     }
 
+    const wantsStream = req.body?.stream === true
     const messages = [
-      { role: 'system', content: DESCARTES_SYSTEM_PROMPT + getManualContext() },
+      { role: 'system', content: DESCARTES_SYSTEM_PROMPT + manualContextFor(input) },
       ...input.map((m) => ({ role: m.role, content: m.content })),
     ]
 
+    let current = null
+    res.on('close', () => current?.abort())
+
     for (const model of MODELS) {
+      current = new AbortController()
+      const timer = setTimeout(() => current.abort(), 60_000)
+      let started = false
       try {
         const upstream = await fetch('https://openrouter.ai/api/v1/chat/completions', {
           method: 'POST',
@@ -134,22 +191,83 @@ export function registerDescartes(app) {
             'X-Title': 'Descartes FTC',
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ model, messages, temperature: 0.5, max_tokens: 2048 }),
-          signal: AbortSignal.timeout(45_000),
+          body: JSON.stringify({ model, messages, temperature: 0.4, max_tokens: 700, stream: wantsStream }),
+          signal: current.signal,
         })
         if (!upstream.ok) {
           console.error('descartes:', model, 'upstream status', upstream.status)
           continue
         }
-        const data = await upstream.json()
-        const reply = cleanReply(data?.choices?.[0]?.message?.content)
-        if (!reply) {
-          console.error('descartes:', model, 'empty reply')
+
+        if (!wantsStream) {
+          const data = await upstream.json()
+          const reply = cleanReply(data?.choices?.[0]?.message?.content)
+          if (!reply) {
+            console.error('descartes:', model, 'empty reply')
+            continue
+          }
+          return res.json({ reply })
+        }
+
+        // Server-sent events: {"d": "new text"}, {"r": "full replacement"}, then [DONE].
+        const reader = upstream.body.getReader()
+        const decoder = new TextDecoder()
+        const write = (obj) => res.write(`data: ${typeof obj === 'string' ? obj : JSON.stringify(obj)}\n\n`)
+        let buf = ''
+        let raw = ''
+        let sent = ''
+        read: while (true) {
+          const { done, value } = await reader.read()
+          if (done) break
+          buf += decoder.decode(value, { stream: true })
+          let nl
+          while ((nl = buf.indexOf('\n')) >= 0) {
+            const line = buf.slice(0, nl).trim()
+            buf = buf.slice(nl + 1)
+            if (!line.startsWith('data:')) continue
+            const payload = line.slice(5).trim()
+            if (payload === '[DONE]') break read
+            let json
+            try { json = JSON.parse(payload) } catch { continue }
+            const piece = json?.choices?.[0]?.delta?.content
+            if (!piece) continue
+            raw += piece
+            const cleaned = cleanReply(raw)
+            if (!cleaned) continue
+            if (!started) {
+              started = true
+              res.writeHead(200, {
+                'Content-Type': 'text/event-stream; charset=utf-8',
+                'Cache-Control': 'no-cache, no-transform',
+                Connection: 'keep-alive',
+                'X-Accel-Buffering': 'no',
+              })
+              res.flushHeaders?.()
+            }
+            if (cleaned.startsWith(sent)) {
+              const delta = cleaned.slice(sent.length)
+              if (delta) write({ d: delta })
+            } else {
+              write({ r: cleaned })
+            }
+            sent = cleaned
+          }
+        }
+        if (!started) {
+          console.error('descartes:', model, 'empty stream')
           continue
         }
-        return res.json({ reply })
+        write('[DONE]')
+        return res.end()
       } catch (e) {
         console.error('descartes:', model, 'request failed:', e?.name || 'error')
+        if (started) {
+          // Already streaming: we cannot switch models mid-answer.
+          try { res.write(`data: ${JSON.stringify({ err: 'The answer was cut off. Please try again.' })}\n\n`) } catch {}
+          return res.end()
+        }
+      } finally {
+        clearTimeout(timer)
       }
     }
     res.status(502).json({ error: 'The assistant is unavailable right now. Please try again.' })
