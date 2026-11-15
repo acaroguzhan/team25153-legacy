@@ -6,12 +6,12 @@
   var KEY = 'descartes_chat_v1';
   var MANUAL = '/descartes/game-manual.pdf';
   var GREETING = "Hello. I am Descartes, the team's guide to FTC. Ask me about the rulebook, our design process, or how competitions work.";
-  var state = { open: false, messages: [] };
+  var state = { open: false, full: false, messages: [] };
   var busy = false;
 
   try {
     var saved = JSON.parse(sessionStorage.getItem(KEY));
-    if (saved && Array.isArray(saved.messages)) state = { open: !!saved.open, messages: saved.messages.slice(-20) };
+    if (saved && Array.isArray(saved.messages)) state = { open: !!saved.open, full: !!saved.full, messages: saved.messages.slice(-20) };
   } catch (e) {}
   function persist() { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 
@@ -54,7 +54,12 @@
   heads.appendChild(el('p', 'dsc-sub', 'Cartesian Robotics #25153 · rulebook & design'));
   var close = el('button', 'dsc-close'); close.type = 'button'; close.setAttribute('aria-label', 'Close chat');
   close.appendChild(icon(['M5 5l14 14', 'M19 5L5 19'], 20));
-  head.appendChild(heads); head.appendChild(close);
+  var ICON_EXPAND = ['M15 3h6v6', 'M9 21H3v-6', 'M21 3l-7 7', 'M3 21l7-7'];
+  var ICON_COLLAPSE = ['M4 14h6v6', 'M20 10h-6V4', 'M14 10l7-7', 'M3 21l7-7'];
+  var full = el('button', 'dsc-full-btn'); full.type = 'button';
+  var tools = el('div', 'dsc-tools');
+  tools.appendChild(full); tools.appendChild(close);
+  head.appendChild(heads); head.appendChild(tools);
 
   var log = el('div', 'dsc-log');
   log.setAttribute('role', 'log'); log.setAttribute('aria-live', 'polite');
@@ -131,10 +136,28 @@
     state.messages.forEach(function (m) { addMsg(m.role, m.content); });
   }
 
+  /* Fullscreen: the panel fills the viewport; the page behind stops scrolling. */
+  function applyFull() {
+    var on = state.open && state.full;
+    panel.classList.toggle('dsc-full', state.full);
+    scrim.hidden = !state.open || state.full;
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+    full.textContent = '';
+    full.appendChild(icon(state.full ? ICON_COLLAPSE : ICON_EXPAND, 20));
+    full.setAttribute('aria-label', state.full ? 'Exit full screen' : 'Enter full screen');
+    full.setAttribute('aria-pressed', state.full ? 'true' : 'false');
+    full.title = state.full ? 'Exit full screen' : 'Full screen';
+  }
+  function setFull(on) {
+    state.full = on; persist(); applyFull();
+    log.scrollTop = log.scrollHeight; input.focus();
+  }
+
   function setOpen(open, focus) {
     state.open = open; persist();
-    panel.hidden = scrim.hidden = !open;
+    panel.hidden = !open;
     launch.hidden = open;
+    applyFull();
     if (open) { log.scrollTop = log.scrollHeight; if (focus !== false) input.focus(); }
     else if (focus !== false) launch.focus();
   }
@@ -142,7 +165,11 @@
   launch.addEventListener('click', function () { setOpen(true); });
   close.addEventListener('click', function () { setOpen(false); });
   scrim.addEventListener('click', function () { setOpen(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && state.open) setOpen(false); });
+  full.addEventListener('click', function () { setFull(!state.full); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !state.open) return;
+    if (state.full) setFull(false); else setOpen(false);   /* first Esc leaves full screen, second closes */
+  });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
