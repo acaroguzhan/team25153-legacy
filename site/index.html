@@ -102,6 +102,12 @@ Maybe later
   var closeButton=document.getElementById('kaboom-popup-close');
   var dismissButton=document.getElementById('kaboom-popup-dismiss');
 
+  // Show once per browser session; marked as seen when shown so leaving via "View Details" counts too.
+  try{
+    if(sessionStorage.getItem('kaboomPopupSeen')){overlay.remove();return;}
+    sessionStorage.setItem('kaboomPopupSeen','1');
+  }catch(e){}
+
   function closePopup(){
     overlay.classList.add('is-hidden');
     document.body.style.overflow='';
