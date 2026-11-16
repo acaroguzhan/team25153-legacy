@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartesian Robotics #25153 — BioBuzz podcast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&amp;display=swap">
+<style>
+body{margin:0;background:#F7F9F7}
+a{color:#3C4E6A}a:hover{color:#832A22}
+.paper{background-color:#F7F9F7;background-image:linear-gradient(#CFDDD6 1px,transparent 1px),linear-gradient(90deg,#CFDDD6 1px,transparent 1px),linear-gradient(#E4ECE8 1px,transparent 1px),linear-gradient(90deg,#E4ECE8 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.plain{background-color:#F7F9F7}
+.navlink{color:#F6E9E4;text-decoration:none}.navlink:hover{color:#FFFFFF;text-decoration:underline}
+.crumb a{color:#E2B9B1}.crumb a:hover{color:#FFFFFF}
+.foot a{color:#F6E9E4;text-decoration:none}.foot a:hover{color:#FFFFFF;text-decoration:underline}
+a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
+.play{width:64px;height:64px;flex:0 0 auto;border:0;border-radius:50%;background:#832A22;color:#F6E9E4;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.play:hover{background:#6E231D}
+.play:focus-visible{outline:3px solid #3C4E6A;outline-offset:3px}
+.ctl{min-width:44px;height:44px;padding:0 10px;border:1px solid #8C9AAE;border-radius:4px;background:#FFFFFF;color:#3C4E6A;font:inherit;font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;font-variant-numeric:tabular-nums}
+.ctl:hover{border-color:#3C4E6A;color:#1C2433}
+.ctl:focus-visible{outline:3px solid #3C4E6A;outline-offset:2px}
+.seek{width:100%;margin:0;accent-color:#832A22;height:24px;cursor:pointer}
+.vol{width:120px;margin:0;accent-color:#3C4E6A;cursor:pointer}
+.nm{position:relative;display:inline-block}.nsub{display:none;position:absolute;left:-16px;top:100%;z-index:50;margin:0;padding:14px 0 0;list-style:none;min-width:210px}.nsub li{background:#6E231D}.nsub li:first-child{border-top:2px solid #E2B9B1}.nsub a{display:block;padding:11px 18px;white-space:nowrap;font-size:15px}.nsub a small{display:block;font-size:12px;color:#E2B9B1}.nsub a:hover,.nsub a:focus-visible{background:#832A22}.nm:hover .nsub,.nm:focus-within .nsub{display:block}
+.nbtn{font:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}.nm.open .nsub{display:block}
+.acct{display:inline-flex;align-items:center;margin-left:6px;color:#F6E9E4;line-height:0;border-radius:50%}.acct:hover{color:#FFFFFF}.acct svg{display:block}@media(max-width:760px){header>div{position:relative}.acct{position:absolute;top:18px;right:32px;margin:0}}
+</style>
+<link rel="stylesheet" href="/ui-assets/descartes.css?v=4">
+  <script defer src="/ui-assets/google-analytics.js"></script>
+</head>
+<body>
+<div style="font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; color: #1C2433; font-size: 17px; line-height: 1.6">
+
+<header style="background: #832A22; border-bottom: 1px solid #6E231D">
+<div style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
+<a href="/tr" aria-label="Cartesian Robotics ana sayfa" style="display: block; line-height: 0"><img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height: 34px; width: auto"></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; font-size: 16px">
+<a class="navlink" href="/tr/awards">Takım</a>
+<div class="nm"><button type="button" class="navlink nbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Robotlarımız</button><ul class="nsub"><li><a class="navlink" href="/tr/robots/cerberon">Cerberon<small>DECODE · 2025–26</small></a></li><li><a class="navlink" href="/tr/robots/hilda">HILDA<small>INTO THE DEEP · 2024–25</small></a></li><li><a class="navlink" href="/tr/robots/centerstage">X<small>CENTERSTAGE · 2023–24</small></a></li><li><a class="navlink" href="/starterbot">Kaboom<small>STARTERBOT · AÇIK KAYNAK</small></a></li></ul></div>
+<a class="navlink" href="/tr/portfolio">Portfolyo</a>
+<a class="navlink" href="/tr/resources">Kaynaklar</a>
+<a class="navlink" href="/tr/podcast" aria-current="page" style="text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px">Podcast</a>
+<a class="navlink" href="/tr/support">Bize destek olun</a>
+<!--lang--><a class="navlink" href="/podcast" hreflang="en" lang="en" title="English" style="font-weight:700;letter-spacing:.04em">EN</a><!--/lang-->
+<a class="acct" href="/tr/learn" aria-label="Öğrenme Merkezi girişi" title="Öğrenme Merkezi girişi"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="acct-clip"><circle cx="20" cy="20" r="17.4"/></clipPath></defs><circle cx="20" cy="20" r="18.4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="20" cy="14.6" r="6" fill="currentColor"/><ellipse cx="20" cy="40" rx="16.5" ry="12.5" fill="currentColor" clip-path="url(#acct-clip)"/></svg></a>
+</nav>
+</div>
+</header>
+
+<section style="background: #832A22; color: #F6E9E4">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 72px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px 72px">
+<div style="flex: 1 1 380px; min-width: 0">
+<nav class="crumb" aria-label="Breadcrumb" style="font-size: 15px; color: #E2B9B1; margin-bottom: 16px"><a href="/tr">Cartesian Robotics</a><span aria-hidden="true" style="margin: 0 8px">›</span><span aria-current="page" style="color: #F6E9E4">Podcast</span></nav>
+<h1 style="margin: 0; font-size: clamp(56px, 7vw, 104px); line-height: 0.9; font-weight: 800; font-stretch: 70%; letter-spacing: -0.01em; color: #F6E9E4">BioBuzz Podcast</h1>
+</div>
+<p style="flex: 1 1 420px; min-width: 0; max-width: 32em; margin: 0; font-size: 19px; line-height: 1.55; color: #EDCFC8">BioBuzz sezonu podcast'imiz — Cartesian Robotics #25153 oyunu, stratejimizi ve bu yıl FTC için robot yapmanın nasıl bir şey olduğunu anlatıyor. Farklı FTC konularında yeni bölümler sezon boyunca yayımlanır.</p>
+</div>
+</section>
+
+<main class="paper">
+<section style="max-width: 1240px; margin: 0 auto; padding: 88px 32px 120px">
+
+<article style="display: flex; flex-wrap: wrap; gap: 24px 56px; border-top: 2px solid #3C4E6A; padding-top: 28px; background: #F7F9F7">
+<p aria-hidden="true" style="flex: 0 0 auto; margin: 0; font-size: 120px; line-height: 0.8; font-weight: 800; font-stretch: 65%; color: #832A22; font-variant-numeric: tabular-nums">01</p>
+
+<div style="flex: 1 1 520px; min-width: 0">
+<h2 style="margin: 0 0 4px; font-size: clamp(30px, 3.2vw, 44px); line-height: 1; font-weight: 800; font-stretch: 72%; color: #1C2433">Oyun ve stratejimiz</h2>
+<p style="margin: 0 0 16px; font-size: 15px; color: #4A5872">Bölüm 1, İngilizce. Cartesian Robotics #25153, 44 dk.</p>
+<p style="margin: 0 0 28px; max-width: 36em">Cartesian Robotics #25153 oyunu, stratejimizi ve bu yıl FTC için robot yapmanın nasıl bir şey olduğunu anlatıyor.</p>
+
+<div style="background: #FFFFFF; border: 1px solid #CFDDD6; border-radius: 4px; padding: 20px 24px">
+<div style="display: flex; align-items: center; gap: 20px">
+<audio id="aud" src="https://team25153.com/media/biobuzz-podcast-en.mp3" preload="metadata"></audio>
+<button class="play" id="pod-play" type="button" aria-label="Bölümü oynat" aria-pressed="false">
+<svg id="ico-play" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"></path></svg>
+<svg id="ico-pause" hidden aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1"></rect><rect x="13.5" y="5" width="4" height="14" rx="1"></rect></svg>
+</button>
+<div style="flex: 1 1 auto; min-width: 0">
+<label for="pod-seek" class="sr" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Bölümdeki konum</label>
+<input id="pod-seek" class="seek" type="range" min="0" max="2689" step="1" value="0">
+<div style="display: flex; justify-content: space-between; font-size: 14px; color: #4A5872; font-variant-numeric: tabular-nums"><span id="pod-cur">0:00</span><span id="pod-dur">44:49</span></div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button class="ctl" type="button" id="pod-back" aria-label="15 saniye geri"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.5-5.8"></path><path d="M4 4v4h4"></path></svg>15</button>
+<button class="ctl" type="button" id="pod-fwd" aria-label="15 saniye ileri">15<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"></path><path d="M20 4v4h-4"></path></svg></button>
+<button class="ctl" type="button" id="pod-rate" aria-label="Oynatma hızı 1×">1×</button>
+</div>
+<div style="display: flex; align-items: center; gap: 10px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3C4E6A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7"></path></svg>
+<label for="pod-vol" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Ses</label>
+<input id="pod-vol" class="vol" type="range" min="0" max="100" step="1" value="100">
+</div>
+</div>
+</div>
+
+<a href="https://team25153.com/media/biobuzz-podcast-en.mp3" download style="display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 15px; font-weight: 600"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>Bölümü indir</a>
+</div>
+</article>
+
+</section>
+</main>
+
+<footer id="contact" class="foot" style="background: #6E231D; color: #EDCFC8">
+<div style="max-width: 1240px; margin: 0 auto; padding: 64px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px 64px">
+<div style="flex: 1.4 1 300px; min-width: 0">
+<img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height: 40px; width: auto; display: block; margin-bottom: 20px">
+<p style="margin: 0 0 14px; max-width: 26em; font-size: 15px; line-height: 1.65">Düşünmenin ve üretmenin gücüne inanan, öğrenci liderliğindeki bir FTC robotik takımı.</p>
+<p style="margin: 0; font-size: 22px; font-weight: 700; font-style: italic; font-stretch: 80%; color: #F6E9E4">"Düşünüyorum, öyleyse yapabilirim."</p>
+</div>
+<nav aria-label="Quick links" style="flex: 0 1 200px; font-size: 15px; line-height: 2">
+<h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 700; color: #F6E9E4">Hızlı bağlantılar</h2>
+<a href="/tr/awards" style="display: block">Takım</a>
+<a href="/tr#robots" style="display: block">Robotlarımız</a>
+<a href="/tr/portfolio" style="display: block">Portfolyo</a>
+<a href="/tr/learn" style="display: block">Öğren</a>
+<a href="/tr/resources" style="display: block">Kaynaklar</a>
+<a href="/tr/support" style="display: block">Bize Destek Olun</a>
+<a href="/join" style="display: block">Bize Katılın</a>
+<a href="/tr/contact" style="display: block">Bize Ulaşın</a>
+<a href="/tr/ask-descartes" style="display: block">Descartes'a Sor</a>
+</nav>
+<div style="flex: 1 1 260px; min-width: 0; font-size: 15px; line-height: 1.7">
+<h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 700; color: #F6E9E4">İletişim</h2>
+<p style="margin: 0 0 12px">ODTÜ Geliştirme Vakfı Ankara Okulları<br>Üniversiteler, İhsan Doğramacı Blv No:5,<br>06800 Çankaya/Ankara</p>
+<p style="margin: 0"><a href="mailto:cartesian25153@gmail.com">cartesian25153@gmail.com</a><br><a href="https://instagram.com/cartesian25153">@cartesian25153</a></p>
+</div>
+</div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 20px 32px 32px; border-top: 1px solid #8A3A32; font-size: 14px; color: #E2B9B1">© 2026 Cartesian Robotics #25153. Tüm hakları saklıdır.<span aria-hidden="true" style="margin: 0 10px">·</span><a href="/privacy" style="color: #E2B9B1">Gizlilik &amp; Çerezler</a><span aria-hidden="true" style="margin: 0 10px">·</span><button type="button" onclick="window.cartesianCookieSettings &amp;&amp; window.cartesianCookieSettings()" style="font: inherit; color: #E2B9B1; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer">Çerez ayarları</button></div>
+</footer>
+
+</div>
+<script>
+(function () {
+  var a = document.getElementById('aud'), play = document.getElementById('pod-play');
+  var seek = document.getElementById('pod-seek'), cur = document.getElementById('pod-cur'), dur = document.getElementById('pod-dur');
+  var rateBtn = document.getElementById('pod-rate'), vol = document.getElementById('pod-vol');
+  var rates = [1, 1.25, 1.5, 2], ri = 0;
+  function fmt(t) { t = Math.max(0, Math.floor(t || 0)); var m = Math.floor(t / 60), s = t % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
+  function sync() {
+    var p = !a.paused;
+    document.getElementById('ico-play').hidden = p;
+    document.getElementById('ico-pause').hidden = !p;
+    play.setAttribute('aria-pressed', p ? 'true' : 'false');
+    play.setAttribute('aria-label', p ? 'Pause episode' : 'Play episode');
+  }
+  play.addEventListener('click', function () { if (a.paused) a.play(); else a.pause(); });
+  a.addEventListener('play', sync); a.addEventListener('pause', sync); a.addEventListener('ended', sync);
+  a.addEventListener('loadedmetadata', function () { seek.max = Math.floor(a.duration); dur.textContent = fmt(a.duration); });
+  a.addEventListener('timeupdate', function () { seek.value = Math.floor(a.currentTime); cur.textContent = fmt(a.currentTime); seek.setAttribute('aria-valuetext', fmt(a.currentTime) + ' of ' + dur.textContent); });
+  seek.addEventListener('input', function () { a.currentTime = Number(seek.value); cur.textContent = fmt(a.currentTime); });
+  document.getElementById('pod-back').addEventListener('click', function () { a.currentTime = Math.max(0, a.currentTime - 15); });
+  document.getElementById('pod-fwd').addEventListener('click', function () { a.currentTime = Math.min(a.duration || 0, a.currentTime + 15); });
+  rateBtn.addEventListener('click', function () { ri = (ri + 1) % rates.length; a.playbackRate = rates[ri]; rateBtn.textContent = rates[ri] + '×'; rateBtn.setAttribute('aria-label', 'Playback speed ' + rates[ri] + '×'); });
+  vol.addEventListener('input', function () { a.volume = Number(vol.value) / 100; });
+})();
+</script> <script defer src="/ui-assets/descartes.js?v=4"></script>
+</body>
+</html>
