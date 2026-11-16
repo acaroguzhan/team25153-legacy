@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartesian Robotics #25153 — Yazılım</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&amp;display=swap">
+<style>
+body{margin:0;background:#F7F9F7}
+a{color:#3C4E6A}a:hover{color:#832A22}
+.paper{background-color:#F7F9F7;background-image:linear-gradient(#CFDDD6 1px,transparent 1px),linear-gradient(90deg,#CFDDD6 1px,transparent 1px),linear-gradient(#E4ECE8 1px,transparent 1px),linear-gradient(90deg,#E4ECE8 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.plain{background-color:#F7F9F7}
+.navlink{color:#F6E9E4;text-decoration:none}.navlink:hover{color:#FFFFFF;text-decoration:underline}
+.crumb a{color:#E2B9B1}.crumb a:hover{color:#FFFFFF}
+.foot a{color:#F6E9E4;text-decoration:none}.foot a:hover{color:#FFFFFF;text-decoration:underline}
+a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
+.dir{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:0 48px;background:#F7F9F7}
+.lk{display:block;padding:18px 0 20px;border-top:1px solid #B9C4D0;text-decoration:none;color:#1C2433}
+.lk:hover{background:#FFFFFF}
+.lk:hover .lt{color:#832A22;text-decoration:underline}
+.lk:focus-visible{outline:3px solid #3C4E6A;outline-offset:2px}
+.lt{margin:0 0 4px;font-size:19px;line-height:1.25;font-weight:700;color:#1C2433}
+.ld{margin:0 0 6px;font-size:15px;line-height:1.5;color:#4A5872}
+.lu{margin:0;font-size:13px;color:#832A22}
+.grp{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:48px 56px}
+.gh{margin:0 0 6px;font-size:22px;line-height:1.1;font-weight:800;font-stretch:75%;color:#3C4E6A}
+.gl{list-style:none;margin:0;padding:0;background:#F7F9F7;border-bottom:1px solid #CFDDD6}
+.gi{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-top:1px solid #CFDDD6;text-decoration:none;color:#1C2433;font-size:16px}
+.gi:hover .gt{color:#832A22;text-decoration:underline}
+.gi:focus-visible{outline:3px solid #3C4E6A;outline-offset:2px}
+.gt{font-weight:600}
+.gd{flex:0 0 auto;font-size:13px;color:#4A5872}
+.back{display:inline-block;margin-bottom:40px;font-size:15px;font-weight:600}
+code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:0.9em;background:#E9EEF3;color:#1C2433;padding:1px 5px;border-radius:3px}
+pre{margin:0 0 20px;padding:18px 20px;background:#1C2433;color:#E9EEF5;border-radius:4px;overflow-x:auto;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:14px;line-height:1.55}
+pre code{background:none;color:inherit;padding:0;font-size:inherit}
+.mod{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 14px;border:0;border-left:3px solid transparent;background:transparent;color:#3C4E6A;font:inherit;font-size:16px;font-weight:600;text-align:left;cursor:pointer}
+.mod:hover{background:#FFFFFF;color:#1C2433}
+.mod[aria-pressed="true"]{border-left-color:#832A22;background:#FFFFFF;color:#832A22}
+.mod:focus-visible{outline:3px solid #3C4E6A;outline-offset:-3px}
+.mn{font-size:14px;color:#4A5872;font-variant-numeric:tabular-nums;width:22px}
+.art h3{margin:32px 0 10px;font-size:26px;line-height:1.1;font-weight:800;font-stretch:75%;color:#3C4E6A}
+.art p{margin:0 0 16px;max-width:40em}
+.art dl{margin:0 0 16px}
+.art dt{font-weight:700;margin-top:12px}
+.art dd{margin:2px 0 0;max-width:40em}
+.nm{position:relative;display:inline-block}.nsub{display:none;position:absolute;left:-16px;top:100%;z-index:50;margin:0;padding:14px 0 0;list-style:none;min-width:210px}.nsub li{background:#6E231D}.nsub li:first-child{border-top:2px solid #E2B9B1}.nsub a{display:block;padding:11px 18px;white-space:nowrap;font-size:15px}.nsub a small{display:block;font-size:12px;color:#E2B9B1}.nsub a:hover,.nsub a:focus-visible{background:#832A22}.nm:hover .nsub,.nm:focus-within .nsub{display:block}
+.nbtn{font:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}.nm.open .nsub{display:block}
+.acct{display:inline-flex;align-items:center;margin-left:6px;color:#F6E9E4;line-height:0;border-radius:50%}.acct:hover{color:#FFFFFF}.acct svg{display:block}@media(max-width:760px){header>div{position:relative}.acct{position:absolute;top:18px;right:32px;margin:0}}
+</style>
+<link rel="stylesheet" href="/ui-assets/descartes.css?v=4">
+  <script defer src="/ui-assets/google-analytics.js"></script>
+</head>
+<body>
+<div style="font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; color: #1C2433; font-size: 17px; line-height: 1.6">
+
+<header style="background: #832A22; border-bottom: 1px solid #6E231D">
+<div style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
+<a href="/tr" aria-label="Cartesian Robotics ana sayfa" style="display: block; line-height: 0"><img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height: 34px; width: auto"></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; font-size: 16px">
+<a class="navlink" href="/tr/awards">Takım</a>
+<div class="nm"><button type="button" class="navlink nbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Robotlarımız</button><ul class="nsub"><li><a class="navlink" href="/tr/robots/cerberon">Cerberon<small>DECODE · 2025–26</small></a></li><li><a class="navlink" href="/tr/robots/hilda">HILDA<small>INTO THE DEEP · 2024–25</small></a></li><li><a class="navlink" href="/tr/robots/centerstage">X<small>CENTERSTAGE · 2023–24</small></a></li><li><a class="navlink" href="/starterbot">Kaboom<small>STARTERBOT · AÇIK KAYNAK</small></a></li></ul></div>
+<a class="navlink" href="/tr/portfolio">Portfolyo</a>
+<a class="navlink" href="/tr/resources" aria-current="page" style="text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px">Kaynaklar</a>
+<a class="navlink" href="/tr/podcast">Podcast</a>
+<a class="navlink" href="/tr/support">Bize destek olun</a>
+<!--lang--><a class="navlink" href="/resources-software" hreflang="en" lang="en" title="English" style="font-weight:700;letter-spacing:.04em">EN</a><!--/lang-->
+<a class="acct" href="/tr/learn" aria-label="Öğrenme Merkezi girişi" title="Öğrenme Merkezi girişi"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="acct-clip"><circle cx="20" cy="20" r="17.4"/></clipPath></defs><circle cx="20" cy="20" r="18.4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="20" cy="14.6" r="6" fill="currentColor"/><ellipse cx="20" cy="40" rx="16.5" ry="12.5" fill="currentColor" clip-path="url(#acct-clip)"/></svg></a>
+</nav>
+</div>
+</header>
+
+<section style="background: #832A22; color: #F6E9E4">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 72px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px 72px">
+<div style="flex: 1 1 380px; min-width: 0">
+<nav class="crumb" aria-label="Breadcrumb" style="font-size: 15px; color: #E2B9B1; margin-bottom: 16px"><a href="/tr">Cartesian Robotics</a><span aria-hidden="true" style="margin: 0 8px">›</span><a href="/tr/resources">Kaynaklar</a><span aria-hidden="true" style="margin: 0 8px">›</span><span aria-current="page" style="color: #F6E9E4">Yazılım</span></nav>
+<p style="margin: 0 0 8px; font-size: 16px; color: #E2B9B1">Kurs</p>
+<h1 style="margin: 0; font-size: clamp(56px, 7vw, 104px); line-height: 0.9; font-weight: 800; font-stretch: 70%; letter-spacing: -0.01em; color: #F6E9E4">Yazılım</h1>
+</div>
+<p style="flex: 1 1 420px; min-width: 0; max-width: 32em; margin: 0; font-size: 19px; line-height: 1.55; color: #EDCFC8">FTC için beş modüllü Java kursumuz: SDK kurulumu, donanım eşleme, aktarma organı kinematiği, PID kontrol ve görüntü işleme. Altında, üzerine inşa ettiğimiz kütüphaneler ve resmî belgeler var: FTC SDK, FTCLib, Road Runner ve Pedro Pathing.</p>
+</div>
+</section>
+
+<main class="paper">
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 120px">
+<a class="back" href="/tr/resources">← Kaynaklara dön</a>
+<div style="display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-start; margin-bottom: 88px">
+<aside style="flex: 0 1 300px; min-width: 0; background: #F7F9F7; border-top: 2px solid #3C4E6A; padding-top: 14px">
+<p style="margin: 0 0 8px; font-size: 15px; font-weight: 600; color: #832A22">Kurs modülleri</p>
+<ul style="list-style: none; margin: 0 0 20px; padding: 0">
+<li><button class="mod" type="button" data-mod="0" aria-pressed="true"><span class="mn">01</span>FTC Yığını &amp; Kurulum</button></li>
+<li><button class="mod" type="button" data-mod="1" aria-pressed="false"><span class="mn">02</span>Donanım Eşleme &amp; Kontrol</button></li>
+<li><button class="mod" type="button" data-mod="2" aria-pressed="false"><span class="mn">03</span>Aktarma Organı &amp; Kinematik</button></li>
+<li><button class="mod" type="button" data-mod="3" aria-pressed="false"><span class="mn">04</span>İleri Mekanizmalar &amp; PID</button></li>
+<li><button class="mod" type="button" data-mod="4" aria-pressed="false"><span class="mn">05</span>Görüntü İşleme &amp; Otonom</button></li>
+</ul>
+<p style="margin: 0 0 10px; padding-top: 14px; border-top: 1px solid #CFDDD6; font-size: 14px; line-height: 1.5; color: #4A5872">Bu müfredat, Cartesian Robotics'in Java programlama ve FTC donanım kontrolü için iç eğitim standartlarını yansıtır.</p>
+<a href="https://github.com/FIRST-Tech-Challenge/FtcRobotController" style="font-size: 15px; font-weight: 600">Resmî SDK Deposu</a>
+</aside>
+<article style="flex: 1 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #CFDDD6; border-radius: 4px; padding: 36px 40px">
+<div class="art" data-panel="0">
+<p style="margin: 0 0 6px; font-size: 15px; color: #832A22">Modül 01</p>
+<h2 style="margin: 0 0 18px; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; font-weight: 800; font-stretch: 70%; color: #1C2433">FTC Yığını &amp; Kurulum</h2>
+<p>Cartesian Robotics Yazılım Mühendisliği Kursu'na hoş geldiniz. Bu rehber Android Studio'nun temel kurulumunun ötesine geçer ve modern FTC programlamasının mimarisine dalar.</p>
+<h3>Android Studio Ortamı</h3>
+<p>OnBot Java ve Blocks mevcut olsa da rekabetçi takımlar Android Studio'da standartlaşır. Git entegrasyonu, güçlü otomatik tamamlama ve Gradle ile FTCLib ve RoadRunner gibi harici bağımlılıkları ekleme imkânı sunar.</p>
+<p>FTC SDK aslında bir Android uygulama projesidir. Yazdığınız kod, Wi-Fi Direct üzerinden Driver Station ile haberleşen Robot Controller'da (Rev Control Hub veya bir Android telefon) çalışır.</p>
+<h3>OpMode ve LinearOpMode</h3>
+<p>Robotta çalıştırdığınız her şey bu iki temel sınıftan birinden türer.</p>
+<dl><dt>OpMode</dt><dd>Olay güdümlü bir yapı. Şunları siz yazarsınız: <code>init()</code>, <code>init_loop()</code>, and <code>loop()</code> yöntemleri. Sistem şunu çağırır: <code>loop()</code> tekrar tekrar. Güvenlidir ama karmaşık otonom dizileri okumayı zorlaştırabilir.</dd><dt>LinearOpMode</dt><dd>Prosedürel bir yapı. Tek bir şey yazarsınız: <code>runOpMode()</code> yöntemi. Şunu elle çağırmanız gerekir: <code>waitForStart()</code> ve ardından kendi döngünüzü çalıştırın: <code>while(opModeIsActive())</code> döngüsü. Takımımızda hem Auto hem TeleOp için standart budur.</dd></dl>
+<h3>Kullandığımız Kütüphaneler</h3>
+<dl><dt>FTCLib</dt><dd>FRC tarzı komut tabanlı programlamayı, kinematiği ve gelişmiş denetleyicileri (PIDF) FTC'ye getiren bir kütüphane.</dd></dl>
+<dl><dt>RoadRunner</dt><dd>Hareket profili çıkarma ve saf takip (pure pursuit) otonom yol izleme için sektör standardı.</dd></dl>
+</div>
+<div class="art" data-panel="1" hidden>
+<p style="margin: 0 0 6px; font-size: 15px; color: #832A22">Modül 02</p>
+<h2 style="margin: 0 0 18px; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; font-weight: 800; font-stretch: 70%; color: #1C2433">Donanım Eşleme &amp; Kontrol</h2>
+<p>Kod bir motoru hareket ettirmeden önce onu robotun yapılandırma dosyasında bulmalıdır. Bu işlem şunun aracılığıyla yapılır: <code>HardwareMap</code>.</p>
+<h3>Donanımı Başlatma</h3>
+<p>In a <code>LinearOpMode</code>, şunun içinde ilk yapacağınız şey <code>runOpMode()</code> donanım değişkenlerinizi tanımlamak ve bunları Driver Station uygulamasında yapılandırılan adlarla eşlemektir.</p>
+<pre><code>@TeleOp(name="Basic Drive", group="Linear Opmode") public class BasicDriveOpMode extends LinearOpMode { // Declare OpMode members. private DcMotor leftDrive = null; private DcMotor rightDrive = null; @Override public void runOpMode() { // Initialize the hardware variables leftDrive = hardwareMap.get(DcMotor.class, "left_drive"); rightDrive = hardwareMap.get(DcMotor.class, "right_drive"); // Reverse one of the motors so driving forward goes forward leftDrive.setDirection(DcMotor.Direction.REVERSE); rightDrive.setDirection(DcMotor.Direction.FORWARD); // Wait for the game to start (driver presses PLAY) waitForStart(); // run until the end of the match (driver presses STOP) while (opModeIsActive()) { // Main control loop goes here } } }</code></pre>
+
+<h3>Oyun Kolu Girişi &amp; Ölü Bölgeler</h3>
+<p>Oyun kolu joystick'leri dururken nadiren tam olarak şunu döndürür: <code>0.0</code> Bu, robotun yavaşça sürünmesine yol açan "stick drift" sorununa neden olur. Bunu ölü bölgelerle çözeriz.</p>
+<pre><code>double drive = -gamepad1.left_stick_y; // Negative because pushing up is negative Y double turn = gamepad1.right_stick_x; // Apply a deadzone to prevent stick drift if (Math.abs(drive) &lt; 0.05) drive = 0; if (Math.abs(turn) &lt; 0.05) turn = 0; // Calculate power for a basic tank/arcade drive double leftPower = Range.clip(drive + turn, -1.0, 1.0) ; double rightPower = Range.clip(drive - turn, -1.0, 1.0) ; leftDrive.setPower(leftPower); rightDrive.setPower(rightPower);</code></pre>
+
+</div>
+<div class="art" data-panel="2" hidden>
+<p style="margin: 0 0 6px; font-size: 15px; color: #832A22">Modül 03</p>
+<h2 style="margin: 0 0 18px; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; font-weight: 800; font-stretch: 70%; color: #1C2433">Aktarma Organı &amp; Kinematik</h2>
+<p>Mecanum tekerlekler, robotun yönelimini değiştirmeden her yöne hareket etmesini (holonomik sürüş) sağlar. Bu, belirli vektör matematiği gerektirir.</p>
+<h3>Robot Merkezli Mecanum Matematiği</h3>
+<p>Mecanum bir tabanı sürmek için 4 tekerleğin her biri için gücü üç girdiye göre hesaplarız: İleri (Y), Yan (X) ve Dönüş (RX). Payda, birleşik güç 1,0'ı aşarsa tüm motorların orantılı olarak azaltılmasını sağlar.</p>
+<pre><code>double y = -gamepad1.left_stick_y; // Remember, this is reversed! double x = gamepad1.left_stick_x * 1.1; // Counteract imperfect strafing double rx = gamepad1.right_stick_x; // Denominator is the largest motor power (absolute value) or 1 // This ensures all the powers maintain the same ratio, but only when // at least one is out of the range [-1, 1] double denominator = Math.max(Math.abs(y) + Math.abs(x) + Math.abs(rx), 1); double frontLeftPower = (y + x + rx) / denominator; double backLeftPower = (y - x + rx) / denominator; double frontRightPower = (y - x - rx) / denominator; double backRightPower = (y + x - rx) / denominator; frontLeftMotor.setPower(frontLeftPower); backLeftMotor.setPower(backLeftPower); frontRightMotor.setPower(frontRightPower); backRightMotor.setPower(backRightPower);</code></pre>
+
+<h3>Saha Merkezli Sürüş</h3>
+<p>Saha merkezli sürüşte joystick'i "ileri" itmek, robot şu anda hangi yöne bakıyor olursa olsun, robotu her zaman sürücüden uzaklaştırır. Bunun için robotun yönünü Control Hub'ın dahili IMU'sundan (jiroskop) okumak ve joystick vektörlerini döndürmek gerekir.</p>
+<pre><code>// Read IMU heading double botHeading = imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS); // Rotate the movement direction counter to the bot's rotation double rotX = x * Math.cos(-botHeading) - y * Math.sin(-botHeading); double rotY = x * Math.sin(-botHeading) + y * Math.cos(-botHeading); // Then use rotX and rotY in the standard mecanum formula double denominator = Math.max(Math.abs(rotY) + Math.abs(rotX) + Math.abs(rx), 1); double frontLeftPower = (rotY + rotX + rx) / denominator; // ... (continue for other 3 motors)</code></pre>
+
+</div>
+<div class="art" data-panel="3" hidden>
+<p style="margin: 0 0 6px; font-size: 15px; color: #832A22">Modül 04</p>
+<h2 style="margin: 0 0 18px; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; font-weight: 800; font-stretch: 70%; color: #1C2433">İleri Mekanizmalar &amp; PID</h2>
+<p>Kolları, asansörleri veya doğrusal sürgüleri kontrol ederken basit <code>setPower()</code> yeterli değildir. Yer çekimi kolu aşağı çeker ve yavaşlatılmazsa kol sınırlarına çarpar. Bunu PIDF Kontrol ile çözeriz.</p>
+<h3>PIDF Kavramı</h3>
+<dl><dt>Oransal (P)</dt><dd>Temel sürücü. Hedeften ne kadar uzaksanız o kadar çok güç uygulanır.</dd><dt>İntegral (I)</dt><dd>Kol hedefin hemen altında takılı kalırsa zamanla güç ekler (kalıcı durum hatasını giderir).</dd><dt>Türev (D)</dt><dd>"Frenler". Hedefe ne kadar hızlı yaklaştığınıza bakar ve aşmayı önlemek için motoru yavaşlatır.</dd><dt>İleri Besleme (F)</dt><dd>Yer çekimine karşı eklenen sabit bir güç. Asansör için sabittir. Dönen bir kol için kosinüs hesabı gerekir.</dd></dl>
+<h3>FTCLib ile Uygulama</h3>
+<p>Matematiği kendimiz yazmak yerine FTCLib'in PIDController'ını kullanırız. Bu kod şunun içine gelir: <code>while(opModeIsActive())</code> döngüsü.</p>
+<pre><code>// Setup (before loop) PIDController controller = new PIDController(p, i, d); int targetPosition = 500; // Target encoder ticks // Inside main TeleOp loop controller.setPID(p, i, d); int armPos = armMotor.getCurrentPosition(); // Calculate PID power double pid = controller.calculate(armPos, targetPosition); // Calculate Feedforward (ff is a tuned constant for gravity) double ff = Math.cos(Math.toRadians(targetPosition / ticks_in_degree)) * f; // Apply combined power double power = pid + ff; armMotor.setPower(power);</code></pre>
+
+<h3>Ayar İpuçları</h3>
+<p>Kolun kendi ağırlığını taşıyabilmesi için önce her zaman İleri Besleme'yi (F) ayarlayın. Sonra kol hedefe hızla ulaşana kadar P'yi ayarlayın. Hedefi aşıp salınıyorsa D'yi artırarak sönümleyin. I'yı yalnızca kesinlikle gerekliyse kullanın.</p>
+</div>
+<div class="art" data-panel="4" hidden>
+<p style="margin: 0 0 6px; font-size: 15px; color: #832A22">Modül 05</p>
+<h2 style="margin: 0 0 18px; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; font-weight: 800; font-stretch: 70%; color: #1C2433">Görüntü İşleme &amp; Otonom</h2>
+<p>Otonom dönemler, rastgele yerleştirilen oyun elemanlarını okumak ve robotun sahadaki mutlak konumunu belirlemek için AprilTag'lere büyük ölçüde bilgisayarlı görüye dayanır.</p>
+<h3>VisionPortal</h3>
+<p>Yakın zamanda tanıtılan VisionPortal kamera akışlarını yönetir ve birden fazla işlemciyi (AprilTagProcessor ve özel OpenCV hatları gibi) aynı anda bağlamanıza izin verir.</p>
+<pre><code>AprilTagProcessor aprilTag = new AprilTagProcessor.Builder() .setDrawAxes(true) .setDrawCubeProjection(true) .setDrawTagOutline(true) .build(); VisionPortal visionPortal = new VisionPortal.Builder() .setCamera(hardwareMap.get(WebcamName.class, "Webcam 1")) .addProcessor(aprilTag) .build();</code></pre>
+
+<h3>AprilTag Okuma</h3>
+<p>Şunun sırasında: <code>init_loop()</code> veya Auto'nun başında, işlemciyi sorgulayarak algılanan etiketleri bulabilir ve kameraya göre 3B konumlarını çıkarabilirsiniz.</p>
+<pre><code>List&lt;AprilTagDetection&gt; currentDetections = aprilTag.getDetections(); for (AprilTagDetection detection : currentDetections) { if (detection.metadata != null) { telemetry.addLine(String.format("Found Tag %s", detection.metadata.name)); telemetry.addLine(String.format("XYZ %6.1f %6.1f %6.1f (inch)", detection.ftcPose.x, detection.ftcPose.y, detection.ftcPose.z)); telemetry.addLine(String.format("PRY %6.1f %6.1f %6.1f (deg)", detection.ftcPose.pitch, detection.ftcPose.roll, detection.ftcPose.yaw)); } } telemetry.update();</code></pre>
+
+<h3>Durum Makineleri</h3>
+<p>Otonomda eylemleri engelleyici <code>sleep()</code> çağrıları kullanmadan art arda dizmek için Enum'lar ve <code>switch</code> ifadeleriyle bir Sonlu Durum Makinesi (FSM) oluştururuz.</p>
+<pre><code>enum AutoState { DRIVE_TO_SCORE, SCORE, PARK, IDLE } AutoState currentState = AutoState.DRIVE_TO_SCORE; // Inside while(opModeIsActive()) switch (currentState) { case DRIVE_TO_SCORE: if (!drive.isBusy()) { arm.setTarget(1000); currentState = AutoState.SCORE; } break; case SCORE: if (arm.isAtTarget()) { intake.outtake(); currentState = AutoState.PARK; } break; case PARK: // ... break; case IDLE: break; }</code></pre>
+
+</div>
+</article>
+</div>
+<div class="grp">
+<div>
+<h2 class="gh">Resmî belgeler</h2>
+<ul class="gl">
+<li><a class="gi" href="https://ftc-docs.firstinspires.org/en/latest/programming_resources/index.html"><span class="gt">FTC Programlama Kaynakları</span><span class="gd">ftc-docs.firstinspires.org</span></a></li>
+<li><a class="gi" href="https://ftc-docs.firstinspires.org/en/latest/programming_resources/blocks/Blocks-Tutorial.html"><span class="gt">Blocks Programlama Eğitimi</span><span class="gd">ftc-docs.firstinspires.org</span></a></li>
+<li><a class="gi" href="https://ftc-docs.firstinspires.org/en/latest/programming_resources/onbot_java/OnBot-Java-Tutorial.html"><span class="gt">OnBot Java Eğitimi</span><span class="gd">ftc-docs.firstinspires.org</span></a></li>
+<li><a class="gi" href="https://ftc-docs.firstinspires.org/en/latest/programming_resources/android_studio_java/Android-Studio-Tutorial.html"><span class="gt">Android Studio Java Eğitimi</span><span class="gd">ftc-docs.firstinspires.org</span></a></li>
+<li><a class="gi" href="https://ftc-docs.firstinspires.org/en/latest/hardware_and_software_configuration/index.html"><span class="gt">Donanım ve Yazılım Yapılandırması</span><span class="gd">ftc-docs.firstinspires.org</span></a></li>
+<li><a class="gi" href="https://ftc-docs.firstinspires.org/en/latest/hardware_and_software_configuration/configuring/index.html"><span class="gt">Robot Yapılandırmasına Başlangıç</span><span class="gd">ftc-docs.firstinspires.org</span></a></li>
+</ul>
+</div>
+<div>
+<h2 class="gh">FTC SDK</h2>
+<ul class="gl">
+<li><a class="gi" href="https://github.com/FIRST-Tech-Challenge/FtcRobotController"><span class="gt">Resmî FTC SDK GitHub Deposu</span><span class="gd">github.com</span></a></li>
+<li><a class="gi" href="https://github.com/FIRST-Tech-Challenge/FtcRobotController/releases"><span class="gt">FTC SDK Sürümleri</span><span class="gd">github.com</span></a></li>
+<li><a class="gi" href="https://javadoc.io/doc/org.firstinspires.ftc"><span class="gt">FTC SDK Javadoc</span><span class="gd">javadoc.io</span></a></li>
+<li><a class="gi" href="https://github.com/FIRST-Tech-Challenge"><span class="gt">FIRST Tech Challenge GitHub Organizasyonu</span><span class="gd">github.com</span></a></li>
+</ul>
+</div>
+<div>
+<h2 class="gh">Görüntü işleme</h2>
+<ul class="gl">
+<li><a class="gi" href="https://ftc-docs.firstinspires.org/en/latest/apriltag/vision_portal/visionportal_overview/visionportal-overview.html"><span class="gt">VisionPortal Genel Bakış</span><span class="gd">ftc-docs.firstinspires.org</span></a></li>
+<li><a class="gi" href="https://ftc-docs.firstinspires.org/en/latest/apriltag/vision_portal/apriltag_intro/apriltag-intro.html"><span class="gt">AprilTag Girişi</span><span class="gd">ftc-docs.firstinspires.org</span></a></li>
+<li><a class="gi" href="https://ftc-docs.firstinspires.org/en/latest/apriltag/vision_portal/apriltag_advanced_use/apriltag-advanced-use.html"><span class="gt">AprilTag İleri Kullanım</span><span class="gd">ftc-docs.firstinspires.org</span></a></li>
+<li><a class="gi" href="https://ftc-docs.firstinspires.org/en/latest/hardware_and_software_configuration/configuring/configuring_external_webcam/configuring-external-webcam.html"><span class="gt">Harici Web Kamerası Yapılandırması</span><span class="gd">ftc-docs.firstinspires.org</span></a></li>
+<li><a class="gi" href="https://github.com/OpenFTC"><span class="gt">OpenFTC GitHub Organizasyonu</span><span class="gd">github.com</span></a></li>
+<li><a class="gi" href="https://github.com/OpenFTC/EasyOpenCV"><span class="gt">EasyOpenCV</span><span class="gd">github.com</span></a></li>
+</ul>
+</div>
+<div>
+<h2 class="gh">Kütüphaneler</h2>
+<ul class="gl">
+<li><a class="gi" href="https://docs.ftclib.org/ftclib/"><span class="gt">FTCLib Dokümantasyonu</span><span class="gd">docs.ftclib.org</span></a></li>
+<li><a class="gi" href="https://github.com/FTCLib/FTCLib"><span class="gt">FTCLib GitHub</span><span class="gd">github.com</span></a></li>
+<li><a class="gi" href="https://learnroadrunner.com/"><span class="gt">Road Runner</span><span class="gd">learnroadrunner.com</span></a></li>
+<li><a class="gi" href="https://github.com/acmerobotics/road-runner"><span class="gt">Road Runner GitHub</span><span class="gd">github.com</span></a></li>
+<li><a class="gi" href="https://github.com/acmerobotics/MeepMeep"><span class="gt">MeepMeep</span><span class="gd">github.com</span></a></li>
+<li><a class="gi" href="https://pedropathing.com/"><span class="gt">Pedro Pathing</span><span class="gd">pedropathing.com</span></a></li>
+<li><a class="gi" href="https://github.com/Pedro-Pathing"><span class="gt">Pedro Pathing GitHub</span><span class="gd">github.com</span></a></li>
+</ul>
+</div>
+<div>
+<h2 class="gh">Maç verisi</h2>
+<ul class="gl">
+<li><a class="gi" href="https://ftcscout.org/"><span class="gt">FTCScout</span><span class="gd">ftcscout.org</span></a></li>
+<li><a class="gi" href="https://github.com/FTCScout"><span class="gt">FTCScout GitHub</span><span class="gd">github.com</span></a></li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+
+<footer id="contact" class="foot" style="background: #6E231D; color: #EDCFC8">
+<div style="max-width: 1240px; margin: 0 auto; padding: 64px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px 64px">
+<div style="flex: 1.4 1 300px; min-width: 0">
+<img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height: 40px; width: auto; display: block; margin-bottom: 20px">
+<p style="margin: 0 0 14px; max-width: 26em; font-size: 15px; line-height: 1.65">Düşünmenin ve üretmenin gücüne inanan, öğrenci liderliğindeki bir FTC robotik takımı.</p>
+<p style="margin: 0; font-size: 22px; font-weight: 700; font-style: italic; font-stretch: 80%; color: #F6E9E4">"Düşünüyorum, öyleyse yapabilirim."</p>
+</div>
+<nav aria-label="Quick links" style="flex: 0 1 200px; font-size: 15px; line-height: 2">
+<h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 700; color: #F6E9E4">Hızlı bağlantılar</h2>
+<a href="/tr/awards" style="display: block">Takım</a>
+<a href="/tr#robots" style="display: block">Robotlarımız</a>
+<a href="/tr/portfolio" style="display: block">Portfolyo</a>
+<a href="/tr/learn" style="display: block">Öğren</a>
+<a href="/tr/resources" style="display: block">Kaynaklar</a>
+<a href="/tr/support" style="display: block">Bize Destek Olun</a>
+<a href="/join" style="display: block">Bize Katılın</a>
+<a href="/tr/contact" style="display: block">Bize Ulaşın</a>
+<a href="/tr/ask-descartes" style="display: block">Descartes'a Sor</a>
+</nav>
+<div style="flex: 1 1 260px; min-width: 0; font-size: 15px; line-height: 1.7">
+<h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 700; color: #F6E9E4">İletişim</h2>
+<p style="margin: 0 0 12px">ODTÜ Geliştirme Vakfı Ankara Okulları<br>Üniversiteler, İhsan Doğramacı Blv No:5,<br>06800 Çankaya/Ankara</p>
+<p style="margin: 0"><a href="mailto:cartesian25153@gmail.com">cartesian25153@gmail.com</a><br><a href="https://instagram.com/cartesian25153">@cartesian25153</a></p>
+</div>
+</div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 20px 32px 32px; border-top: 1px solid #8A3A32; font-size: 14px; color: #E2B9B1">© 2026 Cartesian Robotics #25153. Tüm hakları saklıdır.<span aria-hidden="true" style="margin: 0 10px">·</span><a href="/privacy" style="color: #E2B9B1">Gizlilik &amp; Çerezler</a><span aria-hidden="true" style="margin: 0 10px">·</span><button type="button" onclick="window.cartesianCookieSettings &amp;&amp; window.cartesianCookieSettings()" style="font: inherit; color: #E2B9B1; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer">Çerez ayarları</button></div>
+</footer>
+
+</div>
+<script>
+document.querySelectorAll('[data-mod]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var m = b.getAttribute('data-mod');
+    document.querySelectorAll('[data-mod]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== m; });
+  });
+});
+</script> <script defer src="/ui-assets/descartes.js?v=4"></script>
+</body>
+</html>

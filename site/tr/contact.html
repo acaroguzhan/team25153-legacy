@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartesian Robotics #25153 — bize ulaşın</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&amp;display=swap">
+<style>
+body{margin:0;background:#F7F9F7}
+a{color:#3C4E6A}a:hover{color:#832A22}
+.paper{background-color:#F7F9F7;background-image:linear-gradient(#CFDDD6 1px,transparent 1px),linear-gradient(90deg,#CFDDD6 1px,transparent 1px),linear-gradient(#E4ECE8 1px,transparent 1px),linear-gradient(90deg,#E4ECE8 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.plain{background-color:#F7F9F7}
+.navlink{color:#F6E9E4;text-decoration:none}.navlink:hover{color:#FFFFFF;text-decoration:underline}
+.crumb a{color:#E2B9B1}.crumb a:hover{color:#FFFFFF}
+.foot a{color:#F6E9E4;text-decoration:none}.foot a:hover{color:#FFFFFF;text-decoration:underline}
+a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
+.fld{display:block;width:100%;box-sizing:border-box;height:48px;padding:0 14px;font:inherit;font-size:17px;color:#1C2433;background:#FFFFFF;border:1px solid #8C9AAE;border-radius:4px}
+.fld::placeholder{color:#7A879B}
+.fld:focus{outline:none;border-color:#3C4E6A;box-shadow:0 0 0 3px #BFE6F2}
+.ta{height:160px;padding:12px 14px;resize:vertical;line-height:1.5}
+.lb{display:block;margin-bottom:6px;font-size:15px;font-weight:600;color:#1C2433}
+.err{margin:6px 0 0;font-size:14px;color:#A32D2D}
+.go{height:50px;padding:0 28px;border:0;border-radius:4px;background:#832A22;color:#F6E9E4;font:inherit;font-size:17px;font-weight:600;cursor:pointer}
+.go:hover{background:#6E231D}
+.go:focus-visible{outline:3px solid #3C4E6A;outline-offset:2px}
+.dt{margin:0 0 4px;font-size:15px;font-weight:600;color:#832A22}
+.dd{margin:0;font-size:18px;line-height:1.55}
+.nm{position:relative;display:inline-block}.nsub{display:none;position:absolute;left:-16px;top:100%;z-index:50;margin:0;padding:14px 0 0;list-style:none;min-width:210px}.nsub li{background:#6E231D}.nsub li:first-child{border-top:2px solid #E2B9B1}.nsub a{display:block;padding:11px 18px;white-space:nowrap;font-size:15px}.nsub a small{display:block;font-size:12px;color:#E2B9B1}.nsub a:hover,.nsub a:focus-visible{background:#832A22}.nm:hover .nsub,.nm:focus-within .nsub{display:block}
+.nbtn{font:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}.nm.open .nsub{display:block}
+.acct{display:inline-flex;align-items:center;margin-left:6px;color:#F6E9E4;line-height:0;border-radius:50%}.acct:hover{color:#FFFFFF}.acct svg{display:block}@media(max-width:760px){header>div{position:relative}.acct{position:absolute;top:18px;right:32px;margin:0}}
+</style>
+<link rel="stylesheet" href="/ui-assets/descartes.css?v=4">
+  <script defer src="/ui-assets/google-analytics.js"></script>
+</head>
+<body>
+<div style="font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; color: #1C2433; font-size: 17px; line-height: 1.6">
+
+<header style="background: #832A22; border-bottom: 1px solid #6E231D">
+<div style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
+<a href="/tr" aria-label="Cartesian Robotics ana sayfa" style="display: block; line-height: 0"><img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height: 34px; width: auto"></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; font-size: 16px">
+<a class="navlink" href="/tr/awards">Takım</a>
+<div class="nm"><button type="button" class="navlink nbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Robotlarımız</button><ul class="nsub"><li><a class="navlink" href="/tr/robots/cerberon">Cerberon<small>DECODE · 2025–26</small></a></li><li><a class="navlink" href="/tr/robots/hilda">HILDA<small>INTO THE DEEP · 2024–25</small></a></li><li><a class="navlink" href="/tr/robots/centerstage">X<small>CENTERSTAGE · 2023–24</small></a></li><li><a class="navlink" href="/starterbot">Kaboom<small>STARTERBOT · AÇIK KAYNAK</small></a></li></ul></div>
+<a class="navlink" href="/tr/portfolio">Portfolyo</a>
+<a class="navlink" href="/tr/resources">Kaynaklar</a>
+<a class="navlink" href="/tr/podcast">Podcast</a>
+<a class="navlink" href="/tr/support">Bize destek olun</a>
+<!--lang--><a class="navlink" href="/contact" hreflang="en" lang="en" title="English" style="font-weight:700;letter-spacing:.04em">EN</a><!--/lang-->
+<a class="acct" href="/tr/learn" aria-label="Öğrenme Merkezi girişi" title="Öğrenme Merkezi girişi"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="acct-clip"><circle cx="20" cy="20" r="17.4"/></clipPath></defs><circle cx="20" cy="20" r="18.4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="20" cy="14.6" r="6" fill="currentColor"/><ellipse cx="20" cy="40" rx="16.5" ry="12.5" fill="currentColor" clip-path="url(#acct-clip)"/></svg></a>
+</nav>
+</div>
+</header>
+
+<section style="background: #832A22; color: #F6E9E4">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 64px">
+<nav class="crumb" aria-label="Breadcrumb" style="font-size: 15px; color: #E2B9B1; margin-bottom: 16px"><a href="/tr">Cartesian Robotics</a><span aria-hidden="true" style="margin: 0 8px">›</span><span>İletişim</span><span aria-hidden="true" style="margin: 0 8px">›</span><span aria-current="page" style="color: #F6E9E4">Bize Ulaşın</span></nav>
+<h1 style="margin: 0; font-size: clamp(56px, 7vw, 104px); line-height: 0.9; font-weight: 800; font-stretch: 70%; letter-spacing: -0.01em; color: #F6E9E4">Bize Ulaşın</h1>
+</div>
+</section>
+
+<main class="paper">
+<section style="max-width: 1240px; margin: 0 auto; padding: 88px 32px 112px; display: flex; flex-wrap: wrap; gap: 48px 72px">
+
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+<div style="background: #F7F9F7; padding: 4px 0">
+<p style="margin: 0 0 10px; font-size: 16px; color: #832A22">İletişime geçin</p>
+<h2 style="margin: 0; font-size: clamp(44px, 5vw, 72px); line-height: 0.92; font-weight: 800; font-stretch: 70%; color: #3C4E6A">Bize Ulaşın</h2>
+</div>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 0; background: #F7F9F7; border-top: 2px solid #3C4E6A">
+<div style="padding: 18px 0; border-bottom: 1px solid #CFDDD6">
+<dt class="dt">Adres</dt>
+<dd class="dd">ODTÜ Geliştirme Vakfı Ankara Okulları<br>Üniversiteler, İhsan Doğramacı Blv No:5,<br>06800 Çankaya/Ankara</dd>
+</div>
+<div style="padding: 18px 0; border-bottom: 1px solid #CFDDD6">
+<dt class="dt">E-posta</dt>
+<dd class="dd"><a href="mailto:cartesian25153@gmail.com" style="font-weight: 600">cartesian25153@gmail.com</a></dd>
+</div>
+<div style="padding: 18px 0; border-bottom: 1px solid #CFDDD6">
+<dt class="dt">Bizi Burada Bulun</dt>
+<dd class="dd"><a href="https://instagram.com/cartesian25153" style="font-weight: 600">@cartesian25153</a></dd>
+</div>
+</dl>
+<div style="position: relative; height: 240px; background: #FFFFFF; border: 1px solid #8C9AAE; border-radius: 2px; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: #8C9AAE"></div>
+<div aria-hidden="true" style="position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: #8C9AAE"></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #832A22; box-shadow: 0 0 0 6px #F3E4E1"></div>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=ODT%C3%9C+Geli%C5%9Ftirme+Vakf%C4%B1+Ankara+Okullar%C4%B1" style="position: absolute; left: 12px; top: 12px; background: #FFFFFF; border: 1px solid #8C9AAE; border-radius: 4px; padding: 6px 12px; font-size: 14px; font-weight: 600; text-decoration: none">Haritalarda aç</a>
+</div>
+</div>
+
+<form id="contact-form" novalidate style="flex: 1.4 1 520px; min-width: 0; align-self: flex-start; background: #FFFFFF; border: 1px solid #CFDDD6; border-radius: 4px; padding: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
+<h2 style="grid-column: 1 / -1; margin: 0 0 4px; font-size: 32px; line-height: 1; font-weight: 800; font-stretch: 72%; color: #1C2433">Bize Mesaj Gönderin</h2>
+<div>
+<label class="lb" for="ct-name">Ad *</label>
+<input id="ct-name" class="fld" type="text" autocomplete="name" placeholder="Adınız" name="name" aria-invalid="false">
+<p class="err" id="contact-form-err-name" hidden>Adınızı girin.</p>
+</div>
+<div>
+<label class="lb" for="ct-email">E-posta *</label>
+<input id="ct-email" class="fld" type="email" autocomplete="email" placeholder="eposta@ornek.com" name="email" aria-invalid="false">
+<p class="err" id="contact-form-err-email" hidden>Geçerli bir e-posta adresi girin.</p>
+</div>
+<div>
+<label class="lb" for="ct-subject">Konu *</label>
+<input id="ct-subject" class="fld" type="text" placeholder="Konu" name="subject" aria-invalid="false">
+<p class="err" id="contact-form-err-subject" hidden>Bir konu girin.</p>
+</div>
+<div>
+<label class="lb" for="ct-phone">Telefon</label>
+<input id="ct-phone" class="fld" type="tel" autocomplete="tel" placeholder="+90 ..." name="phone">
+</div>
+<div style="grid-column: 1 / -1">
+<label class="lb" for="ct-msg">Mesaj *</label>
+<textarea id="ct-msg" class="fld ta" placeholder="Mesajınız..." name="message" aria-invalid="false"></textarea>
+<p class="err" id="contact-form-err-message" hidden>Bir mesaj girin.</p>
+</div>
+<div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+<button class="go" type="submit">Mesajı gönder</button>
+<p role="status" id="contact-form-sent" hidden style="margin: 0; font-size: 16px; font-weight: 600; color: #0F6E56">Mesaj gönderildi.</p>
+</div>
+<p style="grid-column: 1 / -1; margin: 0; font-size: 14px; color: #4A5872">Bilgilerinizi yalnızca size yanıt vermek için kullanırız. Şuna bakın: <a href="/privacy">Gizlilik Politikası</a> · <span lang="tr"><a href="/privacy#tr">KVKK Aydınlatma Metni</a></span>.</p>
+</form>
+
+</section>
+</main>
+
+<footer id="contact" class="foot" style="background: #6E231D; color: #EDCFC8">
+<div style="max-width: 1240px; margin: 0 auto; padding: 64px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px 64px">
+<div style="flex: 1.4 1 300px; min-width: 0">
+<img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height: 40px; width: auto; display: block; margin-bottom: 20px">
+<p style="margin: 0 0 14px; max-width: 26em; font-size: 15px; line-height: 1.65">Düşünmenin ve üretmenin gücüne inanan, öğrenci liderliğindeki bir FTC robotik takımı.</p>
+<p style="margin: 0; font-size: 22px; font-weight: 700; font-style: italic; font-stretch: 80%; color: #F6E9E4">"Düşünüyorum, öyleyse yapabilirim."</p>
+</div>
+<nav aria-label="Quick links" style="flex: 0 1 200px; font-size: 15px; line-height: 2">
+<h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 700; color: #F6E9E4">Hızlı bağlantılar</h2>
+<a href="/tr/awards" style="display: block">Takım</a>
+<a href="/tr#robots" style="display: block">Robotlarımız</a>
+<a href="/tr/portfolio" style="display: block">Portfolyo</a>
+<a href="/tr/learn" style="display: block">Öğren</a>
+<a href="/tr/resources" style="display: block">Kaynaklar</a>
+<a href="/tr/support" style="display: block">Bize Destek Olun</a>
+<a href="/join" style="display: block">Bize Katılın</a>
+<a href="/tr/contact" style="display: block">Bize Ulaşın</a>
+<a href="/tr/ask-descartes" style="display: block">Descartes'a Sor</a>
+</nav>
+<div style="flex: 1 1 260px; min-width: 0; font-size: 15px; line-height: 1.7">
+<h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 700; color: #F6E9E4">İletişim</h2>
+<p style="margin: 0 0 12px">ODTÜ Geliştirme Vakfı Ankara Okulları<br>Üniversiteler, İhsan Doğramacı Blv No:5,<br>06800 Çankaya/Ankara</p>
+<p style="margin: 0"><a href="mailto:cartesian25153@gmail.com">cartesian25153@gmail.com</a><br><a href="https://instagram.com/cartesian25153">@cartesian25153</a></p>
+</div>
+</div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 20px 32px 32px; border-top: 1px solid #8A3A32; font-size: 14px; color: #E2B9B1">© 2026 Cartesian Robotics #25153. Tüm hakları saklıdır.<span aria-hidden="true" style="margin: 0 10px">·</span><a href="/privacy" style="color: #E2B9B1">Gizlilik &amp; Çerezler</a><span aria-hidden="true" style="margin: 0 10px">·</span><button type="button" onclick="window.cartesianCookieSettings &amp;&amp; window.cartesianCookieSettings()" style="font: inherit; color: #E2B9B1; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer">Çerez ayarları</button></div>
+</footer>
+
+</div>
+<script>
+(function () {
+  var form = document.getElementById('contact-form');
+  var sent = document.getElementById('contact-form-sent');
+  var rules = {
+    name: function (v) { return v.trim() !== ''; },
+    email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); },
+    subject: function (v) { return v.trim() !== ''; },
+    message: function (v) { return v.trim() !== ''; }
+  };
+  Object.keys(rules).forEach(function (k) {
+    var el = form.elements[k];
+    el.addEventListener('input', function () { el.setAttribute('aria-invalid', 'false'); document.getElementById('contact-form-err-' + k).hidden = true; sent.hidden = true; });
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = true, first = null;
+    Object.keys(rules).forEach(function (k) {
+      var el = form.elements[k];
+      var good = rules[k](el.value);
+      el.setAttribute('aria-invalid', good ? 'false' : 'true');
+      document.getElementById('contact-form-err-' + k).hidden = good;
+      if (!good) { ok = false; if (!first) first = el; }
+    });
+    if (!ok) { first.focus(); return; }
+    var btn = form.querySelector('button[type=submit]');
+    if (btn) btn.disabled = true;
+    fetch('/api/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: form.elements.name.value, email: form.elements.email.value,
+        subject: form.elements.subject.value, phone: form.elements.phone ? form.elements.phone.value : '',
+        message: form.elements.message.value
+      })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('send failed');
+      sent.hidden = false; form.reset();
+    }).catch(function () {
+      alert('Sorry, your message could not be sent. Please email cartesian25153@gmail.com instead.');
+    }).then(function () { if (btn) btn.disabled = false; });
+  });
+})();
+</script> <script defer src="/ui-assets/descartes.js?v=4"></script>
+</body>
+</html>
