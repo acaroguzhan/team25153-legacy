@@ -1,24 +1,24 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { LogOut, Download } from 'lucide-react'
 import { openFlipbook } from '../utils/loadFlipbook'
 
 // /admin — login, then the Hornet Code Reference PDF in the same dFlip viewer
-// the portfolios use. The PDF is served only to a valid token (server/reference.js).
-const KEY = 'ref-token'
+// the portfolios use. The PDF is served only to a valid session cookie (server/reference.js).
 const TITLE = 'Hornet Code Reference'
 
-function Viewer({ token, onLogout }) {
+const pdfUrl = '/api/reference/pdf'
+
+function Viewer({ onLogout }) {
   const ref = useRef(null)
   const [err, setErr] = useState('')
-  const pdfUrl = `/api/reference/pdf?token=${encodeURIComponent(token)}`
 
   useEffect(() => {
-    // Probe first so an expired token returns to the login screen instead of a dead viewer.
+    // Probe first so an expired session returns to the login screen instead of a dead viewer.
     fetch(pdfUrl, { method: 'HEAD' }).then((r) => {
       if (r.status === 401) return onLogout()
       return openFlipbook(ref, { pdfUrl, title: TITLE, slug: 'hornet-code-reference' })
     }).catch(() => setErr('Could not load the document.'))
-  }, [pdfUrl, onLogout])
+  }, [onLogout])
 
   return (
     <div className="w-screen h-screen bg-[#0d1117] relative overflow-hidden">
@@ -36,11 +36,13 @@ function Viewer({ token, onLogout }) {
 }
 
 export default function AdminReference() {
-  const [token, setToken] = useState(() => { try { return sessionStorage.getItem(KEY) || '' } catch { return '' } })
+  const [authed, setAuthed] = useState(null) // null = checking
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
-  const logout = () => { try { sessionStorage.removeItem(KEY) } catch { /* private mode */ } setToken('') }
+  useEffect(() => { fetch('/api/reference/session').then((r) => setAuthed(r.ok)).catch(() => setAuthed(false)) }, [])
+
+  const logout = useCallback(() => { fetch('/api/reference/logout', { method: 'POST' }).finally(() => setAuthed(false)) }, [])
 
   const submit = async (e) => {
     e.preventDefault()
@@ -50,14 +52,14 @@ export default function AdminReference() {
       const r = await fetch('/api/reference/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: f.get('username'), password: f.get('password') }) })
       const body = await r.json().catch(() => ({}))
       if (!r.ok) throw new Error(body.error || 'Login failed')
-      try { sessionStorage.setItem(KEY, body.token) } catch { /* private mode */ }
-      setToken(body.token)
+      setAuthed(true)
     } catch (err) { setError(err.message) } finally { setBusy(false) }
   }
 
   useEffect(() => { document.title = 'Admin | Cartesian Robotics #25153' }, [])
 
-  if (token) return <Viewer token={token} onLogout={logout} />
+  if (authed === null) return <div className="w-screen h-screen bg-[#0d1117]" />
+  if (authed) return <Viewer onLogout={logout} />
 
   return (
     <div className="w-screen h-screen bg-[#0d1117] flex items-center justify-center px-6">
