@@ -102,6 +102,45 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 </div>
 </article>
 
+<article style="display: flex; flex-wrap: wrap; gap: 24px 56px; border-top: 2px solid #3C4E6A; padding-top: 28px; background: #F7F9F7">
+<p aria-hidden="true" style="flex: 0 0 auto; margin: 0; font-size: 120px; line-height: 0.8; font-weight: 800; font-stretch: 65%; color: #832A22; font-variant-numeric: tabular-nums">02</p>
+
+<div style="flex: 1 1 520px; min-width: 0">
+<h2 style="margin: 0 0 4px; font-size: clamp(30px, 3.2vw, 44px); line-height: 1; font-weight: 800; font-stretch: 72%; color: #1C2433">Why hornets matter</h2>
+<p style="margin: 0 0 16px; font-size: 15px; color: #4A5872">Episode 2, in English. Cartesian Robotics #25153, 1 min.</p>
+<p style="margin: 0 0 28px; max-width: 36em">Hornets look frightening, but they keep insect populations in check and protect the plants pollinators depend on.</p>
+
+<video id="aud2" src="https://team25153.com/media/biobuzz-podcast-2-en.mp4" poster="/media/biobuzz-podcast-2-poster.jpg" preload="metadata" playsinline style="display:block;width:100%;max-width:320px;aspect-ratio:9/16;object-fit:cover;background:#1E1E22;border:1px solid #CFDDD6;border-radius:4px;margin:0 0 16px"></video>
+<div style="background: #FFFFFF; border: 1px solid #CFDDD6; border-radius: 4px; padding: 20px 24px">
+<div style="display: flex; align-items: center; gap: 20px">
+<button class="play" id="pod-play2" type="button" aria-label="Play episode" aria-pressed="false">
+<svg id="ico-play2" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"></path></svg>
+<svg id="ico-pause2" hidden aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1"></rect><rect x="13.5" y="5" width="4" height="14" rx="1"></rect></svg>
+</button>
+<div style="flex: 1 1 auto; min-width: 0">
+<label for="pod-seek2" class="sr" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Position in episode</label>
+<input id="pod-seek2" class="seek" type="range" min="0" max="76" step="1" value="0">
+<div style="display: flex; justify-content: space-between; font-size: 14px; color: #4A5872; font-variant-numeric: tabular-nums"><span id="pod-cur2">0:00</span><span id="pod-dur2">1:16</span></div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button class="ctl" type="button" id="pod-back2" aria-label="Back 15 seconds"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.5-5.8"></path><path d="M4 4v4h4"></path></svg>15</button>
+<button class="ctl" type="button" id="pod-fwd2" aria-label="Forward 15 seconds">15<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"></path><path d="M20 4v4h-4"></path></svg></button>
+<button class="ctl" type="button" id="pod-rate2" aria-label="Playback speed 1×">1×</button>
+</div>
+<div style="display: flex; align-items: center; gap: 10px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3C4E6A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7"></path></svg>
+<label for="pod-vol2" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Volume</label>
+<input id="pod-vol2" class="vol" type="range" min="0" max="100" step="1" value="100">
+</div>
+</div>
+</div>
+
+<a href="https://team25153.com/media/biobuzz-podcast-2-en.mp4" download style="display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 15px; font-weight: 600"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>Download the episode</a>
+</div>
+</article>
+
 </section>
 </main>
 
@@ -135,29 +174,31 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 
 </div>
 <script>
-(function () {
-  var a = document.getElementById('aud'), play = document.getElementById('pod-play');
-  var seek = document.getElementById('pod-seek'), cur = document.getElementById('pod-cur'), dur = document.getElementById('pod-dur');
-  var rateBtn = document.getElementById('pod-rate'), vol = document.getElementById('pod-vol');
+['', '2'].forEach(function (s) {
+  var g = function (i) { return document.getElementById(i + s); };
+  var a = g('aud'), play = g('pod-play');
+  var seek = g('pod-seek'), cur = g('pod-cur'), dur = g('pod-dur');
+  var rateBtn = g('pod-rate'), vol = g('pod-vol');
   var rates = [1, 1.25, 1.5, 2], ri = 0;
   function fmt(t) { t = Math.max(0, Math.floor(t || 0)); var m = Math.floor(t / 60), s = t % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
   function sync() {
     var p = !a.paused;
-    document.getElementById('ico-play').hidden = p;
-    document.getElementById('ico-pause').hidden = !p;
+    g('ico-play').hidden = p;
+    g('ico-pause').hidden = !p;
     play.setAttribute('aria-pressed', p ? 'true' : 'false');
     play.setAttribute('aria-label', p ? 'Pause episode' : 'Play episode');
   }
   play.addEventListener('click', function () { if (a.paused) a.play(); else a.pause(); });
+  a.addEventListener('play', function () { document.querySelectorAll('audio').forEach(function (o) { if (o !== a) o.pause(); }); });
   a.addEventListener('play', sync); a.addEventListener('pause', sync); a.addEventListener('ended', sync);
   a.addEventListener('loadedmetadata', function () { seek.max = Math.floor(a.duration); dur.textContent = fmt(a.duration); });
   a.addEventListener('timeupdate', function () { seek.value = Math.floor(a.currentTime); cur.textContent = fmt(a.currentTime); seek.setAttribute('aria-valuetext', fmt(a.currentTime) + ' of ' + dur.textContent); });
   seek.addEventListener('input', function () { a.currentTime = Number(seek.value); cur.textContent = fmt(a.currentTime); });
-  document.getElementById('pod-back').addEventListener('click', function () { a.currentTime = Math.max(0, a.currentTime - 15); });
-  document.getElementById('pod-fwd').addEventListener('click', function () { a.currentTime = Math.min(a.duration || 0, a.currentTime + 15); });
+  g('pod-back').addEventListener('click', function () { a.currentTime = Math.max(0, a.currentTime - 15); });
+  g('pod-fwd').addEventListener('click', function () { a.currentTime = Math.min(a.duration || 0, a.currentTime + 15); });
   rateBtn.addEventListener('click', function () { ri = (ri + 1) % rates.length; a.playbackRate = rates[ri]; rateBtn.textContent = rates[ri] + '×'; rateBtn.setAttribute('aria-label', 'Playback speed ' + rates[ri] + '×'); });
   vol.addEventListener('input', function () { a.volume = Number(vol.value) / 100; });
-})();
+});
 </script>
 <script defer src="/ui-assets/descartes.js?v=4"></script>
 </body>
