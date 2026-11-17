@@ -10,7 +10,7 @@ import jwt from 'jsonwebtoken'
 import { DATA_DIR } from './store.js'
 
 const USER = 'admin'
-const HASH = '$2b$12$ml9wUDmv4IhXcyXleNIQZub5Wfne8xJWW9GizGNyk8KRt7x2/E8b.'
+const HASH = '$2b$12$/BdYeP5mlUfypqUgwXRcz.WmhUoxzkl.NtUZCiEWpOLu3kse5bBz6'
 const PDF = path.join(path.dirname(fileURLToPath(import.meta.url)), 'private', 'hornet-code-reference.pdf')
 
 function key() {
