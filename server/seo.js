@@ -178,7 +178,7 @@ export function staticPages(SITE_DIR) {
     // entry on purpose, so buildMeta keeps resolving the robot's CMS metadata;
     // a robot without a file falls through to the React page.
     const robot = p.match(/^\/robots\/([a-z0-9-]+)$/)
-    const file = STATIC[p]?.file || (robot && `robots-${robot[1]}.html`)
+    const file = STATIC[p]?.file || (robot && `robots-${robot[1]}.html`) || (tr && p === '/starterbot' && 'starterbot.html')
     if (!file) return next()
     let html
     try {
@@ -193,7 +193,7 @@ export function staticPages(SITE_DIR) {
     if (tr) {
       // The Turkish page keeps its own translated <title>/description; only add
       // canonical + hreflang so search engines pair it with the English page.
-      html = html.replace(/<\/head>/i, `    <link rel="canonical" href="${trUrl}" />\n${alts}${icons}</head>`)
+      html = html.replace(/<\/head>/i, `    <link rel="canonical" href="${trUrl}" />\n    <meta property="og:url" content="${trUrl}" />\n${alts}${icons}</head>`)
       return res.set('Cache-Control', 'no-cache').type('html').send(html)
     }
     const trExists = await fs.promises.access(path.join(SITE_DIR, 'tr', file)).then(() => true, () => false)

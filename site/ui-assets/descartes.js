@@ -5,7 +5,35 @@
 
   var KEY = 'descartes_chat_v1';
   var MANUAL = '/descartes/game-manual.pdf';
-  var GREETING = "Hello. I am Descartes, the team's guide to FTC. Ask me about the rulebook, our design process, or how competitions work.";
+  var TR = document.documentElement.lang === 'tr';
+  var L = TR ? {
+    launch: "Descartes'a Sor",
+    sub: 'Cartesian Robotics #25153 · kural kitabı ve tasarım',
+    close: 'Sohbeti kapat',
+    ph: 'Kurallar, tasarım veya etkinlikler hakkında sorun...',
+    q: 'Sorunuz',
+    send: 'Soruyu gönder',
+    you: 'Siz',
+    exit: 'Tam ekrandan çık',
+    enter: 'Tam ekran',
+    unavailable: 'Asistan şu anda kullanılamıyor. Lütfen tekrar deneyin.',
+    wrong: 'Bir şeyler ters gitti. Lütfen tekrar deneyin.',
+    hello: 'Merhaba, ben Descartes; takımın FTC rehberiyim. Kural kitabını, tasarım sürecimizi veya yarışmaların nasıl işlediğini bana sorabilirsiniz.'
+  } : {
+    launch: 'Ask Descartes',
+    sub: 'Cartesian Robotics #25153 · rulebook & design',
+    close: 'Close chat',
+    ph: 'Ask about rules, design or events...',
+    q: 'Your question',
+    send: 'Send question',
+    you: 'You',
+    exit: 'Exit full screen',
+    enter: 'Enter full screen',
+    unavailable: 'The assistant is unavailable right now. Please try again.',
+    wrong: 'Something went wrong. Please try again.',
+    hello: "Hello. I am Descartes, the team's guide to FTC. Ask me about the rulebook, our design process, or how competitions work."
+  };
+  var GREETING = L.hello;
   var state = { open: false, full: false, messages: [] };
   var busy = false;
 
@@ -39,7 +67,7 @@
   launch.type = 'button';
   launch.setAttribute('aria-haspopup', 'dialog');
   launch.appendChild(icon(['M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20.5l1.6-5.1A8.5 8.5 0 1 1 21 11.5z'], 20));
-  launch.appendChild(document.createTextNode('Ask Descartes'));
+  launch.appendChild(document.createTextNode(L.launch));
 
   var scrim = el('div', 'dsc-scrim'); scrim.hidden = true;
 
@@ -51,8 +79,8 @@
   var heads = el('div');
   var title = el('h2', 'dsc-title', 'Descartes'); title.id = 'dsc-title';
   heads.appendChild(title);
-  heads.appendChild(el('p', 'dsc-sub', 'Cartesian Robotics #25153 · rulebook & design'));
-  var close = el('button', 'dsc-close'); close.type = 'button'; close.setAttribute('aria-label', 'Close chat');
+  heads.appendChild(el('p', 'dsc-sub', L.sub));
+  var close = el('button', 'dsc-close'); close.type = 'button'; close.setAttribute('aria-label', L.close);
   close.appendChild(icon(['M5 5l14 14', 'M19 5L5 19'], 20));
   var ICON_EXPAND = ['M15 3h6v6', 'M9 21H3v-6', 'M21 3l-7 7', 'M3 21l7-7'];
   var ICON_COLLAPSE = ['M4 14h6v6', 'M20 10h-6V4', 'M14 10l7-7', 'M3 21l7-7'];
@@ -67,9 +95,9 @@
   var form = el('form', 'dsc-form'); form.setAttribute('autocomplete', 'off');
   var input = el('input', 'dsc-input');
   input.type = 'text'; input.name = 'q'; input.maxLength = 1000;
-  input.placeholder = 'Ask about rules, design or events...';
-  input.setAttribute('aria-label', 'Your question');
-  var send = el('button', 'dsc-send'); send.type = 'submit'; send.setAttribute('aria-label', 'Send question');
+  input.placeholder = L.ph;
+  input.setAttribute('aria-label', L.q);
+  var send = el('button', 'dsc-send'); send.type = 'submit'; send.setAttribute('aria-label', L.send);
   send.appendChild(icon(['M22 2L11 13', 'M22 2l-7 20-4-9-9-4 20-7z'], 20));
   form.appendChild(input); form.appendChild(send);
 
@@ -122,7 +150,7 @@
   }
   function addMsg(role, text, extra) {
     var wrap = el('div', 'dsc-msg ' + role + (extra ? ' ' + extra : ''));
-    wrap.appendChild(el('span', 'dsc-who', role === 'user' ? 'You' : 'Descartes'));
+    wrap.appendChild(el('span', 'dsc-who', role === 'user' ? L.you : 'Descartes'));
     var body = el('div', 'dsc-text');
     if (role === 'assistant') renderMd(body, text); else body.textContent = text;
     wrap.appendChild(body);
@@ -144,9 +172,9 @@
     document.documentElement.style.overflow = on ? 'hidden' : '';
     full.textContent = '';
     full.appendChild(icon(state.full ? ICON_COLLAPSE : ICON_EXPAND, 20));
-    full.setAttribute('aria-label', state.full ? 'Exit full screen' : 'Enter full screen');
+    full.setAttribute('aria-label', state.full ? L.exit : L.enter);
     full.setAttribute('aria-pressed', state.full ? 'true' : 'false');
-    full.title = state.full ? 'Exit full screen' : 'Full screen';
+    full.title = state.full ? L.exit : L.enter;
   }
   function setFull(on) {
     state.full = on; persist(); applyFull();
@@ -183,12 +211,12 @@
     fetch('/api/descartes', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: state.messages.slice(-12), stream: true })
+      body: JSON.stringify({ messages: state.messages.slice(-12), stream: true, lang: TR ? 'tr' : 'en' })
     }).then(function (r) {
       var ct = r.headers.get('content-type') || '';
       if (!r.ok || ct.indexOf('text/event-stream') < 0) {
         return r.json().catch(function () { return {}; }).then(function (d) {
-          if (!r.ok || !d.reply) throw new Error(d && d.error ? d.error : 'The assistant is unavailable right now. Please try again.');
+          if (!r.ok || !d.reply) throw new Error(d && d.error ? d.error : L.unavailable);
           renderMd(body, d.reply); typing.classList.remove('dsc-typing');
           return d.reply;
         });
@@ -232,14 +260,14 @@
         pump().catch(fail);
       });
     }).then(function (reply) {
-      if (!reply) throw new Error('The assistant is unavailable right now. Please try again.');
+      if (!reply) throw new Error(L.unavailable);
       typing.classList.remove('dsc-typing', 'dsc-streaming');
       state.messages.push({ role: 'assistant', content: reply });
     }).catch(function (err) {
       typing.remove();
       state.messages.pop();               /* drop the unanswered question */
       input.value = q;                    /* and give it back to the user */
-      addMsg('assistant', err.message || 'Something went wrong. Please try again.', 'error');
+      addMsg('assistant', err.message || L.wrong, 'error');
     }).then(function () {
       busy = false; send.disabled = false; persist(); input.focus();
     });
