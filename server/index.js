@@ -26,6 +26,7 @@ import {
   deletePost,
 } from './store.js'
 import { registerSeoRoutes, seoFallback, staticPages } from './seo.js'
+import { registerReference } from './reference.js'
 import { registerDescartes } from './descartes.js'
 import { analyticsMiddleware, registerAnalytics } from './analytics.js'
 import {
@@ -53,6 +54,7 @@ const app = express()
 app.use(cors())
 app.use(express.json({ limit: '5mb' }))
 registerDescartes(app)
+registerReference(app)
 app.use(analyticsMiddleware)
 registerAnalytics(app)
 
