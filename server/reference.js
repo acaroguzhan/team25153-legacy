@@ -19,6 +19,17 @@ function key() {
   return crypto.createHmac('sha256', base).update('reference-viewer').digest('hex')
 }
 
+const COOKIE = 'ref'
+
+function valid(req) {
+  const m = (req.headers.cookie || '').match(new RegExp(`(?:^|;\\s*)${COOKIE}=([^;]+)`))
+  try {
+    return !!m && jwt.verify(m[1], key()).scope === 'reference'
+  } catch {
+    return false
+  }
+}
+
 // ponytail: in-memory per-IP throttle, resets on restart; fine for one login.
 const fails = new Map()
 const LIMIT = 8
@@ -39,17 +50,23 @@ export function registerReference(app) {
       return res.status(401).json({ error: 'Wrong username or password' })
     }
     fails.delete(ip)
-    res.json({ token: jwt.sign({ sub: USER, scope: 'reference' }, key(), { expiresIn: '12h' }) })
+    const token = jwt.sign({ sub: USER, scope: 'reference' }, key(), { expiresIn: '12h' })
+    const secure = req.secure || req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : ''
+    // HttpOnly cookie, never in a URL or readable by page scripts; scoped to this API only.
+    res.set('Set-Cookie', `${COOKIE}=${token}; HttpOnly; SameSite=Strict; Path=/api/reference; Max-Age=43200${secure}`)
+    res.json({ ok: true })
   })
 
-  // Token via ?token= because pdf.js fetches the URL itself and can't set headers.
-  app.get('/api/reference/pdf', (req, res) => {
-    try {
-      const t = jwt.verify(String(req.query.token || ''), key())
-      if (t.scope !== 'reference') throw new Error('scope')
-    } catch {
-      return res.status(401).json({ error: 'Not authenticated' })
-    }
+  app.post('/api/reference/logout', (_req, res) => {
+    res.set('Set-Cookie', `${COOKIE}=; HttpOnly; SameSite=Strict; Path=/api/reference; Max-Age=0`)
+    res.json({ ok: true })
+  })
+
+  const authed = (req, res, next) => (valid(req) ? next() : res.status(401).json({ error: 'Not authenticated' }))
+
+  app.get('/api/reference/session', authed, (_req, res) => res.json({ ok: true }))
+
+  app.get('/api/reference/pdf', authed, (_req, res) => {
     res.set({ 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' })
     res.type('application/pdf').sendFile(PDF)
   })
