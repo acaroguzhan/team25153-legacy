@@ -65,7 +65,7 @@ const DescartesChat = lazy(() => import('./components/descartes/DescartesChat'))
 // The CMS panel is a separate app tree, lazy-loaded so its code never ships to
 // public visitors. It renders full-screen without the site chrome.
 const AdminApp = lazy(() => import('./admin/AdminApp'))
-const MoodleAdmin = lazy(() => import('./pages/MoodleAdmin'))
+const AdminReference = lazy(() => import('./pages/AdminReference'))
 
 // The flipbook viewer opens in its own tab straight from the Portfolio menu,
 // full-screen with no site chrome — same pattern as the admin panels above.
@@ -158,11 +158,11 @@ function AppShell() {
     )
   }
 
-  // /admin renders the Moodle admin panel full-screen, no site chrome.
+  // /admin: password-gated reference documents in the flipbook viewer (Moodle admin lives at lms.team25153.com/admin).
   if (pathname === '/admin') {
     return (
       <Suspense fallback={<RouteFallback />}>
-        <MoodleAdmin />
+        <AdminReference />
       </Suspense>
     )
   }
