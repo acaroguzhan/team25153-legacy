@@ -179,9 +179,9 @@ export const STATIC = {
   '/podcast': {
     file: 'podcast.html',
     sitemap: '0.6',
-    title: 'BIOBUZZ FTC Podcast',
+    title: 'Descartes Thinks',
     description:
-      'The BIOBUZZ season podcast from FTC team #25153: the 2026–27 game, our strategy and what it is like building an FTC robot this year.',
+      'Descartes Thinks: short animated videos where Descartes, the Cartesian Robotics #25153 mascot, thinks out loud about FTC, nature and building robots.',
   },
   '/learn': {
     file: 'learn.html',
