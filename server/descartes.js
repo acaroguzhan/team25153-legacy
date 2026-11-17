@@ -171,7 +171,7 @@ export function registerDescartes(app) {
 
     const wantsStream = req.body?.stream === true
     const messages = [
-      { role: 'system', content: DESCARTES_SYSTEM_PROMPT + manualContextFor(input) },
+      { role: 'system', content: DESCARTES_SYSTEM_PROMPT + manualContextFor(input) + (req.body?.lang === 'tr' ? '\n\nThe visitor is reading the Turkish site. Reply in natural Turkish (Türkçe). Keep official FTC terms, rule numbers and manual page citations exactly as written in the manual.' : '') },
       ...input.map((m) => ({ role: m.role, content: m.content })),
     ]
 
