@@ -1,4 +1,5 @@
-// Password-gated reference documents shown at /admin in the flipbook viewer.
+// Password-gated reference page: /admin serves the HTML document itself to a valid session,
+// and the login screen (React) otherwise.
 // Separate from the CMS accounts (data/users.json): one fixed login, and its
 // tokens are signed with a derived key so they can never open /api/collections.
 import fs from 'node:fs'
@@ -11,7 +12,7 @@ import { DATA_DIR } from './store.js'
 
 const USER = 'admin'
 const HASH = '$2b$12$/BdYeP5mlUfypqUgwXRcz.WmhUoxzkl.NtUZCiEWpOLu3kse5bBz6'
-const PDF = path.join(path.dirname(fileURLToPath(import.meta.url)), 'private', 'hornet-code-reference.pdf')
+const DOC = path.join(path.dirname(fileURLToPath(import.meta.url)), 'private', 'hornet-code-reference.html')
 
 function key() {
   const f = path.join(DATA_DIR, '.jwt-secret')
@@ -52,22 +53,21 @@ export function registerReference(app) {
     fails.delete(ip)
     const token = jwt.sign({ sub: USER, scope: 'reference' }, key(), { expiresIn: '12h' })
     const secure = req.secure || req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : ''
-    // HttpOnly cookie, never in a URL or readable by page scripts; scoped to this API only.
-    res.set('Set-Cookie', `${COOKIE}=${token}; HttpOnly; SameSite=Strict; Path=/api/reference; Max-Age=43200${secure}`)
+    // HttpOnly cookie, never in a URL or readable by page scripts; only the server ever reads it.
+    res.set('Set-Cookie', `${COOKIE}=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=43200${secure}`)
     res.json({ ok: true })
   })
 
   app.post('/api/reference/logout', (_req, res) => {
-    res.set('Set-Cookie', `${COOKIE}=; HttpOnly; SameSite=Strict; Path=/api/reference; Max-Age=0`)
+    res.set('Set-Cookie', `${COOKIE}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0`)
     res.json({ ok: true })
   })
 
-  const authed = (req, res, next) => (valid(req) ? next() : res.status(401).json({ error: 'Not authenticated' }))
-
-  app.get('/api/reference/session', authed, (_req, res) => res.json({ ok: true }))
-
-  app.get('/api/reference/pdf', authed, (_req, res) => {
-    res.set({ 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' })
-    res.type('application/pdf').sendFile(PDF)
+  // Logged-in sessions get the document; everyone else falls through to the React login page.
+  const LOGOUT = `<button onclick="fetch('/api/reference/logout',{method:'POST'}).then(function(){location.reload()})" style="position:fixed;top:12px;right:12px;z-index:99;font:600 13px Inter,system-ui,sans-serif;padding:7px 14px;border:1px solid rgba(255,255,255,.7);border-radius:6px;background:rgba(0,0,0,.25);color:#fff;cursor:pointer">Log out</button>`
+  app.get('/admin', (req, res, next) => {
+    if (!valid(req)) return next()
+    const html = fs.readFileSync(DOC, 'utf8').replace('</body>', LOGOUT + '</body>')
+    res.set({ 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' }).type('html').send(html)
   })
 }
