@@ -15,7 +15,7 @@
 - [FTC CAD & Onshape guide](https://team25153.com/resources-cad): Game Manual 0, drivetrains, odometry, linear motion, suppliers
 - [FTC forums & scouting sites](https://team25153.com/resources-library)
 - [Ask Descartes](https://team25153.com/ask-descartes): AI chatbot that answers FTC rule questions with competition-manual page citations
-- [BIOBUZZ podcast](https://team25153.com/podcast)
+- [Descartes Thinks](https://team25153.com/podcast): short animated videos with our mascot Descartes
 
 ## Contact
 - [Contact](https://team25153.com/contact) · cartesian25153@gmail.com · Instagram @cartesian25153
