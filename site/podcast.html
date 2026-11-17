@@ -27,6 +27,20 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 .nm{position:relative;display:inline-block}.nsub{display:none;position:absolute;left:-16px;top:100%;z-index:50;margin:0;padding:14px 0 0;list-style:none;min-width:210px}.nsub li{background:#6E231D}.nsub li:first-child{border-top:2px solid #E2B9B1}.nsub a{display:block;padding:11px 18px;white-space:nowrap;font-size:15px}.nsub a small{display:block;font-size:12px;color:#E2B9B1}.nsub a:hover,.nsub a:focus-visible{background:#832A22}.nm:hover .nsub,.nm:focus-within .nsub{display:block}
 .nbtn{font:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}.nm.open .nsub{display:block}
 .acct{display:inline-flex;align-items:center;margin-left:6px;color:#F6E9E4;line-height:0;border-radius:50%}.acct:hover{color:#FFFFFF}.acct svg{display:block}@media(max-width:760px){header>div{position:relative}.acct{position:absolute;top:18px;right:32px;margin:0}}
+.stage{position:relative;aspect-ratio:16/9;background:#1B2230;border-radius:4px;overflow:hidden}
+.stage video{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#1B2230}
+.stage.on video{display:block}.stage.on .cover{display:none}
+.cover{position:absolute;inset:0;width:100%;border:0;padding:0;background:#1B2230;color:#F6E9E4;font:inherit;cursor:pointer;text-align:left}
+.cover img{position:absolute;right:6%;bottom:0;height:96%;width:auto}
+.cover .go{position:absolute;left:44%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:#832A22;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.cover:hover .go{background:#6E231D}
+.cover:focus-visible{outline:3px solid #BFE6F2;outline-offset:-3px}
+.cover .cap{position:absolute;left:16px;bottom:14px;max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:700}
+.ep{display:flex;align-items:center;gap:16px;padding:14px 18px;border-left:3px solid #3C4E6A;background:#EEF2EF;border-radius:2px;text-decoration:none;color:#1C2433}
+.ep.on{background:#fff;border-left-color:#832A22;box-shadow:0 1px 3px rgba(28,36,51,.12)}
+.ep.soon{border:1px dashed #8C9AAE;border-left:3px solid #3C4E6A;background:transparent;color:#4A5872}
+.ep b{font-size:32px;line-height:1;font-weight:800;font-stretch:70%;color:#8C9AAE}.ep.on b{color:#832A22}
+.ep strong{display:block;font-size:15px;line-height:1.3}.ep small{font-size:12px;color:#4A5872}
 </style>
 <link rel="stylesheet" href="/ui-assets/descartes.css?v=4">
   <script defer src="/ui-assets/google-analytics.js"></script>
@@ -50,30 +64,43 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 </div>
 </header>
 
-<section style="background: #832A22; color: #F6E9E4">
-<div style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 72px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px 72px">
-<div style="flex: 1 1 380px; min-width: 0">
+<section style="background: #832A22; color: #F6E9E4; overflow: hidden">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 0; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px 56px">
+<div style="flex: 1 1 420px; min-width: 0; padding-bottom: 56px">
 <nav class="crumb" aria-label="Breadcrumb" style="font-size: 15px; color: #E2B9B1; margin-bottom: 16px"><a href="/">Cartesian Robotics</a><span aria-hidden="true" style="margin: 0 8px">›</span><span aria-current="page" style="color: #F6E9E4">Descartes Thinks</span></nav>
-<h1 style="margin: 0; font-size: clamp(56px, 7vw, 104px); line-height: 0.9; font-weight: 800; font-stretch: 70%; letter-spacing: -0.01em; color: #F6E9E4">Descartes Thinks</h1>
+<h1 style="margin: 0 0 24px; font-size: clamp(56px, 7vw, 104px); line-height: 0.9; font-weight: 800; font-stretch: 70%; letter-spacing: -0.01em; color: #F6E9E4">Descartes Thinks</h1>
+<p style="margin: 0; max-width: 28em; font-size: 19px; line-height: 1.55; color: #EDCFC8">Short animated videos where Descartes, our team mascot, thinks out loud about FTC, nature and building robots.</p>
 </div>
-<p style="flex: 1 1 420px; min-width: 0; max-width: 32em; margin: 0; font-size: 19px; line-height: 1.55; color: #EDCFC8">Short animated videos where Descartes, our team mascot, thinks out loud about FTC, nature and building robots.</p>
+<div style="flex: 1 1 280px; min-width: 0; display: flex; justify-content: center; align-self: flex-end">
+<img src="/ui-assets/descartes-cutout.png" alt="" style="display: block; width: auto; max-width: 100%; height: clamp(240px, 26vw, 340px); object-fit: contain; object-position: bottom">
+</div>
 </div>
 </section>
 
 <main class="paper">
-<section style="max-width: 1240px; margin: 0 auto; padding: 88px 32px 120px">
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 120px; display: flex; flex-wrap: wrap; gap: 48px 56px; align-items: flex-start">
 
-<article style="display: flex; flex-direction: column; align-items: center; gap: 28px; border-top: 2px solid #3C4E6A; padding-top: 40px; background: #F7F9F7; text-align: center">
-<div style="width: 100%; max-width: 440px">
-<video id="viewer" controls playsinline preload="metadata" poster="/media/biobuzz-podcast-2-poster.jpg" src="https://team25153.com/media/biobuzz-podcast-2-en.mp4" aria-label="Video: Why hornets matter" style="display: block; width: 100%; aspect-ratio: 9 / 16; max-height: 82vh; object-fit: cover; background: #1E1E22; border: 2px solid #3C4E6A; border-radius: 6px; box-shadow: 10px 10px 0 #832A22"></video>
+<article style="flex: 2 1 460px; min-width: 0">
+<h2 style="margin: 0 0 14px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: #832A22">Latest episode</h2>
+<div class="stage" id="stage">
+<button type="button" class="cover" id="cover" aria-label="Play video: Why hornets matter"><img src="/ui-assets/descartes-cutout.png" alt=""><span class="go"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="#F6E9E4"><path d="M8 5v14l11-7z"></path></svg></span><span class="cap">Why hornets matter 1:16</span></button>
+<video id="viewer" controls playsinline preload="none" src="https://team25153.com/media/biobuzz-podcast-2-en.mp4" aria-label="Video: Why hornets matter"></video>
 </div>
-<div style="width: 100%; max-width: 560px; margin-top: 18px">
-<h2 style="margin: 0 0 4px; font-size: clamp(30px, 3.2vw, 44px); line-height: 1; font-weight: 800; font-stretch: 72%; color: #1C2433">Why hornets matter</h2>
+<h3 style="margin: 28px 0 4px; font-size: clamp(30px, 3.2vw, 44px); line-height: 1; font-weight: 800; font-stretch: 72%; color: #1C2433">Why hornets matter</h3>
 <p style="margin: 0 0 16px; font-size: 15px; color: #4A5872">English · 1 min 16 sec</p>
-<p style="margin: 0 auto 24px; max-width: 36em">Hornets look frightening, but they keep insect populations in check and protect the plants pollinators depend on.</p>
-<a href="https://team25153.com/media/biobuzz-podcast-2-en.mp4" download style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>Download the video</a>
-</div>
+<p style="margin: 0 0 24px; max-width: 36em">Hornets look frightening, but they keep insect populations in check and protect the plants pollinators depend on.</p>
+<a href="https://team25153.com/media/biobuzz-podcast-2-en.mp4" download style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; padding: 10px 16px; border: 1px solid #832A22; border-radius: 4px; text-decoration: none; color: #832A22; background: #fff"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>Download the video</a>
 </article>
+
+<aside style="flex: 1 1 280px; min-width: 0" aria-label="All episodes">
+<h2 style="margin: 0 0 14px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: #832A22">All episodes</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; gap: 14px">
+<li><a class="ep on" href="#stage" aria-current="true"><b>01</b><span><strong>Why hornets matter</strong><small>English · 1:16</small></span></a></li>
+<li class="ep soon"><b>02</b><span><strong>Next episode</strong><small>Coming soon</small></span></li>
+<li class="ep soon"><b>03</b><span><strong>Next episode</strong><small>Coming soon</small></span></li>
+</ol>
+<p style="margin: 28px 0 0; padding-top: 20px; border-top: 1px solid #CFDDD6; font-size: 15px; color: #4A5872">Want Descartes to think about a topic? <a href="/contact" style="font-weight: 700">Tell us</a></p>
+</aside>
 
 </section>
 </main>
@@ -108,6 +135,7 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 
 </div>
 
+<script>document.getElementById('cover').onclick=function(){var s=document.getElementById('stage'),v=document.getElementById('viewer');s.classList.add('on');v.play();v.focus()}</script>
 <script defer src="/ui-assets/descartes.js?v=4"></script>
 </body>
 </html>
