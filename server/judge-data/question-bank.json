@@ -1,0 +1,728 @@
+{
+ "source": "FIRST Tech Challenge Judging Question Bank, Revision 25-26.1 (Initial 2025-26 Season Release)",
+ "rules": [
+  "Judges must not ask teams about religion, politics, gender, disabilities, or how the students are doing in school.",
+  "Questions should avoid comparing one team to another and instead focus on the strengths or unique qualities of a team."
+ ],
+ "questions": [
+  {
+   "id": "THINK-01",
+   "award": "Think",
+   "page": 4,
+   "text": "Can you describe your team’s brainstorming process?",
+   "followUps": [
+    "As ideas came in, did your team use any trade-off or cost/benefit analysis?",
+    "In the end, did your team settle on one design, or were different parts of multiple ideas used?",
+    "What methods were used to prove a design would work?"
+   ]
+  },
+  {
+   "id": "THINK-02",
+   "award": "Think",
+   "page": 4,
+   "text": "How did your team improve your robot throughout the season?",
+   "followUps": [
+    "Did your team iterate on a single design?",
+    "Did your team ever start over with a new design?",
+    "If yes, how did your team determine that a new design was needed?"
+   ]
+  },
+  {
+   "id": "THINK-03",
+   "award": "Think",
+   "page": 4,
+   "text": "Can you tell us an example of a lesson your team learned while working on your robot this season?",
+   "followUps": [
+    "What did your team do differently based on this?"
+   ]
+  },
+  {
+   "id": "THINK-04",
+   "award": "Think",
+   "page": 4,
+   "text": "How did your team track accomplishments or challenges throughout the season?",
+   "followUps": [
+    "What was your team’s biggest accomplishment?",
+    "What was your team’s biggest challenge?"
+   ]
+  },
+  {
+   "id": "THINK-05",
+   "award": "Think",
+   "page": 4,
+   "text": "Did your team use a method to measure progress to their goals throughout the season? (for example, “score x number of points by this time in a season”)",
+   "followUps": [
+    "What method(s) did your team use to track?",
+    "How did your team determine if they were going to meet their goals?"
+   ]
+  },
+  {
+   "id": "THINK-06",
+   "award": "Think",
+   "page": 4,
+   "text": "Did your team employ any analysis in making their design decisions?",
+   "followUps": [
+    "How did you approach this?"
+   ]
+  },
+  {
+   "id": "THINK-07",
+   "award": "Think",
+   "page": 4,
+   "text": "How does your team define their Engineering process?",
+   "followUps": [
+    "Did the team find that it worked well for your team?"
+   ]
+  },
+  {
+   "id": "THINK-08",
+   "award": "Think",
+   "page": 4,
+   "text": "What did your team learn this season?",
+   "followUps": [
+    "How did your mentors contribute to your learning?"
+   ]
+  },
+  {
+   "id": "THINK-09",
+   "award": "Think",
+   "page": 4,
+   "text": "How did your team decide what aspects of their robot needed to be improved?",
+   "followUps": [
+    "What types of data did the team use to determine this?"
+   ]
+  },
+  {
+   "id": "CONNECT-01",
+   "award": "Connect",
+   "page": 5,
+   "text": "How did your team set your goals and strategies for this season?",
+   "followUps": [
+    "Does your team have a learning plan for the team?",
+    "Is your team meeting your goals?"
+   ]
+  },
+  {
+   "id": "CONNECT-02",
+   "award": "Connect",
+   "page": 5,
+   "text": "Does your team reach out to new STEM professionals?",
+   "followUps": [
+    "In what way(s)? Can you give us some examples?"
+   ]
+  },
+  {
+   "id": "CONNECT-03",
+   "award": "Connect",
+   "page": 5,
+   "text": "Have any STEM professionals become a Mentor for your team?",
+   "followUps": [
+    "Can you give us some examples of the skills your team has learned from these professionals?"
+   ]
+  },
+  {
+   "id": "CONNECT-04",
+   "award": "Connect",
+   "page": 5,
+   "text": "Did your team create a learning plan this season?",
+   "followUps": [
+    "If so, how did your team decide what should be on the plan for each team member?",
+    "If not, how did your team determine what skills or training was needed to meet your goals?"
+   ]
+  },
+  {
+   "id": "CONNECT-05",
+   "award": "Connect",
+   "page": 5,
+   "text": "What skills have your team learned by being a part of the team?",
+   "followUps": [
+    "What impact has learning this new skill meant to your team?"
+   ]
+  },
+  {
+   "id": "CONNECT-06",
+   "award": "Connect",
+   "page": 5,
+   "text": "How does your team work with other FIRST teams in your area?",
+   "followUps": [
+    "How did your team choose what activities to collaborate on?"
+   ]
+  },
+  {
+   "id": "CONNECT-07",
+   "award": "Connect",
+   "page": 5,
+   "text": "Has your team collaborated with FIRST teams outside of your area online or virtually?",
+   "followUps": [
+    "What has your team learned from this collaboration?"
+   ]
+  },
+  {
+   "id": "REACH-01",
+   "award": "Reach",
+   "page": 6,
+   "text": "Does your team perform any type of community service or outreach?",
+   "followUps": [
+    "What activities has your team participated in to introduce people to FIRST?",
+    "What are your objectives when you participate in these activities?"
+   ]
+  },
+  {
+   "id": "REACH-02",
+   "award": "Reach",
+   "page": 6,
+   "text": "Who organizes your team or organization’s outreach or community service activities?",
+   "followUps": [
+    "What planning tools did your team use to organize these events?"
+   ]
+  },
+  {
+   "id": "REACH-03",
+   "award": "Reach",
+   "page": 6,
+   "text": "What has resulted from your team’s FIRST outreach activities?",
+   "followUps": [
+    "How did your team’s outreach approach support the FIRST community?"
+   ]
+  },
+  {
+   "id": "REACH-04",
+   "award": "Reach",
+   "page": 6,
+   "text": "Has your team been able to successfully recruit anyone to participate in FIRST?",
+   "followUps": [
+    "Can you give examples of individuals who are now involved in FIRST?",
+    "What are their contributions to the FIRST program?"
+   ]
+  },
+  {
+   "id": "REACH-05",
+   "award": "Reach",
+   "page": 6,
+   "text": "Do you consider your team to be an ambassador for FIRST?",
+   "followUps": [
+    "If so, what does your team do to be an ambassador?",
+    "What impact is your team having on the FIRST community?"
+   ]
+  },
+  {
+   "id": "REACH-06",
+   "award": "Reach",
+   "page": 6,
+   "text": "How do you market your team?",
+   "followUps": [
+    "How does your team help to increase awareness of FIRST?",
+    "How does your team add creativity to your marketing efforts?"
+   ]
+  },
+  {
+   "id": "REACH-07",
+   "award": "Reach",
+   "page": 6,
+   "text": "Has your team received any feedback on your marketing efforts?",
+   "followUps": [
+    "What has your team changed or edited based on this feedback?"
+   ]
+  },
+  {
+   "id": "REACH-08",
+   "award": "Reach",
+   "page": 6,
+   "text": "How has your team raised the profile of FIRST with your efforts?",
+   "followUps": [
+    "Does your team have any specific examples where your efforts had an impact?"
+   ]
+  },
+  {
+   "id": "SUSTAIN-01",
+   "award": "Sustain",
+   "page": 7,
+   "text": "Does your team have a sustainability plan?",
+   "followUps": [
+    "What does that look like?"
+   ]
+  },
+  {
+   "id": "SUSTAIN-02",
+   "award": "Sustain",
+   "page": 7,
+   "text": "How does your team fundraise or raise funds for your activities?",
+   "followUps": [
+    "Does your team have a budget?",
+    "How is your team’s budget allocated, and who is involved in that process?"
+   ]
+  },
+  {
+   "id": "SUSTAIN-03",
+   "award": "Sustain",
+   "page": 7,
+   "text": "Does your team have a timeline for this season that aligns with your goals?",
+   "followUps": []
+  },
+  {
+   "id": "SUSTAIN-04",
+   "award": "Sustain",
+   "page": 7,
+   "text": "How are responsibilities assigned and tracked over the course of a season?",
+   "followUps": []
+  },
+  {
+   "id": "SUSTAIN-05",
+   "award": "Sustain",
+   "page": 7,
+   "text": "Do each of your team members have a specific role or sub-team?",
+   "followUps": [
+    "How are your leadership roles defined or set each season?",
+    "How did your team make decisions about assigning roles for the team?"
+   ]
+  },
+  {
+   "id": "SUSTAIN-06",
+   "award": "Sustain",
+   "page": 7,
+   "text": "How do you ensure new, or potential team members feel connected and engaged with the team from the start?",
+   "followUps": []
+  },
+  {
+   "id": "SUSTAIN-07",
+   "award": "Sustain",
+   "page": 7,
+   "text": "How do you help grow team members into future leaders of the team?",
+   "followUps": []
+  },
+  {
+   "id": "SUSTAIN-08",
+   "award": "Sustain",
+   "page": 7,
+   "text": "How does your team balance short-term needs with long-term planning?",
+   "followUps": []
+  },
+  {
+   "id": "SUSTAIN-09",
+   "award": "Sustain",
+   "page": 7,
+   "text": "What gets in the way of your team doing its best work, apart from time?",
+   "followUps": [
+    "How does your team respond to those challenges?",
+    "How does your team manage risks that can affect the team’s dynamic?"
+   ]
+  },
+  {
+   "id": "SUSTAIN-10",
+   "award": "Sustain",
+   "page": 7,
+   "text": "How does your team plan their season’s efforts?",
+   "followUps": [
+    "How did your team decide what items should be added to the plan?",
+    "What tools did your team use?",
+    "How does your team assign effort and track progress?"
+   ]
+  },
+  {
+   "id": "SUSTAIN-11",
+   "award": "Sustain",
+   "page": 7,
+   "text": "Does your team have a plan for maintaining or sustaining their finances without relying on a single or few large sources of income?",
+   "followUps": [
+    "How does your team track and measure the success of this plan?",
+    "How does your team ensure that your team’s plan is communicated to all team members?"
+   ]
+  },
+  {
+   "id": "INNOVATE-01",
+   "award": "Innovate",
+   "page": 8,
+   "text": "How does your team brainstorm ideas?",
+   "followUps": [
+    "How did your team decide which ideas to implement?"
+   ]
+  },
+  {
+   "id": "INNOVATE-02",
+   "award": "Innovate",
+   "page": 8,
+   "text": "Walk us through the process that your team used to come up with your design:",
+   "followUps": [
+    "Did your process change through the season?",
+    "If so, why?",
+    "If not, why not?"
+   ]
+  },
+  {
+   "id": "INNOVATE-03",
+   "award": "Innovate",
+   "page": 8,
+   "text": "What were your team’s overall goals and/or strategies for this season?",
+   "followUps": []
+  },
+  {
+   "id": "INNOVATE-04",
+   "award": "Innovate",
+   "page": 8,
+   "text": "Is there an aspect of your robot that you consider unique or creative?",
+   "followUps": []
+  },
+  {
+   "id": "INNOVATE-05",
+   "award": "Innovate",
+   "page": 8,
+   "text": "How did your team evaluate your design to ensure that it met your team’s goals?",
+   "followUps": []
+  },
+  {
+   "id": "INNOVATE-06",
+   "award": "Innovate",
+   "page": 8,
+   "text": "What criteria or process did your team use to determine the success of the design?",
+   "followUps": []
+  },
+  {
+   "id": "INNOVATE-07",
+   "award": "Innovate",
+   "page": 8,
+   "text": "Which of your team’s game objectives does your robot achieve?",
+   "followUps": [
+    "What actions or tasks within a match is it able to reliably score in?",
+    "How did your team test for reliability?",
+    "Did your team evaluate other factors?"
+   ]
+  },
+  {
+   "id": "INNOVATE-08",
+   "award": "Innovate",
+   "page": 8,
+   "text": "How did your team capture what worked and what did not work with the robot?",
+   "followUps": []
+  },
+  {
+   "id": "INNOVATE-09",
+   "award": "Innovate",
+   "page": 8,
+   "text": "Did your team take any risks or unique approaches when building the robot for this season?",
+   "followUps": []
+  },
+  {
+   "id": "INNOVATE-10",
+   "award": "Innovate",
+   "page": 8,
+   "text": "Can you tell us what evolution or iteration that your robot features took this season?",
+   "followUps": [
+    "Did your team use any process for determining what changes to make?"
+   ]
+  },
+  {
+   "id": "INNOVATE-11",
+   "award": "Innovate",
+   "page": 8,
+   "text": "(For Pit Interviews Only) Can you share any CAD drawings or sketches or photos that highlight your design evolution?",
+   "followUps": [],
+   "pitOnly": true
+  },
+  {
+   "id": "INNOVATE-12",
+   "award": "Innovate",
+   "page": 8,
+   "text": "What risks did your team identify with your design?",
+   "followUps": [
+    "What has your team changed or edited based on the risk(s)?",
+    "How did your team determine if that risk was mitigated?",
+    "Can you tell us about the trade-offs that your team looked at?",
+    "Can you tell us about any unexpected failures that your team encountered along the way and what you did about that?"
+   ]
+  },
+  {
+   "id": "CONTROL-01",
+   "award": "Control",
+   "page": 9,
+   "text": "What sensors and hardware did your team use on your robot?",
+   "followUps": [
+    "What worked, what did not, and why?"
+   ]
+  },
+  {
+   "id": "CONTROL-02",
+   "award": "Control",
+   "page": 9,
+   "text": "Can you talk about the code used on the robot?",
+   "followUps": [
+    "What pre-programmed libraries or outside resources did your team use to program your robot?",
+    "Did your team write any custom libraries or routines to handle specific functions on your robot?"
+   ]
+  },
+  {
+   "id": "CONTROL-03",
+   "award": "Control",
+   "page": 9,
+   "text": "Which software solutions worked, which did not, and why?",
+   "followUps": []
+  },
+  {
+   "id": "CONTROL-04",
+   "award": "Control",
+   "page": 9,
+   "text": "How did your team capture their learnings with what worked and what did not work?",
+   "followUps": []
+  },
+  {
+   "id": "CONTROL-05",
+   "award": "Control",
+   "page": 9,
+   "text": "What criteria or process did your team use to determine if a component is working or not working?",
+   "followUps": []
+  },
+  {
+   "id": "CONTROL-06",
+   "award": "Control",
+   "page": 9,
+   "text": "How does your robot:",
+   "followUps": [
+    "Know where it is on the field?",
+    "Control acquisition of scoring elements in Auto and/or Teleop?",
+    "Measure and control the speed of the motors?"
+   ]
+  },
+  {
+   "id": "CONTROL-07",
+   "award": "Control",
+   "page": 9,
+   "text": "What enhancements did your team program to assist the drivers during Teleop?",
+   "followUps": []
+  },
+  {
+   "id": "CONTROL-08",
+   "award": "Control",
+   "page": 9,
+   "text": "What were your team’s design goals for the Auto period?",
+   "followUps": []
+  },
+  {
+   "id": "CONTROL-09",
+   "award": "Control",
+   "page": 9,
+   "text": "What specific game tasks was your team trying to improve or solve with your control system?",
+   "followUps": []
+  },
+  {
+   "id": "CONTROL-10",
+   "award": "Control",
+   "page": 9,
+   "text": "Describe the engineering process your team followed to develop your robot's most complex autonomous routine or control feature?",
+   "followUps": [
+    "Did you find that it worked well for your team?",
+    "What was the biggest obstacle or failure your team encountered?",
+    "How did your team measure reliability?"
+   ]
+  },
+  {
+   "id": "DESIGN-01",
+   "award": "Design",
+   "page": 10,
+   "text": "How did your team come up with the overall design of your robot?",
+   "followUps": []
+  },
+  {
+   "id": "DESIGN-02",
+   "award": "Design",
+   "page": 10,
+   "text": "How did your team balance competing factors in your design?",
+   "followUps": []
+  },
+  {
+   "id": "DESIGN-03",
+   "award": "Design",
+   "page": 10,
+   "text": "What game or design strategies did your team outline at the beginning of the season?",
+   "followUps": [
+    "How does your robot meet these strategies?"
+   ]
+  },
+  {
+   "id": "DESIGN-04",
+   "award": "Design",
+   "page": 10,
+   "text": "How does your team measure effectiveness in meeting your team goals for the robot’s performance?",
+   "followUps": []
+  },
+  {
+   "id": "DESIGN-05",
+   "award": "Design",
+   "page": 10,
+   "text": "What tools did your team use to brainstorm or evaluate different design elements for your robot?",
+   "followUps": []
+  },
+  {
+   "id": "DESIGN-06",
+   "award": "Design",
+   "page": 10,
+   "text": "What process did your team use to determine if a specific design element helps to meet your team’s goals?",
+   "followUps": []
+  },
+  {
+   "id": "DESIGN-07",
+   "award": "Design",
+   "page": 10,
+   "text": "How did your team document your goals?",
+   "followUps": [
+    "What planning did you do to ensure you were going to meet your goals?"
+   ]
+  },
+  {
+   "id": "DESIGN-08",
+   "award": "Design",
+   "page": 10,
+   "text": "Did your team look at how components work together when designing your robot?",
+   "followUps": [
+    "Did you look at each component separately or as a single system or sub-systems?",
+    "How did this affect your design process?"
+   ]
+  },
+  {
+   "id": "DESIGN-09",
+   "award": "Design",
+   "page": 10,
+   "text": "Did you have to make any compromises on your design from your goals?",
+   "followUps": [
+    "If so, what did you do?"
+   ]
+  },
+  {
+   "id": "DESIGN-10",
+   "award": "Design",
+   "page": 10,
+   "text": "How does your team balance functionality, simplicity, and reliability?",
+   "followUps": []
+  },
+  {
+   "id": "DESIGN-11",
+   "award": "Design",
+   "page": 10,
+   "text": "What specific problem did your team encounter during your season that influenced the current design of your robot?",
+   "followUps": []
+  },
+  {
+   "id": "DESIGN-12",
+   "award": "Design",
+   "page": 10,
+   "text": "What did your team choose to optimize on the robot if you could not do everything?",
+   "followUps": []
+  },
+  {
+   "id": "DESIGN-13",
+   "award": "Design",
+   "page": 10,
+   "text": "Did your team's solution originate from an existing design (e.g., in industry, another sport, or a previous season), or was it a completely novel concept?",
+   "followUps": [
+    "How did your team translate that inspiration into a functional design?",
+    "Did your team have to compromise or change any of your goals for playing this year’s game?"
+   ]
+  },
+  {
+   "id": "JUDGES-01",
+   "award": "Judges’ Choice",
+   "page": 11,
+   "text": "We know that every team has challenges. Can you tell us a little about how your team successfully overcame the challenges you encountered this season?",
+   "followUps": []
+  },
+  {
+   "id": "JUDGES-02",
+   "award": "Judges’ Choice",
+   "page": 11,
+   "text": "How would your team describe your season and why?",
+   "followUps": []
+  },
+  {
+   "id": "JUDGES-03",
+   "award": "Judges’ Choice",
+   "page": 11,
+   "text": "Tell us your story – how is your team making a difference through FIRST?",
+   "followUps": []
+  },
+  {
+   "id": "JUDGES-04",
+   "award": "Judges’ Choice",
+   "page": 11,
+   "text": "Can you give us a couple of examples to tell us what has it meant to you to be on a FIRST team?",
+   "followUps": []
+  },
+  {
+   "id": "JUDGES-05",
+   "award": "Judges’ Choice",
+   "page": 11,
+   "text": "In what ways is your team unique?",
+   "followUps": []
+  },
+  {
+   "id": "JUDGES-06",
+   "award": "Judges’ Choice",
+   "page": 11,
+   "text": "What is the one thing that we did not ask about that you most want the Judges to know?",
+   "followUps": []
+  },
+  {
+   "id": "JUDGES-07",
+   "award": "Judges’ Choice",
+   "page": 11,
+   "text": "If you could select one achievement this season—whether it is a specific robot feature, a unique team dynamic, or a community project—that you feel no other team has replicated, what would that be, and why does it represent your team's unique identity?",
+   "followUps": []
+  },
+  {
+   "id": "JUDGES-08",
+   "award": "Judges’ Choice",
+   "page": 11,
+   "text": "Tell us about a significant non-robotics challenge your team faced this season, such as sustainability, a logistical hurdle, or funding?",
+   "followUps": [
+    "How did you overcome this?"
+   ]
+  },
+  {
+   "id": "JUDGES-09",
+   "award": "Judges’ Choice",
+   "page": 11,
+   "text": "Does your team have any individuals or subgroups in your team that have a huge impact on the team but do not fit into a traditional team role?",
+   "followUps": []
+  },
+  {
+   "id": "JUDGES-10",
+   "award": "Judges’ Choice",
+   "page": 11,
+   "text": "Describe a major failure or setback your team experienced—it could be a robot component failure, a lost grant, or a team conflict.",
+   "followUps": [
+    "How did this failure force your team to think differently, leading to an unforeseen positive outcome or discovery that has changed how your team operates?"
+   ]
+  },
+  {
+   "id": "JUDGES-11",
+   "award": "Judges’ Choice",
+   "page": 11,
+   "text": "How did your team quickly bridge the knowledge gap to become competitive?",
+   "followUps": [],
+   "teamType": "new"
+  },
+  {
+   "id": "JUDGES-12",
+   "award": "Judges’ Choice",
+   "page": 11,
+   "text": "How did your team’s knowledge transfer lead to a part or subsystem that was completely built and owned by a new member?",
+   "followUps": [],
+   "teamType": "experienced"
+  },
+  {
+   "id": "JUDGES-13",
+   "award": "Judges’ Choice",
+   "page": 11,
+   "text": "Does your team have any process to ensure the often 'unseen' essential tasks (like detailed wiring organization, safety compliance, or sponsor communication) are consistently valued, documented, and fully integrated into your season plan?",
+   "followUps": [
+    "What does that look like?"
+   ]
+  },
+  {
+   "id": "JUDGES-14",
+   "award": "Judges’ Choice",
+   "page": 11,
+   "text": "How did your team come together?",
+   "followUps": [
+    "Did you know each other before being on the same FIRST Tech Challenge team?"
+   ]
+  }
+ ]
+}
