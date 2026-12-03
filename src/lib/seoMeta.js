@@ -183,6 +183,13 @@ export const STATIC = {
     description:
       'Descartes Thinks: short animated videos where Descartes, the Cartesian Robotics #25153 mascot, thinks out loud about FTC, nature and building robots.',
   },
+  '/press': {
+    file: 'press.html',
+    sitemap: '0.6',
+    title: 'In the Press',
+    description:
+      'News coverage of Cartesian Robotics #25153 from Onedio, Webtekno and Mynet (Turkish-language articles).',
+  },
   '/learn': {
     file: 'learn.html',
     sitemap: '0.5',
