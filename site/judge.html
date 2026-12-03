@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Judge Room | Cartesian Robotics #25153</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&amp;display=swap">
+<link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F7F9F7;font-family:'Archivo','Helvetica Neue',Arial,sans-serif;color:#1C2433;font-size:17px;line-height:1.6}
+a{color:#3C4E6A}a:hover{color:#832A22}
+.paper{background-color:#F7F9F7;background-image:linear-gradient(#CFDDD6 1px,transparent 1px),linear-gradient(90deg,#CFDDD6 1px,transparent 1px),linear-gradient(#E4ECE8 1px,transparent 1px),linear-gradient(90deg,#E4ECE8 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.navlink{color:#F6E9E4;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer;padding:0}.navlink:hover{color:#fff;text-decoration:underline}
+.navlink[aria-current="page"]{color:#fff;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #BFE6F2;outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.lh{background:#832A22;color:#F6E9E4;overflow:hidden}
+.crumb a{color:#E2B9B1}.crumb a:hover{color:#fff}
+.panel{background:#fff;border:1px solid #CFDDD6;border-radius:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#832A22;color:#F6E9E4;text-decoration:none;font:inherit;font-weight:700;font-size:15px;letter-spacing:.05em;text-transform:uppercase;padding:14px 22px;border:0;border-radius:2px;cursor:pointer;min-height:48px}
+.btn:hover{background:#6E231D;color:#F6E9E4}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn.ice{background:#BFE6F2;color:#0E2E38}.btn.ice:hover{background:#fff;color:#0E2E38}
+.btn.ghost{background:transparent;color:#3C4E6A;border:1px solid #8C9AAE}.btn.ghost:hover{background:#fff;color:#832A22;border-color:#832A22}
+.btn.sm{min-height:40px;padding:8px 14px;font-size:13px}
+.out{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(246,233,228,.6);color:#F6E9E4;background:transparent;font:inherit;font-size:15px;font-weight:600;padding:11px 18px;border-radius:2px;text-decoration:none;min-height:44px;cursor:pointer}
+.out:hover{background:rgba(255,255,255,.1);border-color:#fff;color:#fff}
+.lbl{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4A5872}
+.seg{flex:1;min-height:44px;border:0;border-right:1px solid #CFDDD6;background:#fff;color:#1C2433;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.seg:last-child{border-right:0}.seg[aria-pressed="true"]{background:#3C4E6A;color:#fff}
+.sec-h{margin:0 0 18px;display:flex;align-items:center;gap:12px;font-size:clamp(28px,3vw,38px);line-height:1.05;font-weight:800;font-stretch:72%}
+.sec-h::before{content:"";width:5px;height:1em;background:var(--c,#832A22);flex:0 0 auto}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:10px 0;border-top:1px solid #CFDDD6;cursor:pointer}
+.tog input{width:22px;height:22px;accent-color:#832A22;flex:none}
+.src{display:flex;align-items:center;gap:14px;padding:16px 0;border-top:1px solid rgba(191,230,242,.25)}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;line-height:1.6;border-radius:1px}
+.bar{height:6px;background:rgba(246,233,228,.25);overflow:hidden}.bar i{display:block;height:100%;background:#F6E9E4}
+.rbar{height:8px;background:#E4ECE8;border-radius:1px;overflow:hidden}.rbar i{display:block;height:100%}
+.qrow{display:grid;grid-template-columns:32px 1fr auto;gap:0 12px;align-items:center;padding:12px 0;border-top:1px solid #CFDDD6;color:inherit;text-decoration:none}
+.qn{font-size:20px;font-weight:800;font-stretch:70%;color:#832A22;font-variant-numeric:tabular-nums}
+.sc{font-weight:800;font-stretch:72%;font-size:18px;font-variant-numeric:tabular-nums;min-width:40px;text-align:right}
+.hint{font:inherit;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#3C4E6A;background:transparent;border:1px solid #8C9AAE;border-radius:2px;min-height:36px;padding:0 12px;cursor:pointer}
+.hint:hover{border-color:#832A22;color:#832A22}
+.fld{display:block;width:100%;height:48px;padding:0 14px;font:inherit;font-size:17px;color:#1C2433;background:#fff;border:1px solid #8C9AAE;border-radius:4px}
+.fld:focus,textarea:focus{outline:none;border-color:#3C4E6A;box-shadow:0 0 0 3px #BFE6F2}
+textarea{width:100%;resize:vertical;padding:16px 18px;border:1px solid #8C9AAE;border-radius:4px;font:inherit;font-size:17px;color:#1C2433;line-height:1.6;background:#fff}
+.list{margin:0;padding:0;list-style:none}.list li{padding:12px 0;border-top:1px solid #CFDDD6}
+.alert{display:flex;gap:16px;align-items:flex-start;background:#FBEEEA;border:1px solid #832A22;box-shadow:inset 5px 0 0 #832A22;border-radius:2px;padding:20px 24px 20px 28px}
+.err{background:#FBEEEA;border:1px solid #832A22;color:#832A22;padding:12px 16px;border-radius:2px;font-weight:600}
+.ok{background:#EAF5F0;border:1px solid #2F6B57;color:#1C2433;padding:16px 20px;border-radius:2px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4A5872;padding:10px 12px;border-bottom:2px solid #3C4E6A;white-space:nowrap}
+td{padding:12px;border-top:1px solid #CFDDD6;vertical-align:middle}
+.num{font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.chk{display:inline-flex;align-items:center;gap:6px;margin:2px 12px 2px 0;font-size:15px;white-space:nowrap}
+.chk input{width:18px;height:18px;accent-color:#832A22}
+.foot{background:#6E231D;color:#EDCFC8}
+.avatar{width:32px;height:32px;border-radius:50%;background:#F6E9E4;color:#832A22;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:none}
+@media(max-width:700px){.wrap{padding:0 18px}.panel{padding:20px!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  var $app = document.getElementById('app')
+  var API = '/api/judge'
+  var token = null, me = null, cache = {}
+  try { token = localStorage.getItem('jr_token') } catch (e) {}
+  var CRIT = [['answers', 'Answers the question'], ['evidence', 'Evidence and numbers'], ['portfolio', 'Matches the portfolio'], ['criteria', 'Hits award criteria']]
+  var AWARDS = ['Think', 'Connect', 'Reach', 'Sustain', 'Innovate', 'Control', 'Design', 'Judges’ Choice']
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] }) }
+  function tone(v) { return v >= 7.5 ? '#2F6B57' : v >= 6.5 ? '#3C4E6A' : '#832A22' }
+  function tone5(v) { return v >= 4 ? '#2F6B57' : v >= 3 ? '#3C4E6A' : '#832A22' }
+  function fmt(v) { return v == null ? '—' : Number(v).toFixed(1) }
+  function date(d) { try { return new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) } catch (e) { return '' } }
+  function words(t) { return (String(t).trim().match(/\S+/g) || []).length }
+
+  async function api(path, opts) {
+    opts = opts || {}
+    var r = await fetch(API + path, {
+      method: opts.method || (opts.body ? 'POST' : 'GET'),
+      headers: Object.assign({ 'Content-Type': 'application/json' }, token ? { Authorization: 'Bearer ' + token } : {}),
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    })
+    var j = {}
+    try { j = await r.json() } catch (e) {}
+    if (r.status === 401 && path !== '/login') { signOut(true); throw new Error(j.error || 'Sign in again') }
+    if (!r.ok) throw new Error(j.error || 'Something went wrong')
+    return j
+  }
+  function signOut(silent) {
+    token = null; me = null; cache = {}
+    try { localStorage.removeItem('jr_token') } catch (e) {}
+    if (!silent) location.hash = '#/login'
+    route()
+  }
+  function go(h) { if (location.hash === h) route(); else location.hash = h }
+
+  // ── shell ────────────────────────────────────────────────────────────────
+  function shell(active, hero, main) {
+    var u = me.user
+    var nav = '<a class="navlink" href="#/new"' + (active === 'new' ? ' aria-current="page"' : '') + '>New session</a>' +
+      '<a class="navlink" href="#/sessions"' + (active === 'sessions' ? ' aria-current="page"' : '') + '>Sessions</a>' +
+      (u.role === 'admin' ? '<a class="navlink" href="#/admin"' + (active === 'admin' ? ' aria-current="page"' : '') + '>Team scores</a>' : '')
+    var tagline = u.role === 'admin' ? 'Admin' : (u.awards.length ? u.awards.join(' + ') : 'Member')
+    return '<header style="background:#832A22;border-bottom:1px solid #6E231D"><div class="wrap" style="padding-top:18px;padding-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px">' +
+      '<a href="#/new" aria-label="Judge Room home" style="display:flex;align-items:center;gap:14px;line-height:0;text-decoration:none"><img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height:34px;width:auto"><span style="line-height:1;padding-left:14px;border-left:1px solid rgba(246,233,228,.45);font-size:20px;font-weight:800;font-stretch:72%;color:#F6E9E4;text-transform:uppercase;letter-spacing:.02em">Judge Room</span></a>' +
+      '<nav aria-label="Judge Room" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;font-size:16px">' + nav +
+      '<span style="display:inline-flex;align-items:center;gap:10px;padding-left:20px;border-left:1px solid rgba(246,233,228,.45)"><span class="avatar" aria-hidden="true">' + esc((u.name || '?')[0].toUpperCase()) + '</span><span style="display:flex;flex-direction:column;line-height:1.25"><span style="color:#fff;font-weight:600;font-size:15px">' + esc(u.name) + ' · ' + esc(tagline) + '</span><button class="navlink" id="so" style="font-size:13px;color:#E2B9B1;text-align:left">Sign out</button></span></span>' +
+      '</nav></div></header>' + hero +
+      '<main class="paper">' + main + '</main>' +
+      '<footer class="foot"><div class="wrap" style="padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font-size:14px"><span>© 2026 Cartesian Robotics #25153 · Judge Room is for team members only</span><span style="font-style:italic;font-weight:700;color:#F6E9E4">"I think, therefore I can."</span></div></footer>'
+  }
+  function mount(html) {
+    $app.innerHTML = html
+    var so = document.getElementById('so'); if (so) so.onclick = function () { signOut() }
+    window.scrollTo(0, 0)
+  }
+  var arrow = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>'
+  function crumbs(parts) {
+    return '<nav class="crumb" aria-label="Breadcrumb" style="font-size:15px;color:#E2B9B1">' + parts.map(function (p, i) {
+      return (i ? '<span aria-hidden="true" style="margin:0 8px">›</span>' : '') + (p[1] ? '<a href="' + p[1] + '">' + esc(p[0]) + '</a>' : '<span aria-current="page" style="color:#F6E9E4">' + esc(p[0]) + '</span>')
+    }).join('') + '</nav>'
+  }
+
+  // ── login ────────────────────────────────────────────────────────────────
+  function viewLogin() {
+    mount('<header style="background:#832A22;border-bottom:1px solid #6E231D"><div class="wrap" style="padding-top:18px;padding-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px"><span style="display:flex;align-items:center;gap:14px;line-height:0"><img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height:34px;width:auto"><span style="line-height:1;padding-left:14px;border-left:1px solid rgba(246,233,228,.45);font-size:20px;font-weight:800;font-stretch:72%;color:#F6E9E4;text-transform:uppercase;letter-spacing:.02em">Judge Room</span></span><a href="/" style="color:#F6E9E4;font-size:16px;text-decoration:none">← Back to team site</a></div></header>' +
+      '<main class="paper"><div class="wrap" style="padding-top:72px;padding-bottom:96px;display:flex;flex-wrap:wrap;align-items:stretch">' +
+      '<div style="flex:1 1 420px;min-width:0;background:#832A22;color:#F6E9E4;padding:48px 44px 0;display:flex;flex-direction:column;justify-content:space-between;gap:32px;border-radius:4px 0 0 4px;overflow:hidden"><div><h1 style="margin:0 0 16px;font-size:clamp(56px,6.4vw,96px);line-height:.9;font-weight:800;font-stretch:70%;letter-spacing:-.01em;color:#F6E9E4">Judge Room</h1><p style="margin:0;max-width:22em;font-size:18px;line-height:1.55;color:#EDCFC8">Mock judging interviews for Cartesian Robotics members. Your scores follow your account across sessions.</p></div><img src="/ui-assets/descartes-cutout-clean.png" alt="Illustration of René Descartes, the team mascot" style="display:block;align-self:center;width:auto;max-width:100%;height:260px;object-fit:contain;object-position:bottom"></div>' +
+      '<div class="panel" style="flex:1 1 420px;min-width:0;border-left:0;padding:48px 44px;border-radius:0 4px 4px 0"><p style="margin:0 0 32px;font-size:22px;font-weight:600;color:#3C4E6A">Sign in to continue</p>' +
+      '<form id="lf" style="display:flex;flex-direction:column;gap:22px;max-width:420px"><div id="le"></div>' +
+      '<div><label for="u" style="display:block;margin-bottom:6px;font-size:15px;font-weight:600">Username</label><input id="u" class="fld" autocomplete="username" autocapitalize="none" spellcheck="false"></div>' +
+      '<div><label for="p" style="display:block;margin-bottom:6px;font-size:15px;font-weight:600">Password</label><input id="p" class="fld" type="password" autocomplete="current-password"></div>' +
+      '<button class="btn" type="submit" style="text-transform:none;font-size:17px;letter-spacing:0">Sign in</button></form>' +
+      '<p style="margin:28px 0 0;padding-top:20px;border-top:1px solid #CFDDD6;font-size:16px;color:#4A5872">No account? Accounts are created by the team admin. Ask a captain or mentor.</p></div></div></main>' +
+      '<footer class="foot"><div class="wrap" style="padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font-size:14px"><span>© 2026 Cartesian Robotics #25153 · Judge Room is for team members only</span><span style="font-style:italic;font-weight:700;color:#F6E9E4">"I think, therefore I can."</span></div></footer>')
+    document.getElementById('lf').onsubmit = async function (e) {
+      e.preventDefault()
+      var b = this.querySelector('button'); b.disabled = true
+      try {
+        var r = await api('/login', { body: { username: document.getElementById('u').value, password: document.getElementById('p').value } })
+        token = r.token
+        try { localStorage.setItem('jr_token', token) } catch (x) {}
+        me = null
+        go('#/new')
+      } catch (x) {
+        document.getElementById('le').innerHTML = '<div class="err" role="alert">' + esc(x.message) + '</div>'
+        b.disabled = false
+      }
+    }
+  }
+
+  // ── new session ──────────────────────────────────────────────────────────
+  var setup = { count: 10, followUps: true, check: true }
+  async function viewNew() {
+    var m = me
+    var u = m.user, st = m.stats
+    var awardLine = u.awards.length ? u.awards.join(' + ') : 'No award yet'
+    var awardNote = u.awards.length ? 'Assigned by the team admin. About 60% of your questions are about your award; the rest are team-wide questions everyone should be able to answer.' : (u.role === 'admin' ? 'You are signed in as admin, so you get the team-wide questions every member is asked.' : 'Ask the team admin to give you an award. Until then you get the team-wide questions.')
+    var main = '<div class="wrap" style="padding-top:56px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:28px 32px;align-items:flex-start">' +
+      '<section class="panel" style="flex:2 1 600px;min-width:0;padding:32px;display:flex;flex-direction:column;gap:28px;border-top:3px solid #832A22"><h2 class="sec-h" style="margin:0">New practice session</h2>' +
+      '<div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 32px;padding:22px 26px 22px 30px;background:#F6E9E4;border-radius:2px;box-shadow:inset 5px 0 0 #832A22"><div style="flex:1 1 260px;min-width:0"><p class="lbl" style="margin:0 0 4px">Your award</p><p style="margin:0;font-size:clamp(34px,4.4vw,52px);line-height:.95;font-weight:800;font-stretch:70%;color:#832A22">' + esc(awardLine) + '</p><p style="margin:10px 0 0;font-size:15px;color:#4A5872">' + esc(awardNote) + '</p></div>' +
+      '<div style="display:flex;gap:28px"><div><p class="lbl" style="margin:0 0 2px">Best answer</p><p style="margin:0;font-size:44px;line-height:1;font-weight:800;font-stretch:70%;color:#2F6B57" class="num">' + fmt(st.best) + '</p></div><div><p class="lbl" style="margin:0 0 2px">Sessions</p><p style="margin:0;font-size:44px;line-height:1;font-weight:800;font-stretch:70%" class="num">' + st.sessions + '</p></div></div></div>' +
+      '<fieldset style="margin:0;padding:0;border:0;max-width:360px"><legend class="lbl">Questions · typed answers</legend><div id="cnt" style="display:flex;border:1px solid #8C9AAE;border-radius:2px;overflow:hidden">' + [5, 10, 15].map(function (n) { return '<button class="seg" type="button" data-n="' + n + '" aria-pressed="' + (setup.count === n) + '">' + n + '</button>' }).join('') + '</div></fieldset>' +
+      '<div style="display:flex;flex-direction:column;border-bottom:1px solid #CFDDD6"><label class="tog"><span style="display:flex;flex-direction:column"><span style="font-weight:700">Judge can follow up</span><span style="font-size:15px;color:#4A5872">Offers the question bank’s own follow-up questions after your answer</span></span><input id="t1" type="checkbox"' + (setup.followUps ? ' checked' : '') + '></label>' +
+      '<label class="tog"><span style="display:flex;flex-direction:column"><span style="font-weight:700">Check answers against the portfolio</span><span style="font-size:15px;color:#4A5872">Flags anything that contradicts what we wrote</span></span><input id="t2" type="checkbox"' + (setup.check ? ' checked' : '') + '></label></div>' +
+      '<div id="ne"></div><button class="btn" id="start" style="align-self:flex-start">Start interview' + arrow + '</button></section>' +
+      '<aside aria-label="Sources" style="flex:1 1 320px;min-width:0;background:#3C4E6A;color:#fff;padding:32px 32px 20px;border-radius:2px;box-shadow:inset 5px 0 0 #832A22"><p style="margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#BFE6F2">The judge reads from</p><h2 style="margin:0 0 18px;font-size:38px;line-height:.95;font-weight:800;font-stretch:70%">Our sources</h2>' +
+      '<div class="src"><div style="flex:1;min-width:0"><p style="margin:0;font-weight:700">Engineering portfolio</p><p style="margin:0;font-size:15px;color:#BFE6F2">BIOBUZZ 2026–27 · all 15 pages, cited by page</p></div></div>' +
+      '<div class="src"><div style="flex:1;min-width:0"><p style="margin:0;font-weight:700">FTC Judging Question Bank</p><p style="margin:0;font-size:15px;color:#BFE6F2">Rev 25-26.1 · ' + m.bank.total + ' questions · asked word for word</p></div></div>' +
+      (m.lastSession ? '<div class="src"><div style="flex:1;min-width:0"><p style="margin:0;font-weight:700">Last session</p><p style="margin:0;font-size:15px;color:#BFE6F2">' + esc(m.lastSession.awards.join(', ')) + ' · ' + fmt(m.lastSession.score) + ' average · ' + m.lastSession.count + ' answers</p></div><a href="#/s/' + m.lastSession.id + '" style="color:#F6E9E4;font-size:15px">Open</a></div>' : '') +
+      '</aside></div>'
+    var hero = '<section class="lh"><div class="wrap" style="padding-top:44px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:24px 56px"><div style="flex:1 1 520px;min-width:0;padding-bottom:52px">' + crumbs([['Cartesian Robotics', '/'], ['Judge Room']]).replace('<nav class="crumb"', '<nav class="crumb" style="margin-bottom:18px;font-size:15px;color:#E2B9B1"') +
+      '<h1 style="margin:0 0 16px;font-size:clamp(52px,6.4vw,96px);line-height:.9;font-weight:800;font-stretch:70%;letter-spacing:-.01em;color:#F6E9E4">Get judged here first.</h1><p style="margin:0;max-width:34em;font-size:19px;line-height:1.55;color:#EDCFC8">Questions come straight from the FIRST judging question bank. Type your answer the way you would say it to the panel. The AI scores each answer and comments like a judge, checking it against our portfolio.</p></div>' +
+      '<div style="flex:0 1 300px;min-width:0;display:flex;justify-content:center;align-self:flex-end"><img src="/ui-assets/descartes-cutout-clean.png" alt="Illustration of René Descartes, the team mascot" style="display:block;width:auto;max-width:100%;height:280px;object-fit:contain;object-position:bottom"></div></div></section>'
+    mount(shell('new', hero, main))
+    document.querySelectorAll('#cnt .seg').forEach(function (b) { b.onclick = function () { setup.count = +b.dataset.n; document.querySelectorAll('#cnt .seg').forEach(function (x) { x.setAttribute('aria-pressed', x === b) }) } })
+    document.getElementById('t1').onchange = function () { setup.followUps = this.checked }
+    document.getElementById('t2').onchange = function () { setup.check = this.checked }
+    document.getElementById('start').onclick = async function () {
+      this.disabled = true
+      try {
+        var s = await api('/sessions', { body: setup })
+        cache[s.id] = s
+        go('#/q/' + s.id + '/0')
+      } catch (x) { document.getElementById('ne').innerHTML = '<div class="err" role="alert">' + esc(x.message) + '</div>'; this.disabled = false }
+    }
+  }
+
+  async function getSession(id, fresh) {
+    if (!fresh && cache[id]) return cache[id]
+    cache[id] = await api('/sessions/' + id)
+    return cache[id]
+  }
+  function nextOpen(s, from) {
+    for (var i = 0; i < s.items.length; i++) { var k = (from + 1 + i) % s.items.length; if (!s.items[k].result && s.items[k].kind === 'question') return k }
+    for (var j = 0; j < s.items.length; j++) if (!s.items[j].result) return j
+    return -1
+  }
+  function sideList(s, cur) {
+    return '<div class="panel" style="padding:24px 24px 12px"><h2 style="margin:0 0 8px;font-size:22px;font-weight:800;font-stretch:78%">This session</h2>' + s.items.map(function (q, i) {
+      var sc = q.result ? q.result.score : null
+      var c = sc == null ? (i === cur ? 'color:#832A22' : 'color:#7A879B') : 'color:' + tone(sc)
+      var href = q.result ? '#/fb/' + s.id + '/' + i : '#/q/' + s.id + '/' + i
+      var label = (q.kind === 'followup' ? 'Follow-up: ' : '') + q.text
+      return '<a class="qrow" href="' + href + '"' + (i === cur ? ' aria-current="step"' : '') + '><span class="qn">' + (i + 1 < 10 ? '0' : '') + (i + 1) + '</span><span style="font-weight:600;font-size:15px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical">' + esc(label) + '</span><span class="sc" style="' + c + '">' + (sc == null ? (i === cur ? 'NOW' : '—') : fmt(sc)) + '</span></a>'
+    }).join('') + '</div>'
+  }
+
+  // ── interview ────────────────────────────────────────────────────────────
+  async function viewQuestion(id, idx) {
+    var s = await getSession(id)
+    var q = s.items[idx]
+    if (!q) return go('#/new')
+    if (q.result) return go('#/fb/' + id + '/' + idx)
+    var done = s.items.filter(function (x) { return x.result }).length
+    var total = s.items.filter(function (x) { return x.kind === 'question' }).length
+    var qNum = s.items.slice(0, idx + 1).filter(function (x) { return x.kind === 'question' }).length
+    var draftKey = 'jr_draft_' + id + '_' + idx
+    var draft = ''
+    try { draft = localStorage.getItem(draftKey) || '' } catch (e) {}
+    var hints = q.hints || []
+    var hero = '<section class="lh"><div class="wrap" style="padding-top:32px;padding-bottom:36px;display:flex;flex-direction:column;gap:18px">' + crumbs([['Judge Room', '#/new'], [q.kind === 'followup' ? 'Follow-up question' : s.awards.join(' + ') + ' session']]) +
+      '<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px"><h1 style="margin:0;font-size:clamp(44px,5vw,72px);line-height:.9;font-weight:800;font-stretch:70%;color:#F6E9E4">' + (q.kind === 'followup' ? 'Follow-up' : 'Question ' + qNum + ' <span style="color:#E2B9B1">/ ' + total + '</span>') + '</h1><button class="out" id="end">End session</button></div>' +
+      '<div class="bar" role="progressbar" aria-valuenow="' + done + '" aria-valuemin="0" aria-valuemax="' + s.items.length + '" aria-label="Session progress"><i style="width:' + Math.round((done / s.items.length) * 100) + '%"></i></div></div></section>'
+    var main = '<div class="wrap" style="padding-top:48px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:28px 32px;align-items:flex-start">' +
+      '<div style="flex:2 1 620px;min-width:0;display:flex;flex-direction:column;gap:24px">' +
+      '<section aria-label="Question" style="background:#3C4E6A;color:#fff;padding:36px 40px;border-radius:2px;box-shadow:inset 5px 0 0 #832A22;display:flex;flex-direction:column;gap:20px"><div style="display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center"><span class="tag" style="background:#BFE6F2;color:#0E2E38">' + esc(q.award) + ' Award</span><span style="font-size:15px;color:#BFE6F2">Question bank · ' + esc(q.qid) + '</span></div>' +
+      (q.kind === 'followup' ? '<p style="margin:0;font-size:15px;color:#BFE6F2">You were asked: “' + esc(q.parentText) + '”</p>' : '') +
+      '<p style="margin:0;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#BFE6F2">The judge asks</p><h2 style="margin:0;font-size:clamp(28px,3.2vw,44px);line-height:1.05;font-weight:800;font-stretch:72%">' + esc(q.text) + '</h2></section>' +
+      '<section aria-label="Your answer" class="panel" style="padding:28px 32px;display:flex;flex-direction:column;gap:14px;border-top:3px solid #832A22"><div><label for="ans" style="display:block;font-size:26px;line-height:1.1;font-weight:800;font-stretch:75%">Your answer</label><p style="margin:4px 0 0;font-size:15px;color:#4A5872">Type it the way you would say it to the panel: full sentences, no bullet points.</p></div>' +
+      '<textarea id="ans" rows="9"></textarea><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;font-size:14px;color:#4A5872"><span id="wc">0 words</span><span id="ds">Draft saved on this device</span></div><div id="ae"></div>' +
+      '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #CFDDD6;padding-top:18px"><button class="btn ghost" id="skip" type="button">Skip question</button><button class="btn" id="submit" type="button">Submit to judge' + arrow + '</button></div></section></div>' +
+      '<aside aria-label="Session" style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:24px">' +
+      (q.kind === 'question' ? '<div class="panel" style="padding:24px 24px 20px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 style="margin:0;font-size:22px;font-weight:800;font-stretch:78%">What judges may ask next</h2><button class="hint" id="hb" type="button" aria-expanded="false">Show</button></div><div id="hl"><p style="margin:0;font-size:15px;color:#4A5872">Hidden. Real judges do not hand you their notes.</p></div></div>' : '') +
+      sideList(s, idx) + '</aside></div>'
+    mount(shell('new', hero, main))
+    var ta = document.getElementById('ans')
+    ta.value = draft
+    function upd() { document.getElementById('wc').textContent = words(ta.value) + ' words · about ' + Math.max(1, Math.round(words(ta.value) / 2.3)) + ' seconds if spoken'; try { localStorage.setItem(draftKey, ta.value) } catch (e) {} }
+    ta.oninput = upd; upd()
+    var hb = document.getElementById('hb')
+    if (hb) hb.onclick = function () {
+      var on = hb.getAttribute('aria-expanded') !== 'true'
+      hb.setAttribute('aria-expanded', on); hb.textContent = on ? 'Hide' : 'Show'
+      document.getElementById('hl').innerHTML = on ? (hints.length ? '<p style="margin:0 0 8px;font-size:15px;color:#4A5872">The bank lists these as follow-ups judges can use:</p><ul style="margin:0;padding-left:18px;font-size:16px;color:#4A5872;display:flex;flex-direction:column;gap:6px">' + hints.map(function (h) { return '<li>' + esc(h) + '</li>' }).join('') + '</ul>' : '<p style="margin:0;font-size:15px;color:#4A5872">The bank has no follow-ups for this question.</p>') : '<p style="margin:0;font-size:15px;color:#4A5872">Hidden. Real judges do not hand you their notes.</p>'
+    }
+    document.getElementById('end').onclick = function () { go('#/s/' + id) }
+    document.getElementById('skip').onclick = function () { var n = nextOpen(s, idx); if (n < 0 || n === idx) go('#/s/' + id); else go('#/q/' + id + '/' + n) }
+    document.getElementById('submit').onclick = async function () {
+      var b = this
+      if (words(ta.value) < 3) { document.getElementById('ae').innerHTML = '<div class="err" role="alert">Type a real answer first.</div>'; return }
+      b.disabled = true; b.innerHTML = 'The judge is reading…'
+      document.getElementById('ae').innerHTML = ''
+      try {
+        var r = await api('/sessions/' + id + '/answer', { body: { index: idx, answer: ta.value } })
+        s.items[idx] = r
+        try { localStorage.removeItem(draftKey) } catch (e) {}
+        go('#/fb/' + id + '/' + idx)
+      } catch (x) {
+        document.getElementById('ae').innerHTML = '<div class="err" role="alert">' + esc(x.message) + '</div>'
+        b.disabled = false; b.innerHTML = 'Submit to judge' + arrow
+      }
+    }
+  }
+
+  // ── feedback ─────────────────────────────────────────────────────────────
+  async function viewFeedback(id, idx) {
+    var s = await getSession(id)
+    var q = s.items[idx]
+    if (!q || !q.result) return go('#/q/' + id + '/' + idx)
+    var r = q.result
+    var next = nextOpen(s, idx)
+    var hero = '<section class="lh"><div class="wrap" style="padding-top:32px;padding-bottom:40px;display:flex;flex-direction:column;gap:16px">' + crumbs([['Judge Room', '#/new'], ['Question ' + (idx + 1), '#/q/' + id + '/' + idx], ['Judge’s verdict']]) +
+      '<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px"><div><p style="margin:0 0 8px"><span class="tag" style="background:#F6E9E4;color:#832A22">' + esc(q.award) + ' Award</span></p><h1 style="margin:0;max-width:20em;font-size:clamp(30px,3.6vw,52px);line-height:1;font-weight:800;font-stretch:70%;color:#F6E9E4">“' + esc(q.text) + '”</h1></div><button class="out" id="end">End session</button></div></div></section>'
+    var rub = CRIT.map(function (c) { var v = r.rubric[c[0]]; return '<div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;gap:12px;font-size:16px"><span style="font-weight:600">' + c[1] + '</span><b class="num">' + v + ' / 5</b></div><div class="rbar"><i style="width:' + v * 20 + '%;background:' + tone5(v) + '"></i></div></div>' }).join('')
+    function ul(items) { return items.map(function (x) { return '<li>' + esc(x) + '</li>' }).join('') }
+    var main = '<div class="wrap" style="padding-top:48px;padding-bottom:96px;display:flex;flex-direction:column;gap:28px">' +
+      '<div style="display:flex;flex-wrap:wrap;gap:28px 32px;align-items:stretch">' +
+      '<section aria-label="Score" class="panel" style="flex:1 1 340px;min-width:0;padding:28px 32px;border-top:3px solid #832A22;display:flex;flex-direction:column;gap:18px"><p style="margin:0;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4A5872">Score</p><div style="display:flex;align-items:baseline;gap:8px"><b class="num" style="font-size:112px;line-height:.85;font-weight:800;font-stretch:70%;color:' + tone(r.score) + '">' + fmt(r.score) + '</b><span style="font-size:24px;font-weight:700;color:#4A5872">/ 10</span></div><p style="margin:0;color:#4A5872">' + esc(r.verdict) + '</p><div style="display:flex;flex-direction:column;gap:14px;border-top:1px solid #CFDDD6;padding-top:18px">' + rub + '</div></section>' +
+      '<section aria-label="Judge’s comment" style="flex:2 1 560px;min-width:0;background:#3C4E6A;color:#fff;padding:36px 40px;border-radius:2px;box-shadow:inset 5px 0 0 #832A22;display:flex;flex-direction:column;gap:22px"><p style="margin:0;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#BFE6F2">Judge’s comment</p><blockquote style="margin:0;font-size:clamp(22px,2.3vw,32px);line-height:1.15;font-weight:800;font-stretch:75%">“' + esc(r.comment) + '”</blockquote>' +
+      (r.followUp ? '<div style="border-top:1px solid rgba(191,230,242,.3);padding-top:20px;display:flex;flex-direction:column;gap:14px"><p style="margin:0;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#BFE6F2">Follow-up from the question bank</p><p style="margin:0;font-size:20px">“' + esc(r.followUp) + '”</p><button class="btn ice" id="fu" style="align-self:flex-start">Answer the follow-up</button></div>' : '') + '</section></div>' +
+      (r.mismatch ? '<div role="alert" class="alert"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#832A22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18h.01"></path></svg><div><p style="margin:0;font-size:22px;font-weight:800;font-stretch:75%;color:#832A22">Doesn’t match the portfolio</p><p style="margin:2px 0 0">You said: <strong>' + esc(r.mismatch.claim) + '</strong>. The portfolio says: <strong>' + esc(r.mismatch.portfolio) + '</strong>' + (r.mismatch.page ? ' (p.' + r.mismatch.page + ')' : '') + '. Judges read the portfolio before the interview and will notice.</p></div></div>' : '') +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px">' +
+      '<section class="panel" style="padding:24px 28px 12px"><h2 class="sec-h" style="--c:#2F6B57;font-size:28px;margin:0 0 14px">What landed</h2><ul class="list">' + ul(r.landed) + '</ul></section>' +
+      '<section class="panel" style="padding:24px 28px 12px"><h2 class="sec-h" style="font-size:28px;margin:0 0 14px">What was missing</h2><ul class="list">' + ul(r.missing) + '</ul></section>' +
+      '<section class="panel" style="padding:24px 28px 12px"><h2 class="sec-h" style="--c:#3C4E6A;font-size:28px;margin:0 0 14px">A stronger answer covers</h2><ul class="list">' + ul(r.stronger) + '</ul><p style="margin:8px 0 12px;font-size:14px;color:#4A5872">Points to cover, not a script. Judges notice memorised answers.</p></section></div>' +
+      '<section class="panel" style="padding:20px 28px"><p class="lbl" style="margin:0 0 6px">Your answer</p><p style="margin:0;white-space:pre-wrap">' + esc(q.answer) + '</p></section>' +
+      '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-top:2px solid #3C4E6A;padding-top:24px"><button class="btn ghost" id="retry">Retry this question</button><button class="btn" id="next">' + (next < 0 ? 'Finish session' : 'Next question') + arrow + '</button></div></div>'
+    mount(shell('new', hero, main))
+    document.getElementById('end').onclick = function () { go('#/s/' + id) }
+    document.getElementById('next').onclick = function () { next < 0 ? go('#/s/' + id) : go('#/q/' + id + '/' + next) }
+    // Retry: re-answer the same question inside this session by clearing its answer locally and resubmitting overwrites it server-side.
+    document.getElementById('retry').onclick = function () {
+      s.items[idx] = Object.assign({}, q, { result: null })
+      go('#/q/' + id + '/' + idx)
+    }
+    var fu = document.getElementById('fu')
+    if (fu) fu.onclick = async function () {
+      this.disabled = true
+      try {
+        var f = await api('/sessions/' + id + '/followup', { body: { index: idx } })
+        await getSession(id, true)
+        go('#/q/' + id + '/' + f.index)
+      } catch (x) { alert(x.message); this.disabled = false }
+    }
+  }
+
+  // ── summary ──────────────────────────────────────────────────────────────
+  async function viewSummary(id) {
+    var d = await api('/sessions/' + id + '/finish', { body: {} })
+    delete cache[id]
+    var s = d.session
+    var n = s.items.filter(function (i) { return i.result }).length
+    var delta = d.previous != null && s.score != null ? s.score - d.previous : null
+    var weak = d.criteria.filter(function (c) { return c.avg != null }).sort(function (a, b) { return a.avg - b.avg })[0]
+    var cname = function (k) { return CRIT.filter(function (c) { return c[0] === k })[0][1] }
+    var notes = { answers: 'Stay on the question that was asked.', evidence: 'Bring one number or example to every answer.', portfolio: 'Re-read the pages your answers touch.', criteria: 'Cover what this award looks for.' }
+    var hero = '<section class="lh"><div class="wrap" style="padding-top:36px;padding-bottom:44px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 40px"><div style="display:flex;flex-direction:column;gap:14px">' + crumbs([['Judge Room', '#/new'], ['Sessions', '#/sessions'], [date(s.created)]]) +
+      '<p style="margin:0;font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#E2B9B1">' + esc(s.awards.join(' + ')) + ' · session score</p><div style="display:flex;align-items:baseline;gap:10px"><b class="num" style="font-size:clamp(96px,12vw,168px);line-height:.8;font-weight:800;font-stretch:70%;color:#F6E9E4">' + fmt(s.score) + '</b><span style="font-size:28px;font-weight:700;color:#E2B9B1">/ 10</span></div>' +
+      '<p style="margin:0;font-size:18px;color:#EDCFC8">' + n + ' answers · ' + d.minutes + ' min' + (delta != null ? ' · ' + (delta >= 0 ? 'up ' : 'down ') + Math.abs(delta).toFixed(1) + ' from last session' : '') + '</p></div><a class="btn ice" href="#/new">New session</a></div></section>'
+    var main = '<div class="wrap" style="padding-top:48px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:28px 32px;align-items:flex-start">' +
+      '<div style="flex:2 1 560px;min-width:0;display:flex;flex-direction:column;gap:28px">' +
+      '<section class="panel" style="padding:28px 32px;border-top:3px solid #832A22"><h2 class="sec-h" style="margin:0 0 18px">By criterion</h2><div style="display:flex;flex-direction:column;gap:18px">' + d.criteria.map(function (c) { var v = c.avg || 0; return '<div><div style="display:flex;justify-content:space-between;gap:12px"><span style="font-weight:700">' + cname(c.key) + '</span><b class="num" style="color:' + tone5(v) + '">' + fmt(c.avg) + ' / 5</b></div><div class="rbar" style="margin:6px 0"><i style="width:' + v * 20 + '%;background:' + tone5(v) + '"></i></div><span style="font-size:15px;color:#4A5872">' + notes[c.key] + '</span></div>' }).join('') + '</div></section>' +
+      (weak ? '<section style="background:#3C4E6A;color:#fff;padding:32px 36px;border-radius:2px;box-shadow:inset 5px 0 0 #832A22"><p style="margin:0 0 10px;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#BFE6F2">Where to focus</p><p style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:800;font-stretch:75%">Your weakest area this session was “' + cname(weak.key) + '” (' + fmt(weak.avg) + ' / 5). ' + notes[weak.key] + '</p></section>' : '') + '</div>' +
+      '<aside style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:28px">' +
+      '<section class="panel" style="padding:24px 28px"><h2 style="margin:0 0 14px;font-size:22px;font-weight:800;font-stretch:78%">Your last ' + d.history.length + ' sessions</h2><div style="display:flex;align-items:flex-end;gap:10px;height:100px">' + d.history.map(function (h, i, a) { return '<div style="flex:1;text-align:center;font-size:13px"><div style="height:' + Math.round((h.score || 0) * 9) + 'px;background:' + (i === a.length - 1 ? '#832A22' : '#8C9AAE') + '"></div><span class="num">' + fmt(h.score) + '</span></div>' }).join('') + '</div><p style="margin:12px 0 0;font-size:14px;color:#4A5872">Oldest to newest.</p></section>' +
+      '<section class="panel" style="padding:24px 28px 12px"><h2 style="margin:0 0 8px;font-size:22px;font-weight:800;font-stretch:78%">Retry before the interview</h2>' + (d.retry.length ? d.retry.map(function (r) { return '<div class="qrow" style="grid-template-columns:44px 1fr"><span class="sc" style="text-align:left;color:' + tone(r.result.score) + '">' + fmt(r.result.score) + '</span><span style="font-size:15px;line-height:1.3;font-weight:600">' + esc(r.text) + '</span></div>' }).join('') : '<p style="color:#4A5872">No answers yet.</p>') + '</section>' +
+      (d.slips.length ? '<section class="alert" style="flex-direction:column;gap:8px"><p style="margin:0;font-size:22px;font-weight:800;font-stretch:75%;color:#832A22">Contradicts the portfolio</p><p style="margin:0;font-size:15px">Fix your answer, or ask the team to fix the page.</p>' + d.slips.map(function (x) { return '<p style="margin:6px 0 0;font-size:15px"><b>' + (x.page ? 'p.' + x.page : 'p.?') + '</b> You said “' + esc(x.claim) + '”. The portfolio says “' + esc(x.portfolio) + '”.</p>' }).join('') + '</section>' : '') + '</aside></div>'
+    mount(shell('sessions', hero, main))
+  }
+
+  async function viewSessions() {
+    var list = await api('/sessions')
+    var hero = '<section class="lh"><div class="wrap" style="padding-top:32px;padding-bottom:40px">' + crumbs([['Judge Room', '#/new'], ['Sessions']]) + '<h1 style="margin:14px 0 0;font-size:clamp(48px,6vw,88px);line-height:.9;font-weight:800;font-stretch:70%;color:#F6E9E4">Sessions</h1></div></section>'
+    var main = '<div class="wrap" style="padding-top:48px;padding-bottom:96px"><section class="panel" style="padding:8px 28px 16px">' + (list.length ? '<table><thead><tr><th>Date</th><th>Awards</th><th>Answers</th><th>Score</th><th></th></tr></thead><tbody>' + list.map(function (s) { return '<tr><td>' + date(s.created) + '</td><td>' + esc(s.awards.join(', ')) + '</td><td class="num">' + s.answered + ' / ' + s.count + '</td><td class="num" style="font-weight:800;color:' + (s.score == null ? '#7A879B' : tone(s.score)) + '">' + fmt(s.score) + '</td><td><a href="' + (s.finished ? '#/s/' : '#/resume/') + s.id + '">' + (s.finished ? 'Open' : 'Resume') + '</a></td></tr>' }).join('') + '</tbody></table>' : '<p style="padding:20px 0;color:#4A5872">No sessions yet. <a href="#/new">Start one.</a></p>') + '</section></div>'
+    mount(shell('sessions', hero, main))
+  }
+
+  // ── admin ────────────────────────────────────────────────────────────────
+  var creds = null
+  async function viewAdmin() {
+    if (me.user.role !== 'admin') return go('#/new')
+    var o = await api('/admin/overview')
+    function status(a) { if (!a) return ['No owner', 'background:#832A22;color:#F6E9E4']; if (a.n < 10) return ['Too few answers', 'background:#E4ECE8;color:#1C2433']; if (a.avg >= 7 && a.slips === 0) return ['Ready', 'background:#EAF5F0;color:#2F6B57']; return ['Needs work', 'background:#FBEEEA;color:#832A22'] }
+    var ready = 0, owned = 0
+    var cards = o.awards.map(function (a) {
+      if (!a.owners.length) return '<div class="panel" style="padding:20px 22px;border:1px dashed #8C9AAE"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:20px;font-weight:800;font-stretch:78%">' + esc(a.award) + '</b><span class="tag" style="background:#E4ECE8;color:#1C2433">Team-wide</span></div><p style="margin:10px 0 0;font-size:15px;color:#4A5872">Asked to everyone as a team-wide question. No single owner needed.</p></div>'
+      owned++
+      var best = a.owners.slice().sort(function (x, y) { return (y.n || 0) - (x.n || 0) })[0]
+      var st = status(best); if (st[0] === 'Ready') ready++
+      return '<div class="panel" style="padding:20px 22px;border-top:3px solid ' + (st[0] === 'Ready' ? '#2F6B57' : st[0] === 'Needs work' ? '#832A22' : '#8C9AAE') + '"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:20px;font-weight:800;font-stretch:78%">' + esc(a.award) + '</b><span class="tag" style="' + st[1] + '">' + st[0] + '</span></div>' +
+        a.owners.map(function (w) { return '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:10px"><span style="font-weight:600">' + esc(w.name) + '</span><span class="num"><b style="font-size:28px;font-weight:800;font-stretch:70%;color:' + (w.avg == null ? '#7A879B' : tone(w.avg)) + '">' + fmt(w.avg) + '</b></span></div><div style="font-size:14px;color:#4A5872">' + (w.n || 0) + ' answers · ' + (w.slips || 0) + ' portfolio slip' + (w.slips === 1 ? '' : 's') + '</div>' }).join('') + '</div>'
+    }).join('')
+    var rank = o.members.slice().sort(function (a, b) { return (b.ownAvg == null ? -1 : b.ownAvg) - (a.ownAvg == null ? -1 : a.ownAvg) })
+    var rows = rank.map(function (m, i) {
+      var tr = m.trend == null ? '—' : (m.trend >= 0 ? '▲ ' : '▼ ') + Math.abs(m.trend).toFixed(1)
+      return '<tr><td class="num"><b>' + (i + 1) + '</b></td><td><b>' + esc(m.name) + '</b></td><td>' + esc(m.awards.join(' + ') || '—') + '</td><td class="num" style="font-weight:800;color:' + (m.ownAvg == null ? '#7A879B' : tone(m.ownAvg)) + '">' + fmt(m.ownAvg) + (m.ownAnswers < 10 && m.ownAnswers > 0 ? '*' : '') + '</td><td class="num">' + fmt(m.sharedAvg) + '</td><td class="num" style="color:' + (m.trend == null ? '#7A879B' : m.trend >= 0 ? '#2F6B57' : '#832A22') + '">' + tr + '</td><td>' + (m.consistency || '—') + '</td><td class="num">' + m.slips + '</td><td class="num">' + m.answers + '</td></tr>'
+    }).join('')
+    var warn = []
+    o.awards.forEach(function (a) { if (!a.owners.length && a.award !== 'Judges’ Choice') warn.push(['<b>' + esc(a.award) + '</b> has no owner', 'If a judge asks, nobody has practised the answer.']) })
+    o.members.forEach(function (m) { if (m.awards.length && m.ownAnswers < 10) warn.push(['<b>' + esc(m.name) + '</b> has ' + m.ownAnswers + ' answers on ' + esc(m.awards.join(' + ')), 'Too few to trust the score yet.']); if (m.slips >= 2) warn.push(['<b>' + esc(m.name) + '</b> has ' + m.slips + ' portfolio slips', 'The answers do not match the pages. Fix the answers or the pages.']) })
+    var awardBoxes = function (sel, name) { return AWARDS.map(function (a) { return '<label class="chk"><input type="checkbox" data-aw="' + esc(a) + '" data-u="' + esc(name) + '"' + (sel.indexOf(a) >= 0 ? ' checked' : '') + '>' + esc(a) + '</label>' }).join('') }
+    var mrows = o.members.map(function (m) {
+      return '<tr><td><b>' + esc(m.name) + '</b></td><td>' + esc(m.username) + '</td><td style="max-width:420px">' + awardBoxes(m.awards, m.username) + '</td><td>' + (m.lastLogin ? date(m.lastLogin) : 'Never') + '</td><td style="white-space:nowrap"><button class="btn ghost sm" data-reset="' + esc(m.username) + '">Reset password</button> <button class="btn ghost sm" data-del="' + esc(m.username) + '">Remove</button></td></tr>'
+    }).join('')
+    var credBox = creds ? '<div class="ok" role="status" style="margin-bottom:20px"><b>Write these down now. Passwords are shown once.</b><table style="margin-top:10px;font-size:16px"><tbody>' + creds.map(function (c) { return '<tr><td style="padding:4px 12px 4px 0;border:0"><b>' + esc(c.name || c.username) + '</b></td><td style="border:0;padding:4px 12px"><code>' + esc(c.username) + '</code></td><td style="border:0;padding:4px 12px"><code style="font-size:18px">' + esc(c.password) + '</code></td></tr>' }).join('') + '</tbody></table><button class="btn ghost sm" id="credx" style="margin-top:10px">Done</button></div>' : ''
+    var hero = '<section class="lh"><div class="wrap" style="padding-top:32px;padding-bottom:44px">' + crumbs([['Judge Room', '#/new'], ['Team scores']]) + '<p style="margin:14px 0 6px"><span class="tag" style="background:#F6E9E4;color:#832A22">Admin only</span></p><h1 style="margin:0 0 10px;font-size:clamp(48px,6vw,88px);line-height:.9;font-weight:800;font-stretch:70%;color:#F6E9E4">Is every award ready?</h1><p style="margin:0;font-size:19px;color:#EDCFC8">' + ready + ' of ' + o.awards.length + ' awards ready · ' + owned + ' have an owner · ' + o.totals.sessions + ' sessions · ' + o.totals.answers + ' answers</p></div></section>'
+    var main = '<div class="wrap" style="padding-top:48px;padding-bottom:96px;display:flex;flex-direction:column;gap:40px">' + credBox +
+      '<section><h2 class="sec-h">Award owners</h2><p style="margin:-8px 0 18px;color:#4A5872;font-size:15px">Ready = average 7.0+ over at least 10 answers and no portfolio slips.</p><div class="grid">' + cards + '</div></section>' +
+      '<section class="panel" style="padding:28px 28px 20px;overflow-x:auto"><h2 class="sec-h">Leaderboard</h2>' + (rows ? '<table><thead><tr><th>#</th><th>Member</th><th>Award</th><th>Own award avg</th><th>Team-wide avg</th><th>Trend</th><th>Consistency</th><th>Slips</th><th>Answers</th></tr></thead><tbody>' + rows + '</tbody></table>' : '<p style="color:#4A5872">No members yet. Add the team below.</p>') + '<p style="font-size:14px;color:#4A5872;margin:14px 0 0">Own award avg covers only questions from the member’s award, so compare readiness, not raw rank. * = fewer than 10 answers, low confidence. ' + esc(o.note) + '</p></section>' +
+      (warn.length ? '<section><h2 class="sec-h">Before the event</h2><div class="panel" style="padding:8px 28px">' + warn.map(function (w) { return '<div style="padding:14px 0;border-top:1px solid #CFDDD6"><p style="margin:0;font-size:18px">' + w[0] + '</p><p style="margin:0;font-size:15px;color:#4A5872">' + w[1] + '</p></div>' }).join('') + '</div></section>' : '') +
+      '<section class="panel" style="padding:28px 28px 24px;overflow-x:auto"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px"><h2 class="sec-h" style="margin:0">Members &amp; access</h2><div style="display:flex;gap:10px;flex-wrap:wrap">' + (o.members.length < 2 ? '<button class="btn ghost sm" id="seed">Create the default team</button>' : '') + '</div></div>' +
+      '<form id="addf" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:18px 0;padding:16px;background:#F6E9E4;border-radius:2px"><input id="an" class="fld" placeholder="Name" style="max-width:220px" required><span>' + awardBoxes([], '') + '</span><button class="btn sm" type="submit">+ Add member</button></form><div id="ae"></div>' +
+      (mrows ? '<table><thead><tr><th>Member</th><th>Username</th><th>Awards (tick to change)</th><th>Last signed in</th><th>Actions</th></tr></thead><tbody>' + mrows + '</tbody></table>' : '') + '</section></div>'
+    mount(shell('admin', hero, main))
+    var cx = document.getElementById('credx'); if (cx) cx.onclick = function () { creds = null; viewAdmin() }
+    function fail(x) { document.getElementById('ae').innerHTML = '<div class="err" role="alert">' + esc(x.message) + '</div>' }
+    var seed = document.getElementById('seed')
+    if (seed) seed.onclick = async function () { this.disabled = true; try { var r = await api('/admin/seed-team', { body: {} }); creds = r.created; viewAdmin() } catch (x) { fail(x); this.disabled = false } }
+    document.getElementById('addf').onsubmit = async function (e) {
+      e.preventDefault()
+      var aw = [].slice.call(this.querySelectorAll('input[data-aw]:checked')).map(function (i) { return i.dataset.aw })
+      try { var r = await api('/admin/users', { body: { name: document.getElementById('an').value, awards: aw } }); creds = [r]; viewAdmin() } catch (x) { fail(x) }
+    }
+    document.querySelectorAll('[data-reset]').forEach(function (b) { b.onclick = async function () { try { var r = await api('/admin/users/' + b.dataset.reset + '/reset', { body: {} }); creds = [r]; viewAdmin() } catch (x) { fail(x) } } })
+    document.querySelectorAll('[data-del]').forEach(function (b) { b.onclick = async function () { if (!confirm('Remove ' + b.dataset.del + '? Their sessions stay in the data.')) return; try { await api('/admin/users/' + b.dataset.del, { method: 'DELETE' }); viewAdmin() } catch (x) { fail(x) } } })
+    document.querySelectorAll('#app input[data-u]').forEach(function (c) { if (!c.dataset.u) return; c.onchange = async function () {
+      var aw = [].slice.call(document.querySelectorAll('input[data-u="' + c.dataset.u + '"]:checked')).map(function (i) { return i.dataset.aw })
+      try { await api('/admin/users/' + c.dataset.u, { method: 'PATCH', body: { awards: aw } }) } catch (x) { fail(x) }
+    } })
+  }
+
+  // ── router ───────────────────────────────────────────────────────────────
+  var busyRoute = 0
+  async function route() {
+    var my = ++busyRoute
+    var h = location.hash || '#/new'
+    if (!token) { if (h !== '#/login') { history.replaceState(null, '', '#/login') } return viewLogin() }
+    try {
+      if (!me || h === '#/new') me = await api('/me')
+      if (my !== busyRoute) return
+      var p = h.replace(/^#\//, '').split('/')
+      if (p[0] === 'login' || p[0] === '' || p[0] === 'new') {
+        if (p[0] === 'login') { history.replaceState(null, '', '#/new') }
+        return viewNew()
+      }
+      if (p[0] === 'q') return viewQuestion(p[1], +p[2] || 0)
+      if (p[0] === 'fb') return viewFeedback(p[1], +p[2] || 0)
+      if (p[0] === 's') return viewSummary(p[1])
+      if (p[0] === 'resume') { var s = await getSession(p[1], true); var n = nextOpen(s, -1); return go(n < 0 ? '#/s/' + p[1] : '#/q/' + p[1] + '/' + n) }
+      if (p[0] === 'sessions') return viewSessions()
+      if (p[0] === 'admin') return viewAdmin()
+      go('#/new')
+    } catch (e) {
+      if (!token) return
+      mount('<div class="wrap" style="padding:80px 32px"><div class="err" role="alert">' + esc(e.message) + '</div><p><a href="#/new">Back to Judge Room</a></p></div>')
+    }
+  }
+  window.addEventListener('hashchange', route)
+  route()
+})()
+</script>
+</body>
+</html>

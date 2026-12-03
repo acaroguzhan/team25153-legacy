@@ -26,6 +26,7 @@ import {
   deletePost,
 } from './store.js'
 import { registerSeoRoutes, seoFallback, staticPages } from './seo.js'
+import { judgeRouter } from './judge.js'
 import { registerReference } from './reference.js'
 import { registerDescartes } from './descartes.js'
 import { analyticsMiddleware, registerAnalytics } from './analytics.js'
@@ -352,6 +353,7 @@ api.use((err, _req, res, _next) => {
   res.status(500).json({ error: err.message || 'Server error' })
 })
 
+app.use('/api/judge', judgeRouter)
 app.use('/api', api)
 // Uploaded media keeps its filename when replaced, so keep this short.
 app.use('/uploads', express.static(MEDIA_DIR, { maxAge: '1h' }))
