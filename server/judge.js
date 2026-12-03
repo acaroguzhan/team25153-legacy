@@ -557,24 +557,32 @@ judgeRouter.delete('/admin/users/:username', auth, adminOnly, wrap(async (req, r
 }))
 
 // The team the admin described: one click instead of six forms.
-judgeRouter.post('/admin/seed-team', auth, adminOnly, wrap(async (_req, res) => {
-  const roster = [
-    ['Rüzgar', ['Sustain']],
-    ['Gülce', ['Connect', 'Reach']],
-    ['Ahmet Can', ['Innovate', 'Design']],
-    ['Görkem', ['Control']],
-    ['Uzay', ['Control']],
-    ['Cemre', ['Think']],
-  ]
+const ROSTER = [
+  ['Rüzgar', ['Sustain']],
+  ['Gülce', ['Connect', 'Reach']],
+  ['Ahmet Can', ['Innovate', 'Design']],
+  ['Görkem', ['Control']],
+  ['Uzay', ['Control']],
+  ['Cemre', ['Think']],
+  ['Oğuzhan', []],
+]
+async function seedTeam(pw) {
   const list = await users()
   const created = []
-  for (const [name, awards] of roster) {
+  for (const [name, awards] of ROSTER) {
     const username = slug(name)
     if (list.some((u) => u.username === username)) continue
-    const password = newPassword()
+    const password = pw()
     list.push({ username, name, role: 'member', awards, passwordHash: bcrypt.hashSync(password, 10), createdAt: new Date().toISOString() })
     created.push({ username, name, awards, password })
   }
   await save(USERS_FILE)
-  res.json({ created })
+  return created
+}
+judgeRouter.post('/admin/seed-team', auth, adminOnly, wrap(async (_req, res) => {
+  res.json({ created: await seedTeam(newPassword) })
 }))
+
+// First start with no judge accounts: create the team with the shared starter password.
+// Admin can reset any of them from the Team scores page.
+users().then((l) => (l.length === 0 ? seedTeam(() => process.env.JUDGE_START_PASSWORD || '123456') : null)).catch((e) => console.error('judge seed failed', e))
