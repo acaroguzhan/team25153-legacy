@@ -505,12 +505,24 @@ judgeRouter.get('/admin/overview', auth, adminOnly, wrap(async (_req, res) => {
     const owners = members.filter((m) => m.awards.includes(aw)).map((m) => ({ username: m.username, name: m.name, ...m.perAward[aw] }))
     return { award: aw, owners }
   })
+  const scored = all.flatMap((s) => answered(s).map((i) => ({ score: i.result.score, award: QBY.get(i.qid)?.award })))
+  const mean = (a) => (a.length ? round1(avg(a.map((x) => x.score))) : null)
   res.json({
-    totals: { sessions: all.length, answers: all.reduce((n, s) => n + answered(s).length, 0), members: list.length },
+    totals: { sessions: all.length, answers: scored.length, members: list.length, avg: mean(scored) },
+    byAward: AWARDS.map((aw) => ({ award: aw, answers: scored.filter((x) => x.award === aw).length, avg: mean(scored.filter((x) => x.award === aw)) })),
     awards,
     members,
     note: 'Scores come from an AI judge and vary a little between runs. Use them to see who has practised, not as a verdict.',
   })
+}))
+
+// Every scored answer, newest first, for the admin dashboard.
+judgeRouter.get('/admin/answers', auth, adminOnly, wrap(async (req, res) => {
+  const list = await users()
+  const names = new Map(list.map((u) => [u.username, u.name]))
+  const rows = (await sessions()).flatMap((s) => answered(s).map((i) => ({ ...publicItem(i), user: s.user, name: names.get(s.user) || s.user, at: i.at || s.created })))
+  rows.sort((a, b) => (a.at < b.at ? 1 : -1))
+  res.json(rows.slice(0, Math.min(Number(req.query.limit) || 200, 1000)))
 }))
 
 const cleanAwards = (a) => (Array.isArray(a) ? a.filter((x) => AWARDS.includes(x)) : [])
