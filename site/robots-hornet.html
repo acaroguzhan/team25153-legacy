@@ -137,7 +137,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #3C4E6A;outline-offset:3p
 <button type="button" class="tab" role="tab" aria-selected="false" data-v="action">Robot in action</button>
 </div>
 <div class="vid">
-<div class="stage" id="stage"><a href="https://www.firstinspires.org/programs/ftc/game-and-season" target="_blank" rel="noopener noreferrer" style="position:absolute;inset:0;color:#EEF0F4;text-decoration:none" aria-label="Watch on FIRST: BIOBUZZ presented by RTX Game Animation"><span class="play"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M8 5v14l11-7z"/></svg></span><span class="word">BIOBUZZ</span></a></div>
+<div class="stage" id="stage" style="background-image:url(/ui-assets/thumb-sUH3z5a5S9I.jpg);background-size:cover;background-position:center" data-id="sUH3z5a5S9I" data-title="BIOBUZZ presented by RTX Game Animation"><button type="button" aria-label="Play video: BIOBUZZ presented by RTX Game Animation"><span class="play"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M8 5v14l11-7z"/></svg></span></button></div>
 <p class="capt" id="capt" style="margin: 0"><span>Game reveal</span>BIOBUZZ presented by RTX Game Animation</p>
 </div>
 </section>
@@ -190,12 +190,17 @@ a:focus-visible,button:focus-visible{outline:2px solid #3C4E6A;outline-offset:3p
 <script>
 (function () {
   var stage = document.getElementById('stage'), capt = document.getElementById('capt'), poster = stage.innerHTML
-  document.querySelectorAll('.tab').forEach(function (t) { t.addEventListener('click', function () {
-    document.querySelectorAll('.tab').forEach(function (x) { x.setAttribute('aria-selected', x === t) })
-    var reveal = t.dataset.v === 'reveal'
+  function play() {
+    stage.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + stage.dataset.id + '?autoplay=1&rel=0" title="' + stage.dataset.title + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'
+  }
+  function show(tab) {
+    document.querySelectorAll('.tab').forEach(function (t) { t.setAttribute('aria-selected', t === tab) })
+    var reveal = tab.dataset.v === 'reveal'
     capt.hidden = !reveal
     stage.innerHTML = reveal ? poster : '<div class="soon">Coming soon</div>'
-  }) })
+  }
+  stage.addEventListener('click', function (e) { if (e.target.closest('button')) play() })
+  document.querySelectorAll('.tab').forEach(function (t) { t.addEventListener('click', function () { show(t) }) })
 })()
 </script>
 <script defer src="/ui-assets/descartes.js?v=4"></script>
