@@ -45,7 +45,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
 const DIST = path.join(ROOT, 'dist')
 const PORT = process.env.PORT || 4000
-const NOINDEX_IMAGES = new Set(['cerberon.png', 'hilda.png', 'centerstage.png', 'kaboom-robot.png', 'cerberon-right.png', 'hilda-right.png', 'kaboom-right.png'])
+const NOINDEX_IMAGES = new Set(['cerberon.png', 'hilda.png', 'centerstage.png', 'kaboom-robot.png', 'cerberon-right.png', 'hilda-right.png', 'kaboom-right.png', 'hornet-right.png'])
 
 await ensureSeed()
 await runContentMigrations()
