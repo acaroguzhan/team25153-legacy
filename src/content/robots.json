@@ -1,13 +1,13 @@
 {
   "robots": [
     {
-      "slug": "kaboom",
-      "name": "Kaboom",
+      "slug": "hornet",
+      "name": "Hornet",
       "year": "2026 \u2013 27",
       "competition": "FTC BIOBUZZ",
       "tagline": "Two turrets. Two lanes. One shot.",
-      "description": "Kaboom is our open-source robot for the 2026\u201327 BIOBUZZ season: two turret-mounted flywheel shooters, one for POLLEN and one for NECTAR, that aim at the HIVE automatically.",
-      "image": "/ui-assets/kaboom-biobuzz.png",
+      "description": "Hornet is our 2026\u201327 BIOBUZZ competition robot: two turret-mounted flywheel shooters, one for POLLEN and one for NECTAR, that aim at the HIVE automatically.",
+      "image": "/ui-assets/hornet.png",
       "gameTitle": "BIOBUZZ \u2014 2026\u20132027",
       "gameDescription": "Alliances collect POLLEN and NECTAR and score them on the HIVE and the FLOWERS.",
       "participated": [],

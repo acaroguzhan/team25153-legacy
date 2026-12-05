@@ -94,7 +94,7 @@ export async function runContentMigrations() {
   await migrateSponsorshipLabelToSupportUs()
   await migrateDecodingFtcToBuzzingIntoFtc()
   await migrateSponsorshipTiersTo2026()
-  await migrateAddKaboomRobot()
+  await migrateKaboomPageToHornet()
 }
 
 async function migratePortfolioMenuToFlipbook() {
@@ -285,24 +285,34 @@ async function migrateBreakdownImagesToWebp() {
   }
 }
 
-// Kaboom got its own robot page (site/robots-kaboom.html). Robot pages take
-// their SEO title/description from the robots collection, which lives on the
-// data volume, so the seed entry alone wouldn't reach a deployed site. Copies
-// the Kaboom entry from the seed into the live collection if it is missing.
-async function migrateAddKaboomRobot() {
+// The BIOBUZZ robot page was first published as "Kaboom" by mistake; it is
+// Hornet's page (site/robots-hornet.html). An earlier migration may have put
+// that Kaboom entry into the live robots collection, so drop it (only the one
+// using the BIOBUZZ render, never a hand-made Kaboom entry) and add Hornet from
+// the seed if it is missing. SEO for /robots/<slug> reads this collection.
+async function migrateKaboomPageToHornet() {
   const file = path.join(CONTENT_DIR, collections.robots.file)
   if (!fs.existsSync(file)) return
 
   const data = JSON.parse(await fsp.readFile(file, 'utf8'))
-  if ((data.robots || []).some((r) => r.slug === 'kaboom')) return
+  const before = data.robots || []
+  let robots = before.filter((r) => !(r.slug === 'kaboom' && r.image === '/ui-assets/kaboom-biobuzz.png'))
+  let changed = robots.length !== before.length
 
-  const seed = JSON.parse(await fsp.readFile(path.join(SEED_DIR, collections.robots.file), 'utf8'))
-  const kaboom = (seed.robots || []).find((r) => r.slug === 'kaboom')
-  if (!kaboom) return
+  if (!robots.some((r) => r.slug === 'hornet')) {
+    const seed = JSON.parse(await fsp.readFile(path.join(SEED_DIR, collections.robots.file), 'utf8'))
+    const hornet = (seed.robots || []).find((r) => r.slug === 'hornet')
+    if (hornet) {
+      robots = [hornet, ...robots]
+      changed = true
+    }
+  }
 
-  data.robots = [kaboom, ...(data.robots || [])]
-  await fsp.writeFile(file, JSON.stringify(data, null, 2) + '\n', 'utf8')
-  console.log('  ✦ Added Kaboom to the live robots collection')
+  if (changed) {
+    data.robots = robots
+    await fsp.writeFile(file, JSON.stringify(data, null, 2) + '\n', 'utf8')
+    console.log('  ✦ Replaced the Kaboom robot entry with Hornet')
+  }
 }
 
 // ── File collections ───────────────────────────────────────────────────────

@@ -69,7 +69,8 @@ mix-blend-mode:multiply;
 .rbs-in{position:relative;max-width:1240px;margin:0 auto;padding:72px 32px 76px}
 .rbs-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:34px}
 .rbs-head h2{margin:0;font-size:clamp(40px,4.6vw,64px);line-height:.95;font-weight:800;font-stretch:72%;color:#1C2433}
-.rbs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px}
+.rbs-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 28px}
+.rbs .rb-cap h3{font-size:clamp(28px,2.5vw,36px)}
 .rb{display:block;color:#1C2433;text-decoration:none}
 .rb-img{position:relative;height:340px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:22px;border-bottom:2px solid #CFDDD6;transition:border-color .2s}
 .rb-img:after{content:"";position:absolute;left:14%;right:14%;bottom:12px;height:30px;background:radial-gradient(ellipse at center,rgba(28,36,51,.24),rgba(28,36,51,0) 70%);filter:blur(5px)}
@@ -85,9 +86,8 @@ mix-blend-mode:multiply;
 .rb-cap .y{margin-top:12px;font-size:15px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#4A5872}
 .rbs-more{margin:46px 0 0;padding-top:20px;border-top:1px solid #CFDDD6;font-size:17px;color:#3C4E6A}
 .rbs-more a{font-weight:700}
-@media(max-width:1100px){.rbs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 36px}.rb-img{height:340px}.rb-img img{max-height:300px}}
-.rb-hornet{display:none}.rb-soon{position:relative;z-index:1;align-self:center;font-size:140px;font-weight:800;line-height:1;color:rgba(131,42,34,.25)}
-@media(max-width:640px){.rbs-grid{grid-template-columns:1fr;gap:44px}.rb-img{height:300px}.rb-img img{max-height:260px}.rbs-in{padding:56px 20px 60px}.rb-hornet{display:block;order:1}.rb-kaboom{order:2}.rb-cerberon{order:3}.rb-hilda{order:4}.rb-x{order:5}.rbs-more{display:none}}
+@media(max-width:1100px){.rbs .rb-cap h3{font-size:clamp(34px,3vw,42px)}.rbs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 36px}.rb-img{height:340px}.rb-img img{max-height:300px}}
+@media(max-width:640px){.rbs-grid{grid-template-columns:1fr;gap:44px}.rb-img{height:300px}.rb-img img{max-height:260px}.rbs-in{padding:56px 20px 60px}.rb-hornet{order:1}.rb-kaboom{order:2}.rb-cerberon{order:3}.rb-hilda{order:4}.rb-x{order:5}.rbs-more{display:none}}
 </style>
 
 <link rel="stylesheet" href="/ui-assets/descartes.css?v=4">
@@ -164,7 +164,7 @@ Maybe later
 
 <nav aria-label="Main" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;font-size:16px">
 <a class="navlink" href="/awards">Team</a>
-<div class="nm"><button type="button" class="navlink nbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Our robots</button><ul class="nsub"><li><a class="navlink" href="/robots/cerberon">Cerberon<small>DECODE · 2025–26</small></a></li><li><a class="navlink" href="/robots/hilda">HILDA<small>INTO THE DEEP · 2024–25</small></a></li><li><a class="navlink" href="/robots/centerstage">X<small>CENTERSTAGE · 2023–24</small></a></li><li><a class="navlink" href="/robots/kaboom">Kaboom<small>STARTERBOT · OPEN SOURCE</small></a></li></ul></div>
+<div class="nm"><button type="button" class="navlink nbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Our robots</button><ul class="nsub"><li><a class="navlink" href="/robots/hornet">Hornet<small>BIOBUZZ · 2026–27</small></a></li><li><a class="navlink" href="/robots/cerberon">Cerberon<small>DECODE · 2025–26</small></a></li><li><a class="navlink" href="/robots/hilda">HILDA<small>INTO THE DEEP · 2024–25</small></a></li><li><a class="navlink" href="/robots/centerstage">X<small>CENTERSTAGE · 2023–24</small></a></li><li><a class="navlink" href="/starterbot">Kaboom<small>STARTERBOT · OPEN SOURCE</small></a></li></ul></div>
 <a class="navlink" href="/portfolio">Portfolio</a>
 <a class="navlink" href="/resources">Resources</a>
 <a class="navlink" href="/press">Press</a>
@@ -208,10 +208,10 @@ Maybe later
 </div>
 
 <div class="rbs-grid">
-<div class="rb rb-hornet" aria-label="Hornet">
-<div class="rb-img"><span class="rb-soon">?</span></div>
-<div class="rb-cap"><p class="t">FTC Team 25153</p><h3>Hornet</h3><p class="g">Our 2026–27 robot, coming soon.</p><p class="y">2026–27 · BIOBUZZ</p></div>
-</div>
+<a class="rb rb-hornet" href="/robots/hornet">
+<div class="rb-img"><img src="/ui-assets/hornet.png" alt="CAD render of robot Hornet" loading="lazy"></div>
+<div class="rb-cap"><p class="t">FTC Team 25153</p><h3>Hornet</h3><p class="g">Two turrets. Two lanes. One shot.</p><p class="y">2026–27 · BIOBUZZ</p></div>
+</a>
 <a class="rb rb-cerberon" href="/robots/cerberon">
 <div class="rb-img"><img src="/ui-assets/cerberon.png" alt="CAD render of robot Cerberon" loading="lazy"></div>
 <div class="rb-cap"><p class="t">FTC Team 25153</p><h3>Cerberon</h3><p class="g">Power. Precision. Three Heads Forward.</p><p class="y">2025–26 · DECODE</p></div>
@@ -224,13 +224,12 @@ Maybe later
 <div class="rb-img"><img src="/ui-assets/centerstage.png" alt="CAD render of robot X" loading="lazy"></div>
 <div class="rb-cap"><p class="t">FTC Team 25153</p><h3>X</h3><p class="g">Precision on Every Axis.</p><p class="y">2023–24 · CENTERSTAGE</p></div>
 </a>
-<a class="rb rb-kaboom" href="/robots/kaboom">
+<a class="rb rb-kaboom" href="/starterbot">
 <div class="rb-img"><img src="/ui-assets/kaboom-robot.png" alt="CAD render of robot Kaboom" loading="lazy"></div>
 <div class="rb-cap"><p class="t">FTC Starterbot</p><h3>Kaboom</h3><p class="g">Open-source robot with full CAD and Java code.</p><p class="y">Starterbot · Open source</p></div>
 </a>
 </div>
 
-<p class="rbs-more">Also on the bench: Hornet, our 2026–27 robot, coming soon.</p>
 
 </div>
 </section>
