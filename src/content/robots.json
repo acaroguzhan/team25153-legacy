@@ -1,6 +1,29 @@
 {
   "robots": [
     {
+      "slug": "kaboom",
+      "name": "Kaboom",
+      "year": "2026 \u2013 27",
+      "competition": "FTC BIOBUZZ",
+      "tagline": "Two turrets. Two lanes. One shot.",
+      "description": "Kaboom is our open-source robot for the 2026\u201327 BIOBUZZ season: two turret-mounted flywheel shooters, one for POLLEN and one for NECTAR, that aim at the HIVE automatically.",
+      "image": "/ui-assets/kaboom-biobuzz.png",
+      "gameTitle": "BIOBUZZ \u2014 2026\u20132027",
+      "gameDescription": "Alliances collect POLLEN and NECTAR and score them on the HIVE and the FLOWERS.",
+      "participated": [],
+      "features": [
+        "Mecanum drive with Pedro Pathing 3 and Pinpoint odometry",
+        "Two independent flywheel shooters",
+        "Two multi-turn auto-aiming turrets",
+        "Smart infeeder with ball counting and color rejection"
+      ],
+      "prev": null,
+      "next": {
+        "label": "Cerberon",
+        "to": "/robots/cerberon"
+      }
+    },
+    {
       "slug": "cerberon",
       "name": "Cerberon",
       "year": "2025 \u2013 26",

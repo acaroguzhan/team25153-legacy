@@ -94,6 +94,7 @@ export async function runContentMigrations() {
   await migrateSponsorshipLabelToSupportUs()
   await migrateDecodingFtcToBuzzingIntoFtc()
   await migrateSponsorshipTiersTo2026()
+  await migrateAddKaboomRobot()
 }
 
 async function migratePortfolioMenuToFlipbook() {
@@ -282,6 +283,26 @@ async function migrateBreakdownImagesToWebp() {
     await fsp.writeFile(file, JSON.stringify(data, null, 2) + '\n', 'utf8')
     console.log('  ✦ Migrated robot breakdown images to WebP')
   }
+}
+
+// Kaboom got its own robot page (site/robots-kaboom.html). Robot pages take
+// their SEO title/description from the robots collection, which lives on the
+// data volume, so the seed entry alone wouldn't reach a deployed site. Copies
+// the Kaboom entry from the seed into the live collection if it is missing.
+async function migrateAddKaboomRobot() {
+  const file = path.join(CONTENT_DIR, collections.robots.file)
+  if (!fs.existsSync(file)) return
+
+  const data = JSON.parse(await fsp.readFile(file, 'utf8'))
+  if ((data.robots || []).some((r) => r.slug === 'kaboom')) return
+
+  const seed = JSON.parse(await fsp.readFile(path.join(SEED_DIR, collections.robots.file), 'utf8'))
+  const kaboom = (seed.robots || []).find((r) => r.slug === 'kaboom')
+  if (!kaboom) return
+
+  data.robots = [kaboom, ...(data.robots || [])]
+  await fsp.writeFile(file, JSON.stringify(data, null, 2) + '\n', 'utf8')
+  console.log('  ✦ Added Kaboom to the live robots collection')
 }
 
 // ── File collections ───────────────────────────────────────────────────────

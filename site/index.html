@@ -86,7 +86,8 @@ mix-blend-mode:multiply;
 .rbs-more{margin:46px 0 0;padding-top:20px;border-top:1px solid #CFDDD6;font-size:17px;color:#3C4E6A}
 .rbs-more a{font-weight:700}
 @media(max-width:1100px){.rbs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 36px}.rb-img{height:340px}.rb-img img{max-height:300px}}
-@media(max-width:640px){.rbs-grid{grid-template-columns:1fr;gap:44px}.rb-img{height:300px}.rb-img img{max-height:260px}.rbs-in{padding:56px 20px 60px}}
+.rb-hornet{display:none}.rb-soon{position:relative;z-index:1;align-self:center;font-size:140px;font-weight:800;line-height:1;color:rgba(131,42,34,.25)}
+@media(max-width:640px){.rbs-grid{grid-template-columns:1fr;gap:44px}.rb-img{height:300px}.rb-img img{max-height:260px}.rbs-in{padding:56px 20px 60px}.rb-hornet{display:block;order:1}.rb-kaboom{order:2}.rb-cerberon{order:3}.rb-hilda{order:4}.rb-x{order:5}.rbs-more{display:none}}
 </style>
 
 <link rel="stylesheet" href="/ui-assets/descartes.css?v=4">
@@ -163,7 +164,7 @@ Maybe later
 
 <nav aria-label="Main" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;font-size:16px">
 <a class="navlink" href="/awards">Team</a>
-<div class="nm"><button type="button" class="navlink nbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Our robots</button><ul class="nsub"><li><a class="navlink" href="/robots/cerberon">Cerberon<small>DECODE · 2025–26</small></a></li><li><a class="navlink" href="/robots/hilda">HILDA<small>INTO THE DEEP · 2024–25</small></a></li><li><a class="navlink" href="/robots/centerstage">X<small>CENTERSTAGE · 2023–24</small></a></li><li><a class="navlink" href="/starterbot">Kaboom<small>STARTERBOT · OPEN SOURCE</small></a></li></ul></div>
+<div class="nm"><button type="button" class="navlink nbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Our robots</button><ul class="nsub"><li><a class="navlink" href="/robots/cerberon">Cerberon<small>DECODE · 2025–26</small></a></li><li><a class="navlink" href="/robots/hilda">HILDA<small>INTO THE DEEP · 2024–25</small></a></li><li><a class="navlink" href="/robots/centerstage">X<small>CENTERSTAGE · 2023–24</small></a></li><li><a class="navlink" href="/robots/kaboom">Kaboom<small>STARTERBOT · OPEN SOURCE</small></a></li></ul></div>
 <a class="navlink" href="/portfolio">Portfolio</a>
 <a class="navlink" href="/resources">Resources</a>
 <a class="navlink" href="/press">Press</a>
@@ -207,19 +208,23 @@ Maybe later
 </div>
 
 <div class="rbs-grid">
-<a class="rb" href="/robots/cerberon">
+<div class="rb rb-hornet" aria-label="Hornet">
+<div class="rb-img"><span class="rb-soon">?</span></div>
+<div class="rb-cap"><p class="t">FTC Team 25153</p><h3>Hornet</h3><p class="g">Our 2026–27 robot, coming soon.</p><p class="y">2026–27 · BIOBUZZ</p></div>
+</div>
+<a class="rb rb-cerberon" href="/robots/cerberon">
 <div class="rb-img"><img src="/ui-assets/cerberon.png" alt="CAD render of robot Cerberon" loading="lazy"></div>
 <div class="rb-cap"><p class="t">FTC Team 25153</p><h3>Cerberon</h3><p class="g">Power. Precision. Three Heads Forward.</p><p class="y">2025–26 · DECODE</p></div>
 </a>
-<a class="rb" href="/robots/hilda">
+<a class="rb rb-hilda" href="/robots/hilda">
 <div class="rb-img"><img src="/ui-assets/hilda.png" alt="CAD render of robot Hilda" loading="lazy"></div>
 <div class="rb-cap"><p class="t">FTC Team 25153</p><h3>Hilda</h3><p class="g">Into the Deep, Beyond All Limits.</p><p class="y">2024–25 · INTO THE DEEP</p></div>
 </a>
-<a class="rb" href="/robots/centerstage">
+<a class="rb rb-x" href="/robots/centerstage">
 <div class="rb-img"><img src="/ui-assets/centerstage.png" alt="CAD render of robot X" loading="lazy"></div>
 <div class="rb-cap"><p class="t">FTC Team 25153</p><h3>X</h3><p class="g">Precision on Every Axis.</p><p class="y">2023–24 · CENTERSTAGE</p></div>
 </a>
-<a class="rb" href="/starterbot">
+<a class="rb rb-kaboom" href="/robots/kaboom">
 <div class="rb-img"><img src="/ui-assets/kaboom-robot.png" alt="CAD render of robot Kaboom" loading="lazy"></div>
 <div class="rb-cap"><p class="t">FTC Starterbot</p><h3>Kaboom</h3><p class="g">Open-source robot with full CAD and Java code.</p><p class="y">Starterbot · Open source</p></div>
 </a>

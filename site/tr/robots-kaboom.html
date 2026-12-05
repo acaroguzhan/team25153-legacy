@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartesian Robotics #25153 — Kaboom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&amp;display=swap">
+<style>
+body{margin:0;background:#F7F9F7}
+a{color:#3C4E6A}a:hover{color:#832A22}
+.paper{background-color:#F7F9F7;background-image:linear-gradient(#CFDDD6 1px,transparent 1px),linear-gradient(90deg,#CFDDD6 1px,transparent 1px),linear-gradient(#E4ECE8 1px,transparent 1px),linear-gradient(90deg,#E4ECE8 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.navlink{color:#F6E9E4;text-decoration:none}.navlink:hover{color:#FFFFFF;text-decoration:underline}
+.foot a{color:#F6E9E4;text-decoration:none}.foot a:hover{color:#FFFFFF;text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid #3C4E6A;outline-offset:3px}
+[hidden]{display:none!important}
+.gut{padding:0 32px}
+.sec{max-width:1240px;margin:0 auto;padding:72px 0 36px;border-bottom:1px solid #CFDDD6}
+.sec:last-child{border-bottom:0;padding-bottom:96px}
+.lab{margin:0 0 6px;display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700;font-stretch:75%;color:#3C4E6A}
+.lab:before{content:"";width:3px;height:16px;background:#832A22}
+.h2{margin:0 0 30px;font-size:44px;line-height:1;font-weight:800;font-stretch:70%;color:#1C2433}
+.hero{max-width:1240px;margin:0 auto;padding:60px 0 72px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:40px 56px}
+.eye{margin:0;font-size:19px;line-height:1.2;font-weight:700;font-stretch:75%;color:#3C4E6A}
+.eye b{color:#832A22;font-weight:700}
+.h1{margin:0;font-size:clamp(56px,7.4vw,108px);line-height:.9;font-weight:800;font-stretch:70%;letter-spacing:-.01em;color:#1C2433;text-transform:uppercase}
+.h1 svg{color:#832A22;vertical-align:top;margin:.08em 0 0 .18em}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid #8C9AAE;border-radius:4px;background:rgba(255,255,255,.6);font-size:17px;font-weight:600;color:#1C2433;text-decoration:none}
+.btn:hover{border-color:#832A22;color:#832A22}
+.cad{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#832A22;text-decoration:none}
+.cad:hover{text-decoration:underline}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:1px;background:#CFDDD6;border:1px solid #CFDDD6;border-radius:4px;overflow:hidden}
+.spec>div{display:flex;gap:22px;padding:20px 22px;background:#FFFFFF}
+.spec .n{flex:none;font-size:15px;line-height:1.8;font-weight:700;color:#832A22;font-variant-numeric:tabular-nums}
+.spec p{margin:0}
+.spec .d{margin-top:4px;font-size:15px;line-height:1.55;color:#4A5872}
+.eq{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.eq>div{flex:1 1 0;min-width:0;padding:20px 22px 22px;background:#FFFFFF;border:1px solid #CFDDD6;border-radius:4px}
+.eq>span{flex:none;font-size:30px;line-height:1;color:#3C4E6A}
+.eq h3{margin:0 0 8px;font-size:40px;line-height:1;font-weight:800;font-stretch:70%;color:#1C2433}
+.eq p{margin:0;font-size:15px;color:#4A5872}
+.eq .sum{background:#832A22;border-color:#832A22}
+.eq .sum h3,.eq .sum p{color:#F6E9E4}
+.tabs{display:flex}
+.tab{font:700 15px 'Archivo','Helvetica Neue',Arial,sans-serif;padding:13px 22px;border:0;border-radius:0;background:#EEF1F0;color:#1C2433;cursor:pointer}
+.tab[aria-selected="true"]{background:#3C4E6A;color:#FFFFFF}
+.vid{max-width:882px;border:1px solid #1C2433;border-radius:0 4px 4px 4px;overflow:hidden;background:#1C2433}
+.stage{position:relative;aspect-ratio:16/9;background-color:#3C4E6A;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:48px 48px}
+.stage button{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer;color:#EEF0F4;font-family:inherit;text-align:left}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:#832A22;display:flex;align-items:center;justify-content:center}
+.stage button:hover .play{background:#6E231D}
+.word{position:absolute;left:4.5%;bottom:6%;font-size:clamp(34px,7vw,88px);line-height:.9;font-weight:800;font-stretch:70%}
+.soon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#B4C0D0}
+.capt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;padding:15px 18px;font-size:16px;font-weight:600;color:#FFFFFF}
+.capt span{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#BFE6F2}
+.game{display:flex;flex-wrap:wrap;gap:28px 48px}
+.glogo{margin:0 0 22px}.glogo img{display:block;max-width:100%;height:auto}
+@media(max-width:760px){.gut{padding:0 20px}.eq{flex-direction:column;align-items:stretch}.eq>span{text-align:center}.h2{font-size:38px}.sec{padding-top:56px}}
+.nm{position:relative;display:inline-block}.nsub{display:none;position:absolute;left:-16px;top:100%;z-index:50;margin:0;padding:14px 0 0;list-style:none;min-width:210px}.nsub li{background:#6E231D}.nsub li:first-child{border-top:2px solid #E2B9B1}.nsub a{display:block;padding:11px 18px;white-space:nowrap;font-size:15px}.nsub a small{display:block;font-size:12px;color:#E2B9B1}.nsub a:hover,.nsub a:focus-visible{background:#832A22}.nm:hover .nsub,.nm:focus-within .nsub{display:block}
+.nbtn{font:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}.nm.open .nsub{display:block}
+.acct{display:inline-flex;align-items:center;margin-left:6px;color:#F6E9E4;line-height:0;border-radius:50%}.acct:hover{color:#FFFFFF}.acct svg{display:block}@media(max-width:760px){header>div{position:relative}.acct{position:absolute;top:18px;right:32px;margin:0}}
+</style>
+<link rel="stylesheet" href="/ui-assets/descartes.css?v=4">
+  <script defer src="/ui-assets/google-analytics.js"></script>
+<meta name="description" content="Cerberon, Cartesian Robotics #25153’ün 2025–26 FTC DECODE sezonu robotu: üç volanlı atış sistemi, Pedro Pathing ve ölü tekerlek odometrisi.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Cartesian Robotics #25153">
+<meta property="og:title" content="Cerberon — DECODE Robotu | Cartesian Robotics #25153">
+<meta property="og:description" content="Cerberon, Cartesian Robotics #25153’ün 2025–26 FTC DECODE sezonu robotu: üç volanlı atış sistemi, Pedro Pathing ve ölü tekerlek odometrisi.">
+<meta property="og:image" content="https://team25153.com/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div style="font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; color: #1C2433; font-size: 17px; line-height: 1.6">
+
+<header style="background: #832A22; border-bottom: 1px solid #6E231D">
+<div style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
+<a href="/tr" aria-label="Cartesian Robotics ana sayfa" style="display: block; line-height: 0"><img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height: 34px; width: auto"></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; font-size: 16px">
+<a class="navlink" href="/tr/awards">Takım</a>
+<div class="nm"><button type="button" class="navlink nbtn" aria-haspopup="true" aria-current="page" style="text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px" onclick="this.parentNode.classList.toggle('open')">Robotlarımız</button><ul class="nsub"><li><a class="navlink" href="/tr/robots/cerberon">Cerberon<small>DECODE · 2025–26</small></a></li><li><a class="navlink" href="/tr/robots/hilda">HILDA<small>INTO THE DEEP · 2024–25</small></a></li><li><a class="navlink" href="/tr/robots/centerstage">X<small>CENTERSTAGE · 2023–24</small></a></li><li><a class="navlink" href="/tr/robots/kaboom">Kaboom<small>STARTERBOT · AÇIK KAYNAK</small></a></li></ul></div>
+<a class="navlink" href="/tr/portfolio">Portfolyo</a>
+<a class="navlink" href="/tr/resources">Kaynaklar</a>
+<a class="navlink" href="/tr/press">Basında Biz</a>
+<a class="navlink" href="/tr/podcast">Descartes’tan Düşünceler</a>
+<a class="navlink" href="/tr/support">Bize destek olun</a>
+<!--lang--><a class="navlink" href="/robots/kaboom" hreflang="en" lang="en" title="English" style="font-weight:700;letter-spacing:.04em">EN</a><!--/lang-->
+<a class="acct" href="/tr/learn" aria-label="Öğrenme Merkezi girişi" title="Öğrenme Merkezi girişi"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="acct-clip"><circle cx="20" cy="20" r="17.4"/></clipPath></defs><circle cx="20" cy="20" r="18.4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="20" cy="14.6" r="6" fill="currentColor"/><ellipse cx="20" cy="40" rx="16.5" ry="12.5" fill="currentColor" clip-path="url(#acct-clip)"/></svg></a>
+</nav>
+</div>
+</header>
+
+<main class="paper">
+<div class="gut">
+
+<section class="hero">
+<div style="flex: 1 1 480px; min-width: 0">
+<p class="eye">2026–27 <b>BIOBUZZ</b></p>
+<div aria-hidden="true" style="width: 48px; height: 3px; background: #832A22; margin: 14px 0 20px"></div>
+<h1 class="h1">Kaboom<svg aria-hidden="true" width=".24em" height=".24em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M6 18 18 6M9 6h9v9"/></svg></h1>
+<p style="margin: 26px 0 14px; font-size: 18px; font-style: italic; color: #3C4E6A">"İki taret. İki şerit. Tek atış."</p>
+<p style="margin: 0 0 28px; max-width: 33em"><strong>Kaboom</strong>, Cartesian Robotics #25153’ün 2026–27 BIOBUZZ sezonu için açık kaynaklı robotu. Biri POLLEN, biri NECTAR için olmak üzere tarete monte iki volanlı atıcı taşır. İki atıcı da atış alanının her yerinden HIVE’a kendi kendine nişan alır.</p>
+<a class="btn" href="/tr/starterbot">CAD ve kod <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M6 18 18 6M9 6h9v9"/></svg></a>
+</div>
+<div style="flex: 0 1 520px; min-width: 0; text-align: center">
+<img src="/ui-assets/kaboom-biobuzz.png" alt="Kaboom robotunun CAD görseli" style="display: block; max-width: 100%; max-height: 330px; margin: 0 auto 22px; object-fit: contain">
+<a class="cad" href="https://cad.onshape.com/documents/17509b83e990e2a10bd6c702/w/4ac065ba4f054a424f70f2f5/e/bac0efc49da2f2d61088f516?renderMode=0&amp;uiState=6af83c7e4bb5bfac52a57fd7" target="_blank" rel="noopener noreferrer">CAD’i görüntüle <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M6 18 18 6M9 6h9v9"/></svg></a>
+</div>
+</section>
+
+<section class="sec">
+<p class="lab">Robot</p>
+<h2 class="h2">Özellikler</h2>
+<div class="spec">
+<div><span class="n">01</span><p>Pedro Pathing 3 ile mekanum sürüş<span class="d" style="display:block">Sahaya göre (field-centric), tek sürücülü TeleOp. 4-bar podlu goBILDA Pinpoint odometrisi konumu her döngüde günceller.</span></p></div>
+<div><span class="n">02</span><p>İki bağımsız volanlı atıcı<span class="d" style="display:block">POLLEN şeridi: tek volanda iki adet 6000 rpm motor. NECTAR şeridi: tek motor. Her birinin kendi ayarlanabilir başlığı ve ağzında bir kapı servosu var.</span></p></div>
+<div><span class="n">03</span><p>Çok turlu iki taret<span class="d" style="display:block">REV Through Bore enkoderli Axon servolar. 360°’nin ötesine döner, manyetik limit anahtarlarıyla sıfırlanır, kabloları asla aşırı burmaz.</span></p></div>
+<div><span class="n">04</span><p>Otomatik nişan alma<span class="d" style="display:block">Robotun konumundan her taret, üstteki CELL’e olan açısını ve mesafesini hesaplar. Volan devrini ve başlık açısını ölçülmüş interpolasyon tablolarından seçer.</span></p></div>
+<div><span class="n">05</span><p>Akıllı tek motorlu besleyici<span class="d" style="display:block">Girişteki lazer ve renk sensörü her topu sayar, 4 top sınırını (G407) uygular ve rakibin NECTAR’ını dışarı atar (G408).</span></p></div>
+<div><span class="n">06</span><p>Ek sensörsüz atış algılama<span class="d" style="display:block">Her top volan hızında küçük bir düşüşe yol açar. Böylece robot kaç top kaldığını her zaman bilir. Her şerit hazır olduğu anda atar.</span></p></div>
+<div><span class="n">07</span><p>Çiçek yardımcısı<span class="d" style="display:block">Bir servo kolu, POLLEN’i FLOWER’ın alma açıklığından çekip alıcıya iletir.</span></p></div>
+<div><span class="n">08</span><p>Batarya voltaj telafisi<span class="d" style="display:block">Volan ve taret çıkışı 12 V’a göre ölçeklenir. Batarya boşaldıkça atışlar tutarlı kalır.</span></p></div>
+</div>
+</section>
+
+<section class="sec">
+<p class="lab">Mimari</p>
+<h2 class="h2">İki şerit, tek robot</h2>
+<div class="eq">
+<div><h3>Pollen şeridi</h3><p>2 motorlu volan + taret</p></div>
+<span aria-hidden="true">+</span>
+<div><h3>Nectar şeridi</h3><p>1 motorlu volan + taret</p></div>
+<span aria-hidden="true">=</span>
+<div class="sum"><h3>Kaboom</h3><p>“İki taret. İki şerit. Tek atış.”</p></div>
+</div>
+<p style="margin: 0; max-width: 38em; font-size: 18px">Toplar tek bir besleyiciden girer ve girişten sonra mekanik olarak ayrılır. Her şerit, volanı hıza ulaşıp tareti hedefe kilitlenene kadar kendi kapısının arkasında bekler, sonra kendi başına atar.</p>
+</section>
+
+<section class="sec">
+<p class="lab">Medya</p>
+<h2 class="h2">Videolar</h2>
+<div class="tabs" role="tablist" aria-label="Videos">
+<button type="button" class="tab" role="tab" aria-selected="true" data-v="reveal">Oyun tanıtımı</button>
+<button type="button" class="tab" role="tab" aria-selected="false" data-v="action">Robot iş başında</button>
+</div>
+<div class="vid">
+<div class="stage" id="stage"><a href="https://www.firstinspires.org/programs/ftc/game-and-season" target="_blank" rel="noopener noreferrer" style="position:absolute;inset:0;color:#EEF0F4;text-decoration:none" aria-label="FIRST’te izle: BIOBUZZ, RTX sunumuyla — Oyun Animasyonu"><span class="play"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M8 5v14l11-7z"/></svg></span><span class="word">BIOBUZZ</span></a></div>
+<p class="capt" id="capt" style="margin: 0"><span>Oyun tanıtımı</span>BIOBUZZ, RTX sunumuyla — Oyun Animasyonu</p>
+</div>
+</section>
+
+<section class="sec">
+<p class="lab">Oyun</p>
+<h2 class="h2">Oyun</h2>
+<div class="game">
+<div style="flex: 1 1 420px; min-width: 0; max-width: 62em">
+<h3 class="glogo" style="font-size: 56px; line-height: 1; font-weight: 800; font-stretch: 70%; color: #832A22">BIOBUZZ</h3>
+<p style="margin: 0 0 16px">BIOBUZZ, <em>FIRST</em> CANOPY sezonunun parçası olan 2026–27 <em>FIRST</em> Tech Challenge oyunu. İttifaklar otonom ve sürücü kontrollü dönemlerde POLLEN ve NECTAR toplayıp HIVE ve FLOWER’lara skor yapar. Kuralların tamamı <a href="/tr/resources">Kaynaklar</a> sayfasında.</p>
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #3C4E6A">2026–27 <em>FIRST</em> Tech Challenge sezonu</p>
+</div>
+</div>
+</section>
+
+</div>
+</main>
+
+<footer id="contact" class="foot" style="background: #6E231D; color: #EDCFC8">
+<div style="max-width: 1240px; margin: 0 auto; padding: 64px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px 64px">
+<div style="flex: 1.4 1 300px; min-width: 0">
+<img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height: 40px; width: auto; display: block; margin-bottom: 20px">
+<p style="margin: 0 0 14px; max-width: 26em; font-size: 15px; line-height: 1.65">Düşünmenin ve üretmenin gücüne inanan, öğrenci liderliğindeki bir FTC robotik takımı.</p>
+<p style="margin: 0; font-size: 22px; font-weight: 700; font-style: italic; font-stretch: 80%; color: #F6E9E4">"Düşünüyorum, öyleyse yapabilirim."</p>
+</div>
+<nav aria-label="Quick links" style="flex: 0 1 200px; font-size: 15px; line-height: 2">
+<h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 700; color: #F6E9E4">Hızlı bağlantılar</h2>
+<a href="/tr/awards" style="display: block">Takım</a>
+<a href="/tr#robots" style="display: block">Robotlarımız</a>
+<a href="/tr/portfolio" style="display: block">Portfolyo</a>
+<a href="/tr/learn" style="display: block">Öğren</a>
+<a href="/tr/resources" style="display: block">Kaynaklar</a>
+<a href="/tr/press" style="display: block">Basında Biz</a>
+<a href="/tr/support" style="display: block">Bize Destek Olun</a>
+<a href="/join" style="display: block">Bize Katılın</a>
+<a href="/tr/contact" style="display: block">Bize Ulaşın</a>
+<a href="/tr/ask-descartes" style="display: block">Descartes'a Sor</a>
+</nav>
+<div style="flex: 1 1 260px; min-width: 0; font-size: 15px; line-height: 1.7">
+<h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 700; color: #F6E9E4">İletişim</h2>
+<p style="margin: 0 0 12px">ODTÜ Geliştirme Vakfı Ankara Okulları<br>Üniversiteler, İhsan Doğramacı Blv No:5,<br>06800 Çankaya/Ankara</p>
+<p style="margin: 0"><a href="mailto:cartesian25153@gmail.com">cartesian25153@gmail.com</a><br><a href="https://instagram.com/cartesian25153">@cartesian25153</a></p>
+</div>
+</div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 20px 32px 32px; border-top: 1px solid #8A3A32; font-size: 14px; color: #E2B9B1">© 2026 Cartesian Robotics #25153. Tüm hakları saklıdır.<span aria-hidden="true" style="margin: 0 10px">·</span><a href="/tr/privacy" style="color: #E2B9B1">Gizlilik &amp; Çerezler</a><span aria-hidden="true" style="margin: 0 10px">·</span><button type="button" onclick="window.cartesianCookieSettings &amp;&amp; window.cartesianCookieSettings()" style="font: inherit; color: #E2B9B1; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer">Çerez ayarları</button></div>
+</footer>
+
+</div>
+<script>
+(function () {
+  var stage = document.getElementById('stage'), capt = document.getElementById('capt'), poster = stage.innerHTML
+  document.querySelectorAll('.tab').forEach(function (t) { t.addEventListener('click', function () {
+    document.querySelectorAll('.tab').forEach(function (x) { x.setAttribute('aria-selected', x === t) })
+    var reveal = t.dataset.v === 'reveal'
+    capt.hidden = !reveal
+    stage.innerHTML = reveal ? poster : '<div class="soon">Çok yakında</div>'
+  }) })
+})()
+</script> <script defer src="/ui-assets/descartes.js?v=4"></script>
+</body>
+</html>
