@@ -9,6 +9,14 @@
       "pdfUrl": "/portfolios/decode.pdf"
     },
     {
+      "slug": "canopy",
+      "title": "CANOPY – BIOBUZZ",
+      "season": "2026–27 FTC BIOBUZZ Canopy Regional",
+      "content": "Our Engineering Portfolio for the Canopy Regional follows Cartesian Robotics through the BIOBUZZ season. It covers our sustainability model (the FLL–FTC–FRC Cartesian Pipeline and Young Mentors), a $14,100 season budget plan, and our outreach: the Cartesian Pioneers FLL team, a BIOBUZZ Starterbot used by 11 teams, and 71 game pieces shared with 16 teams. It also documents our game analysis, where an Expected Score Contribution (ESC) model guided our decision to build a robot that handles both Pollen and Nectar, and our Design Manifesto.",
+      "image": "/portfolios/canopy-cover.png",
+      "pdfUrl": "/portfolios/canopy.pdf"
+    },
+    {
       "slug": "dive",
       "title": "DIVE – Into The Deep",
       "season": "2024–25 FTC Into The Deep",
