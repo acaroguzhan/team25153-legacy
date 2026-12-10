@@ -95,6 +95,7 @@ export async function runContentMigrations() {
   await migrateDecodingFtcToBuzzingIntoFtc()
   await migrateSponsorshipTiersTo2026()
   await migrateKaboomPageToHornet()
+  await migrateAddCanopyPortfolio()
 }
 
 async function migratePortfolioMenuToFlipbook() {
@@ -388,4 +389,29 @@ export async function getAllContent() {
   for (const name of fileCollections) out[name] = await readCollection(name)
   out.blog = await listPosts()
   return out
+}
+
+// Adds the Canopy Regional portfolio (entry + Portfolio menu link) to the live
+// collections; the seed files only reach production on first boot.
+async function migrateAddCanopyPortfolio() {
+  const pFile = path.join(CONTENT_DIR, collections.portfolios.file)
+  const seed = path.join(SEED_DIR, collections.portfolios.file)
+  if (fs.existsSync(pFile) && fs.existsSync(seed)) {
+    const data = JSON.parse(await fsp.readFile(pFile, 'utf8'))
+    const entry = JSON.parse(await fsp.readFile(seed, 'utf8')).portfolios.find((p) => p.slug === 'canopy')
+    if (entry && !data.portfolios.some((p) => p.slug === 'canopy')) {
+      data.portfolios.splice(1, 0, entry)
+      await fsp.writeFile(pFile, JSON.stringify(data, null, 2) + '\n', 'utf8')
+      console.log('  ✦ Added Canopy portfolio')
+    }
+  }
+
+  const nFile = path.join(CONTENT_DIR, collections.navigation.file)
+  if (!fs.existsSync(nFile)) return
+  const nav = JSON.parse(await fsp.readFile(nFile, 'utf8'))
+  const kids = (nav.navItems || []).find((i) => i.label === 'Portfolio')?.children
+  if (kids && !kids.some((c) => c.to === '/flipbook/canopy')) {
+    kids.splice(1, 0, { label: 'CANOPY – BIOBUZZ', to: '/flipbook/canopy', newTab: true })
+    await fsp.writeFile(nFile, JSON.stringify(nav, null, 2) + '\n', 'utf8')
+  }
 }
