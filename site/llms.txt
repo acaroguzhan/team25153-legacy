@@ -7,7 +7,7 @@
 - [Robots: Cerberon (DECODE 2025–26)](https://team25153.com/robots/cerberon)
 - [Robots: Hilda (INTO THE DEEP 2024–25)](https://team25153.com/robots/hilda)
 - [Robots: X (CENTERSTAGE 2023–24)](https://team25153.com/robots/centerstage)
-- [Engineering portfolios](https://team25153.com/portfolio): AGE (DECODE), DIVE (INTO THE DEEP), SHOW (CENTERSTAGE)
+- [Engineering portfolios](https://team25153.com/portfolio): CANOPY (BIOBUZZ), AGE (DECODE), DIVE (INTO THE DEEP), SHOW (CENTERSTAGE)
 
 ## Free FTC resources
 - [FTC manuals, rules & judging guide](https://team25153.com/resources-buzzing-into-ftc): official competition manual, inspection, judging, awards, scoring
