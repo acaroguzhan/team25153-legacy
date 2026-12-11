@@ -90,7 +90,15 @@ export const STATIC = {
     sitemap: '0.8',
     title: 'FTC Engineering Portfolios',
     description:
-      'Read our FTC engineering portfolios: AGE (DECODE, Cerberon), DIVE (INTO THE DEEP, Hilda) and SHOW (CENTERSTAGE) — design process, CAD, code and outreach.',
+      'Read our FTC engineering portfolios: CANOPY (BIOBUZZ, Hornet), AGE (DECODE, Cerberon), DIVE (INTO THE DEEP, Hilda) and SHOW (CENTERSTAGE) — design process, CAD, code and outreach.',
+  },
+  '/portfolio-canopy': {
+    file: 'portfolio-canopy.html',
+    parent: '/portfolio',
+    sitemap: '0.8',
+    title: 'CANOPY – BIOBUZZ Engineering Portfolio',
+    description:
+      'CANOPY, our FTC BIOBUZZ 2026–27 engineering portfolio for the Canopy Regional: sustainability model, season budget, outreach and game analysis from Cartesian Robotics #25153.',
   },
   '/portfolio-age': {
     file: 'portfolio-age.html',
@@ -227,6 +235,7 @@ export const STATIC = {
 export const MOVED = {
   '/sponsorship': '/support',
   '/team': '/awards',
+  '/portfolio/canopy': '/portfolio-canopy',
   '/portfolio/age': '/portfolio-age',
   '/portfolio/dive': '/portfolio-dive',
   '/portfolio/show': '/portfolio-show',
