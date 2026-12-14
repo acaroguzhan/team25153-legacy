@@ -82,7 +82,7 @@ body{background:#FFFFFF}
 <div class="stagewrap">
 <button class="arw al" type="button" data-act="prev" aria-disabled="true" aria-label="Önceki sayfalar"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button>
 <div class="stage">
-<div class="book" role="group" aria-label="SHOW – Centerstage, Cover" id="book" style="width: calc(min(calc(100vw - 200px), calc((100vh - 190px) * 1.5431)) * 1)">
+<div class="book" role="group" aria-label="SHOW – Centerstage, kapak" id="book" style="width: calc(min(calc(100vw - 200px), calc((100vh - 190px) * 1.5431)) * 1)">
 <div class="half"><div class="pg face gl" id="pL" style="background-position: 0% 0%; visibility: hidden"></div></div>
 <div class="half"><div class="pg face gr" id="pR" style="background-position: 0% 0%; visibility: visible"></div></div>
 <div class="leaf idle" id="leaf" style="left: 50%; transform-origin: left center; transform: rotateY(0deg); visibility: hidden">
@@ -96,7 +96,7 @@ body{background:#FFFFFF}
 <button class="arw ar" type="button" data-act="next" aria-disabled="false" aria-label="Sonraki sayfalar"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
 </div>
 
-<div class="strip" id="strip" role="group" aria-label="Jump to page" hidden>
+<div class="strip" id="strip" role="group" aria-label="Sayfaya git" hidden>
 <button class="th pg" type="button" data-thumb="0" aria-current="true" aria-label="Sayfa 1" style="background-position: 0% 0.0000%"></button>
 <button class="th pg" type="button" data-thumb="1" aria-current="false" aria-label="Sayfa 2" style="background-position: 0% 6.2500%"></button>
 <button class="th pg" type="button" data-thumb="2" aria-current="false" aria-label="Sayfa 3" style="background-position: 0% 12.5000%"></button>
@@ -164,9 +164,9 @@ body{background:#FFFFFF}
   function setPage(el, i) { el.style.backgroundPosition = pos(i); el.style.visibility = i < 0 ? 'hidden' : 'visible'; }
   function label() {
     var c = sp[s];
-    if (c[0] < 0) return 'Cover';
-    if (c[1] < 0) return 'Page ' + (c[0] + 1) + ' of ' + n;
-    return 'Pages ' + (c[0] + 1) + '–' + (c[1] + 1) + ' of ' + n;
+    if (c[0] < 0) return 'Kapak';
+    if (c[1] < 0) return 'Sayfa ' + (c[0] + 1) + ' / ' + n;
+    return 'Sayfa ' + (c[0] + 1) + '–' + (c[1] + 1) + ' / ' + n;
   }
   function render() {
     setPage($('pL'), sp[s][0]); setPage($('pR'), sp[s][1]);
