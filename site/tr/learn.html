@@ -39,6 +39,7 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 <meta property="og:image" content="https://team25153.com/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/ui-assets/print.css?v=1" media="print">
 </head>
 <body>
 <div style="font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; color: #1C2433; font-size: 17px; line-height: 1.6">
@@ -87,7 +88,16 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 <p id="lms-err" role="alert" hidden style="margin: -6px 0 0; font-size: 15px; color: #B3261E"></p>
 <button class="go" type="submit">Giriş yap</button>
 </form>
-<p style="margin: 28px 0 0; padding-top: 20px; border-top: 1px solid #CFDDD6; font-size: 16px; color: #4A5872">Hesabınız yok mu? <a href="/lms" style="font-weight: 600">Kayıt ol</a></p>
+<form id="lms-signup" hidden style="display: flex; flex-direction: column; gap: 18px; max-width: 420px">
+<p style="margin: 0 0 14px; font-size: 22px; font-weight: 600; color: #3C4E6A">Hesap oluşturun</p>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px"><div><label for="su-firstname" style="display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; color: #1C2433">Ad</label><input id="su-firstname" class="fld" type="text" name="firstname" required autocomplete="given-name"></div><div><label for="su-lastname" style="display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; color: #1C2433">Soyad</label><input id="su-lastname" class="fld" type="text" name="lastname" required autocomplete="family-name"></div></div>
+<div><label for="su-email" style="display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; color: #1C2433">E-posta</label><input id="su-email" class="fld" type="email" name="email" required autocomplete="email"></div>
+<div><label for="su-username" style="display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; color: #1C2433">Kullanıcı adı</label><input id="su-username" class="fld" type="text" name="username" required autocomplete="username"></div>
+<div><label for="su-password" style="display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; color: #1C2433">Şifre</label><input id="su-password" class="fld" type="password" name="password" required autocomplete="new-password"></div>
+<p id="su-msg" role="alert" hidden style="margin: -6px 0 0; font-size: 15px"></p>
+<button class="go" type="submit">Hesap oluştur</button>
+</form>
+<p style="margin: 28px 0 0; padding-top: 20px; border-top: 1px solid #CFDDD6; font-size: 16px; color: #4A5872"><span id="lms-switch">Hesabınız yok mu? <a href="#signup" id="to-signup" style="font-weight: 600">Kayıt ol</a></span></p>
 </div>
 
 </div>
@@ -158,6 +168,65 @@ document.getElementById('lms-form').addEventListener('submit', function (e) {
     fail(x && x.message === 'bad' ? 'Kullanıcı adı veya şifre hatalı.' : 'Şu anda giriş yapılamadı. Lütfen tekrar deneyin.');
   });
 });
+
+var pw = document.getElementById('lms-pass');
+var eye = document.getElementById('pw-toggle');
+eye.addEventListener('click', function () {
+  var show = pw.type === 'password';
+  pw.type = show ? 'text' : 'password';
+  eye.setAttribute('aria-pressed', show ? 'true' : 'false');
+  eye.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+});
+document.getElementById('lms-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var err = document.getElementById('lms-err'), btn = e.target.querySelector('button[type=submit]');
+  var u = document.getElementById('lms-user').value.trim(), p = pw.value;
+  function fail(m) { err.textContent = m; err.hidden = false; btn.disabled = false; }
+  if (!u || !p) { fail('Enter your username and password.'); return; }
+  err.hidden = true; btn.disabled = true;
+  fetch('/moodle-api/login/token.php', {
+    method: 'POST',
+    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ username: u, password: p, service: 'moodle_mobile_app' }).toString()
+  }).then(function (r) { return r.json(); }).then(function (d) {
+    if (d.error || !d.token) throw new Error(d.errorcode === 'invalidlogin' ? 'bad' : 'fail');
+    return fetch('/moodle-api/webservice/rest/server.php', {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ wstoken: d.token, wsfunction: 'core_webservice_get_site_info', moodlewsrestformat: 'json' }).toString()
+    })
+      .then(function (r) { return r.json(); }).then(function (info) {
+        localStorage.setItem('lms_session', JSON.stringify({ token: d.token, username: info.username, fullname: info.fullname, userId: info.userid }));
+        location.href = '/lms';
+      });
+  }).catch(function (x) {
+    fail(x && x.message === 'bad' ? 'Wrong username or password.' : 'Could not sign in right now. Please try again.');
+  });
+});
+
+(function () {
+  var login = document.getElementById('lms-form'), su = document.getElementById('lms-signup'), sw = document.getElementById('lms-switch');
+  function show(on) {
+    login.style.display = on ? 'none' : 'flex'; su.style.display = on ? 'flex' : 'none'; su.hidden = !on;
+    sw.innerHTML = on ? "Zaten hesabınız var mı? <a href=\"#\" id=\"to-login\" style=\"font-weight: 600\">Giriş yap</a>" : "Hesabınız yok mu? <a href=\"#signup\" id=\"to-signup\" style=\"font-weight: 600\">Kayıt ol</a>";
+    sw.firstElementChild.addEventListener('click', function (e) { e.preventDefault(); show(!on); });
+  }
+  su.style.display = 'none';
+  document.getElementById('to-signup').addEventListener('click', function (e) { e.preventDefault(); show(true); });
+  su.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var m = document.getElementById('su-msg'), btn = su.querySelector('button[type=submit]'), v = {};
+    ['firstname', 'lastname', 'email', 'username'].forEach(function (k) { v[k] = su.elements[k].value.trim(); });
+    v.password = su.elements.password.value;
+    function say(t, good) { m.textContent = t; m.style.color = good ? '#0F6E56' : '#B3261E'; m.hidden = false; btn.disabled = false; }
+    if (!v.firstname || !v.lastname || !v.email || !v.username || !v.password) { say("Tüm alanları doldurun."); return; }
+    btn.disabled = true;
+    fetch('/api/lms/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v) })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'fail'); return d; }); })
+      .then(function () { su.reset(); say("Hesabınız oluşturuldu. Bir yönetici onayladıktan ve bir derse atadıktan sonra giriş yapabilirsiniz.", true); })
+      .catch(function (x) { say(x && x.message && x.message !== 'fail' ? x.message : "Şu anda hesap oluşturulamadı. Lütfen tekrar deneyin."); });
+  });
+})();
 </script> <script defer src="/ui-assets/descartes.js?v=4"></script>
 <script defer src="/ui-assets/extras.js?v=1"></script>
 </body>

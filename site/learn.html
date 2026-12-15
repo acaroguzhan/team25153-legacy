@@ -31,6 +31,7 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 <link rel="stylesheet" href="/ui-assets/descartes.css?v=4">
   <script defer src="/ui-assets/google-analytics.js"></script>
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/ui-assets/print.css?v=1" media="print">
 </head>
 <body>
 <div style="font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; color: #1C2433; font-size: 17px; line-height: 1.6">
@@ -79,7 +80,16 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 <p id="lms-err" role="alert" hidden style="margin: -6px 0 0; font-size: 15px; color: #B3261E"></p>
 <button class="go" type="submit">Sign in</button>
 </form>
-<p style="margin: 28px 0 0; padding-top: 20px; border-top: 1px solid #CFDDD6; font-size: 16px; color: #4A5872">Don't have an account? <a href="/lms" style="font-weight: 600">Sign up</a></p>
+<form id="lms-signup" hidden style="display: flex; flex-direction: column; gap: 18px; max-width: 420px">
+<p style="margin: 0 0 14px; font-size: 22px; font-weight: 600; color: #3C4E6A">Create an account</p>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px"><div><label for="su-firstname" style="display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; color: #1C2433">First name</label><input id="su-firstname" class="fld" type="text" name="firstname" required autocomplete="given-name"></div><div><label for="su-lastname" style="display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; color: #1C2433">Last name</label><input id="su-lastname" class="fld" type="text" name="lastname" required autocomplete="family-name"></div></div>
+<div><label for="su-email" style="display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; color: #1C2433">Email</label><input id="su-email" class="fld" type="email" name="email" required autocomplete="email"></div>
+<div><label for="su-username" style="display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; color: #1C2433">Username</label><input id="su-username" class="fld" type="text" name="username" required autocomplete="username"></div>
+<div><label for="su-password" style="display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; color: #1C2433">Password</label><input id="su-password" class="fld" type="password" name="password" required autocomplete="new-password"></div>
+<p id="su-msg" role="alert" hidden style="margin: -6px 0 0; font-size: 15px"></p>
+<button class="go" type="submit">Create account</button>
+</form>
+<p style="margin: 28px 0 0; padding-top: 20px; border-top: 1px solid #CFDDD6; font-size: 16px; color: #4A5872"><span id="lms-switch">Don't have an account? <a href="#signup" id="to-signup" style="font-weight: 600">Sign up</a></span></p>
 </div>
 
 </div>
@@ -150,6 +160,30 @@ document.getElementById('lms-form').addEventListener('submit', function (e) {
     fail(x && x.message === 'bad' ? 'Wrong username or password.' : 'Could not sign in right now. Please try again.');
   });
 });
+
+(function () {
+  var login = document.getElementById('lms-form'), su = document.getElementById('lms-signup'), sw = document.getElementById('lms-switch');
+  function show(on) {
+    login.style.display = on ? 'none' : 'flex'; su.style.display = on ? 'flex' : 'none'; su.hidden = !on;
+    sw.innerHTML = on ? "Already have an account? <a href=\"#\" id=\"to-login\" style=\"font-weight: 600\">Sign in</a>" : "Don't have an account? <a href=\"#signup\" id=\"to-signup\" style=\"font-weight: 600\">Sign up</a>";
+    sw.firstElementChild.addEventListener('click', function (e) { e.preventDefault(); show(!on); });
+  }
+  su.style.display = 'none';
+  document.getElementById('to-signup').addEventListener('click', function (e) { e.preventDefault(); show(true); });
+  su.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var m = document.getElementById('su-msg'), btn = su.querySelector('button[type=submit]'), v = {};
+    ['firstname', 'lastname', 'email', 'username'].forEach(function (k) { v[k] = su.elements[k].value.trim(); });
+    v.password = su.elements.password.value;
+    function say(t, good) { m.textContent = t; m.style.color = good ? '#0F6E56' : '#B3261E'; m.hidden = false; btn.disabled = false; }
+    if (!v.firstname || !v.lastname || !v.email || !v.username || !v.password) { say("Fill in every field."); return; }
+    btn.disabled = true;
+    fetch('/api/lms/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v) })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'fail'); return d; }); })
+      .then(function () { su.reset(); say("Account created. You can sign in after an admin approves it and assigns you to a course.", true); })
+      .catch(function (x) { say(x && x.message && x.message !== 'fail' ? x.message : "Could not create the account right now. Please try again."); });
+  });
+})();
 </script>
 <script defer src="/ui-assets/descartes.js?v=4"></script>
 <script defer src="/ui-assets/extras.js?v=1"></script>

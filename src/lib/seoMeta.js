@@ -220,8 +220,8 @@ export const STATIC = {
       'How Cartesian Robotics #25153 handles personal data and cookies on team25153.com, including our KVKK disclosure (Aydınlatma Metni) in Turkish.',
   },
   '/stats': { file: 'stats.html', noindex: true, title: 'Site traffic', description: '' },
-  // React pages (no `file`)
   '/join': {
+    file: 'join.html',
     sitemap: '0.6',
     title: 'Join the Team',
     description:

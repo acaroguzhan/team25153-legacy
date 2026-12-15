@@ -533,7 +533,7 @@ if (fs.existsSync(DIST)) {
     },
   }))
   // SPA fallback, with per-route metadata injected into the HTML.
-  app.use(seoFallback(DIST))
+  app.use(seoFallback(DIST, path.join(ROOT, 'site')))
 } else {
   app.get('/', (_req, res) =>
     res.send('Run `npm run build` to generate the site. The API is live at /api.'),

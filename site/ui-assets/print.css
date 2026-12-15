@@ -1,0 +1,15 @@
+/* Print / "Save as PDF": drop chrome, flatten colours, keep content together. */
+@page { margin: 16mm 14mm }
+@media print {
+  html, body, .paper, .plain, main, section, header, footer { background: #fff !important; background-image: none !important; color: #000 !important }
+  header, footer, nav:not(.crumb), .x-bar, .x-ov, .x-sbtn, #descartes-launch, .descartes-launch, [class*="descartes"], dialog, .popup, [id*="popup"], video, iframe, button, .go, form { display: none !important }
+  .crumb, .crumb * { color: #444 !important }
+  h1, h2, h3, h4 { color: #000 !important; page-break-after: avoid; break-after: avoid }
+  h1 { font-size: 28pt !important; line-height: 1.1 !important }
+  section { padding: 12pt 0 !important; max-width: none !important }
+  p, li, tr, img, figure, dl > div, article { page-break-inside: avoid; break-inside: avoid }
+  img { max-width: 100% !important; height: auto !important }
+  a { color: #000 !important; text-decoration: underline !important }
+  main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; word-break: break-all; color: #444 }
+  table { border-collapse: collapse !important } th, td { border: 1px solid #999 !important; color: #000 !important }
+}

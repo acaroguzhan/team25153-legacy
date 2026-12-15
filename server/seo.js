@@ -141,7 +141,7 @@ export function registerSeoRoutes(app) {
  * if the markers are missing or anything throws, the untouched HTML (which
  * still carries sane defaults) is served rather than erroring the page.
  */
-export function seoFallback(DIST) {
+export function seoFallback(DIST, SITE_DIR) {
   const indexPath = path.join(DIST, 'index.html')
 
   return async function handleSeoFallback(req, res, next) {
@@ -165,7 +165,14 @@ export function seoFallback(DIST) {
 
       // 404s must answer with a 404 — a soft-404 (unknown URL returning 200)
       // lets junk URLs into the index and dilutes the real pages.
-      res.status(meta.noindex && !isKnownNoindex(req.path) ? 404 : 200)
+      const notFound = meta.noindex && !isKnownNoindex(req.path)
+      if (notFound && SITE_DIR) {
+        // Unknown URL: answer with the new-design 404 (Turkish under /tr) instead of
+        // booting the old React app just to show its not-found screen.
+        const page = path.join(SITE_DIR, /^\/tr(\/|$)/.test(req.path) ? 'tr' : '', '404.html')
+        if (fs.existsSync(page)) return res.status(404).set('Cache-Control', 'no-cache').type('html').send(fs.readFileSync(page, 'utf8'))
+      }
+      res.status(notFound ? 404 : 200)
       // Never cache the shell: it names the current hashed asset URLs.
       res.set('Cache-Control', 'no-cache')
       res.type('html').send(injected)
