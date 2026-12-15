@@ -8,6 +8,7 @@
 // correct per-page metadata on the very first byte.
 import fs from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 import { getAllContent } from './store.js'
 import { buildMeta, sitemapEntries, SITE, STATIC, MOVED } from '../src/lib/seoMeta.js'
@@ -95,23 +96,38 @@ export function registerSeoRoutes(app) {
   app.get('/sitemap.xml', async (_req, res, next) => {
     try {
       const content = await getAllContent()
+      // Each page with a Turkish copy in site/tr/ is listed twice (EN + /tr),
+      // cross-linked with hreflang so Google pairs them.
+      const trDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'site', 'tr')
+      const hasTr = (p) => {
+        const robot = p.match(/^\/robots\/([a-z0-9-]+)$/)
+        const file = STATIC[p]?.file || (robot && `robots-${robot[1]}.html`)
+        return Boolean(file) && fs.existsSync(path.join(trDir, file))
+      }
+      const url = ({ loc, priority, changefreq, lastmod, alt }) =>
+        [
+          '  <url>',
+          `    <loc>${esc(loc)}</loc>`,
+          lastmod ? `    <lastmod>${esc(lastmod)}</lastmod>` : null,
+          `    <changefreq>${changefreq}</changefreq>`,
+          `    <priority>${priority}</priority>`,
+          ...(alt || []).map(([l, h]) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${esc(h)}"/>`),
+          '  </url>',
+        ]
+          .filter(Boolean)
+          .join('\n')
       const urls = sitemapEntries(content)
-        .map(({ path: p, priority, changefreq, lastmod }) =>
-          [
-            '  <url>',
-            `    <loc>${esc(SITE.origin + p)}</loc>`,
-            lastmod ? `    <lastmod>${esc(lastmod)}</lastmod>` : null,
-            `    <changefreq>${changefreq}</changefreq>`,
-            `    <priority>${priority}</priority>`,
-            '  </url>',
-          ]
-            .filter(Boolean)
-            .join('\n'),
-        )
+        .flatMap((e) => {
+          const en = SITE.origin + e.path
+          if (!hasTr(e.path)) return [url({ ...e, loc: en })]
+          const tr = SITE.origin + '/tr' + (e.path === '/' ? '' : e.path)
+          const alt = [['en', en], ['tr', tr], ['x-default', en]]
+          return [url({ ...e, loc: en, alt }), url({ ...e, loc: tr, alt })]
+        })
         .join('\n')
 
       res.type('application/xml').send(
-        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`,
       )
     } catch (e) {
       next(e)

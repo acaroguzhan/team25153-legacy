@@ -44,13 +44,14 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 </style>
 <link rel="stylesheet" href="/ui-assets/descartes.css?v=4">
   <script defer src="/ui-assets/google-analytics.js"></script>
+<link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body>
 <div style="font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; color: #1C2433; font-size: 17px; line-height: 1.6">
 
 <header style="background: #832A22; border-bottom: 1px solid #6E231D">
 <div style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
-<a href="/" aria-label="Cartesian Robotics home" style="display: block; line-height: 0"><img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height: 34px; width: auto"></a>
+<a href="/" aria-label="Cartesian Robotics home" style="display: block; line-height: 0"><img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height: 34px; width: auto" width="640" height="182"></a>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; font-size: 16px">
 <a class="navlink" href="/awards">Team</a>
 <div class="nm"><button type="button" class="navlink nbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Our robots</button><ul class="nsub"><li><a class="navlink" href="/robots/hornet">Hornet<small>BIOBUZZ · 2026–27</small></a></li><li><a class="navlink" href="/robots/cerberon">Cerberon<small>DECODE · 2025–26</small></a></li><li><a class="navlink" href="/robots/hilda">HILDA<small>INTO THE DEEP · 2024–25</small></a></li><li><a class="navlink" href="/robots/centerstage">X<small>CENTERSTAGE · 2023–24</small></a></li><li><a class="navlink" href="/starterbot">Kaboom<small>STARTERBOT · OPEN SOURCE</small></a></li></ul></div>
@@ -73,7 +74,7 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 <p style="margin: 0; max-width: 28em; font-size: 19px; line-height: 1.55; color: #EDCFC8">Short animated videos where Descartes, our team mascot, thinks out loud about FTC, nature and building robots.</p>
 </div>
 <div style="flex: 1 1 280px; min-width: 0; display: flex; justify-content: center; align-self: flex-end">
-<img src="/ui-assets/descartes-cutout.png" alt="" style="display: block; width: auto; max-width: 100%; height: clamp(240px, 26vw, 340px); object-fit: contain; object-position: bottom">
+<img src="/ui-assets/descartes-cutout.webp" alt="" style="display: block; width: auto; max-width: 100%; height: clamp(240px, 26vw, 340px); object-fit: contain; object-position: bottom" width="820" height="934">
 </div>
 </div>
 </section>
@@ -84,7 +85,7 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 <article style="flex: 2 1 460px; min-width: 0">
 <h2 style="margin: 0 0 14px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: #832A22">Episode</h2>
 <div class="stage" id="stage">
-<button type="button" class="cover" id="cover" aria-label="Play video: Why hornets matter"><img src="/ui-assets/descartes-cutout.png" alt=""><span class="go"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="#F6E9E4"><path d="M8 5v14l11-7z"></path></svg></span><span class="cap" id="ecap">Why hornets matter 1:16</span></button>
+<button type="button" class="cover" id="cover" aria-label="Play video: Why hornets matter"><img src="/ui-assets/descartes-cutout.webp" alt="" width="820" height="934"><span class="go"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="#F6E9E4"><path d="M8 5v14l11-7z"></path></svg></span><span class="cap" id="ecap">Why hornets matter 1:16</span></button>
 <video id="viewer" controls playsinline preload="none" src="https://team25153.com/media/biobuzz-podcast-2-en-wide.mp4?v=2" aria-label="Video: Why hornets matter"></video>
 </div>
 <h3 id="et" style="margin: 28px 0 4px; font-size: clamp(30px, 3.2vw, 44px); line-height: 1; font-weight: 800; font-stretch: 72%; color: #1C2433">Why hornets matter</h3>
@@ -110,7 +111,7 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 <footer id="contact" class="foot" style="background: #6E231D; color: #EDCFC8">
 <div style="max-width: 1240px; margin: 0 auto; padding: 64px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px 64px">
 <div style="flex: 1.4 1 300px; min-width: 0">
-<img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height: 40px; width: auto; display: block; margin-bottom: 20px">
+<img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height: 40px; width: auto; display: block; margin-bottom: 20px" width="640" height="182">
 <p style="margin: 0 0 14px; max-width: 26em; font-size: 15px; line-height: 1.65">A student-led FTC robotics team that believes in the power of thinking and creating.</p>
 <p style="margin: 0; font-size: 22px; font-weight: 700; font-style: italic; font-stretch: 80%; color: #F6E9E4">"I think, therefore I can."</p>
 </div>
@@ -141,5 +142,6 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 <script>document.getElementById('cover').onclick=function(){var s=document.getElementById('stage'),v=document.getElementById('viewer');s.classList.add('on');v.play();v.focus();s.scrollIntoView({block:'nearest',behavior:'smooth'})}</script>
 <script>document.querySelectorAll('[data-src]').forEach(function(a){a.onclick=function(e){e.preventDefault();var v=document.getElementById('viewer'),d=function(i){return document.getElementById(i)};d('stage').classList.add('on');v.src=a.dataset.src;v.setAttribute('aria-label','Video: '+a.dataset.title);d('et').textContent=a.dataset.title;d('em').textContent=a.dataset.meta;d('ed').textContent=a.dataset.desc;d('edl').href=a.dataset.src;d('ecap').textContent=a.dataset.cap;document.querySelectorAll('.ep[data-src]').forEach(function(x){x.classList.remove('on');x.removeAttribute('aria-current')});a.classList.add('on');a.setAttribute('aria-current','true');v.play();d('stage').scrollIntoView({block:'nearest',behavior:'smooth'})}})</script>
 <script defer src="/ui-assets/descartes.js?v=4"></script>
+<script defer src="/ui-assets/extras.js?v=1"></script>
 </body>
 </html>

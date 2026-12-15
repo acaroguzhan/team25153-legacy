@@ -1,0 +1,4 @@
+{
+  "_help": "Upcoming events for the home-page strip. Add { \"title\": {\"en\":\"...\",\"tr\":\"...\"}, \"date\": \"2027-01-20T10:00:00+03:00\", \"url\": \"/path\" }. The soonest future date is shown; past ones are ignored; empty list hides the strip.",
+  "events": []
+}

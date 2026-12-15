@@ -52,6 +52,20 @@ await runContentMigrations()
 await ensureAdmin()
 
 const app = express()
+
+// Baseline security headers. CSP is limited to directives that cannot break the
+// existing inline scripts / third-party embeds (GA, YouTube, Google Fonts);
+// shortcut: no script-src policy yet, add one once inline scripts move to files.
+app.disable('x-powered-by')
+app.use((_req, res, next) => {
+  res.setHeader('Strict-Transport-Security', 'max-age=31536000')
+  res.setHeader('X-Content-Type-Options', 'nosniff')
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN')
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()')
+  res.setHeader('Content-Security-Policy', "object-src 'none'; base-uri 'self'; frame-ancestors 'self'")
+  next()
+})
 app.use(cors())
 app.use(express.json({ limit: '5mb' }))
 registerDescartes(app)
@@ -466,9 +480,20 @@ if (fs.existsSync(DIST)) {
     app.use(express.static(SITE_DIR, {
       extensions: ['html'],
       setHeaders(res, filePath) {
+        // Versioned (?v=) css/js never changes under the same URL: cache a year.
+        // Unversioned images keep their filename across edits: one week.
+        const versioned = Boolean(res.req?.query?.v)
+        const long = versioned && /\.(css|js)$/.test(filePath)
+        const img = /\/ui-assets\/.*\.(png|jpe?g|webp|svg|mp4)$/.test(filePath)
         res.setHeader(
           'Cache-Control',
-          filePath.endsWith('.html') ? 'no-cache' : 'public, max-age=3600',
+          filePath.endsWith('.html')
+            ? 'no-cache'
+            : long
+              ? 'public, max-age=31536000, immutable'
+              : img
+                ? 'public, max-age=604800'
+                : 'public, max-age=3600',
         )
         // Low-resolution CAD renders: keep them out of Google Images and out of
         // the home-page thumbnail; og-card.png is the image we want shown.
