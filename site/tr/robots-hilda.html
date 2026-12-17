@@ -45,8 +45,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #3C4E6A;outline-offset:3p
 .tabs{display:flex}
 .tab{font:700 15px 'Archivo','Helvetica Neue',Arial,sans-serif;padding:13px 22px;border:0;border-radius:0;background:#EEF1F0;color:#1C2433;cursor:pointer}
 .tab[aria-selected="true"]{background:#832A22;color:#FFFFFF}
-.vid{max-width:882px;border:1px solid #1C2433;border-radius:0 4px 4px 4px;overflow:hidden;background:#1C2433}
-.stage{position:relative;aspect-ratio:16/9;background-color:#1C2433;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:48px 48px}
+.vid{max-width:882px;border:1px solid #1F1F1F;border-radius:0 4px 4px 4px;overflow:hidden;background:#1F1F1F}
+.stage{position:relative;aspect-ratio:16/9;background-color:#1F1F1F;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:48px 48px}
 .stage button{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer;color:#EEF0F4;font-family:inherit;text-align:left}
 .stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .play{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:#832A22;display:flex;align-items:center;justify-content:center}
@@ -61,14 +61,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #3C4E6A;outline-offset:3p
 .nm{position:relative;display:inline-block}.nsub{display:none;position:absolute;left:-16px;top:100%;z-index:50;margin:0;padding:14px 0 0;list-style:none;min-width:210px}.nsub li{background:#6E231D}.nsub li:first-child{border-top:2px solid #E2B9B1}.nsub a{display:block;padding:11px 18px;white-space:nowrap;font-size:15px}.nsub a small{display:block;font-size:12px;color:#E2B9B1}.nsub a:hover,.nsub a:focus-visible{background:#832A22}.nm:hover .nsub,.nm:focus-within .nsub{display:block}
 .nbtn{font:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}.nm.open .nsub{display:block}
 .acct{display:inline-flex;align-items:center;margin-left:6px;color:#F6E9E4;line-height:0;border-radius:50%}.acct:hover{color:#FFFFFF}.acct svg{display:block}@media(max-width:760px){header>div{position:relative}.acct{position:absolute;top:18px;right:32px;margin:0}}
-
-/* 254-style season page: plate, resource pills, sticky section nav */
-.plate{display:block}
-.plate img{margin:0 auto!important;max-height:380px!important}
-.res{display:flex;flex-wrap:wrap;gap:12px}
-.res .btn{border-radius:999px;padding:10px 18px;font-size:16px}
-.sec{scroll-margin-top:56px}
-@media(max-width:640px){</style>
+</style>
 <link rel="stylesheet" href="/ui-assets/descartes.css?v=4">
   <script defer src="/ui-assets/google-analytics.js"></script>
 <meta name="description" content="HILDA, Cartesian Robotics #25153’ün 2024–25 FTC INTO THE DEEP sezonu robotu: mecanum şasi, çift kademeli sürgüler ve ölü tekerlek odometrisi.">
@@ -112,15 +105,15 @@ a:focus-visible,button:focus-visible{outline:2px solid #3C4E6A;outline-offset:3p
 <h1 class="h1">HILDA<svg aria-hidden="true" width=".24em" height=".24em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M6 18 18 6M9 6h9v9"/></svg></h1>
 <p style="margin: 26px 0 14px; font-size: 18px; font-style: italic; color: #3C4E6A">"Derinliklere, Tüm Sınırların Ötesine."</p>
 <p style="margin: 0 0 28px; max-width: 33em"><strong>HILDA</strong>, 2024–25 FTC INTO THE DEEP sezonu için geliştirildi. Su altındaki oyun parçaları için tasarlanmış yenilikçi kol ve alım sistemiyle sezon boyunca çok başarılı bir performans gösterdi.</p>
-<div class="res"><a class="btn" href="https://www.youtube.com/watch?v=ewlDPvRK4U4" target="_blank" rel="noopener noreferrer">Oyun tanıtımı <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M6 18 18 6M9 6h9v9"/></svg></a></div>
+<a class="btn" href="https://www.youtube.com/watch?v=ewlDPvRK4U4" target="_blank" rel="noopener noreferrer">Oyun tanıtımı <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M6 18 18 6M9 6h9v9"/></svg></a>
 </div>
 <div style="flex: 0 1 520px; min-width: 0; text-align: center">
-<div class="plate"><img src="/ui-assets/hilda.webp" alt="HILDA robotunun CAD görseli" style="display: block; max-width: 100%; object-fit: contain" width="527" height="533"></div>
+<img src="/ui-assets/hilda.webp" alt="HILDA robotunun CAD görseli" style="display: block; max-width: 100%; max-height: 330px; margin: 0 auto 22px; object-fit: contain" width="527" height="533">
 <a class="cad" href="https://cad.onshape.com/documents/59d4dd560ed8f6b161234d3a/w/7b02d02a0c95d1329f080c57/e/2da5f71503c684e7cbee8b56?renderMode=0&amp;uiState=6af8c4270c66d948bd448f33" target="_blank" rel="noopener noreferrer">CAD'i gör <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M6 18 18 6M9 6h9v9"/></svg></a>
 </div>
 </section>
 
-<section class="sec" id="robot">
+<section class="sec">
 <p class="lab">Robot</p>
 <h2 class="h2">Özellikler</h2>
 <div class="spec">
@@ -133,14 +126,14 @@ a:focus-visible,button:focus-visible{outline:2px solid #3C4E6A;outline-offset:3p
 </div>
 </section>
 
-<section class="sec" id="story">
+<section class="sec">
 <p class="lab">İsmin hikâyesi</p>
 <h2 class="h2">Neden HILDA?</h2>
 
 <p style="margin: 0; max-width: 38em; font-size: 18px">HILDA, Highly Intelligent Linear Drive Assembly'nin (Son Derece Zeki Doğrusal Tahrik Düzeneği) kısaltmasıdır. İsim hem zekice mühendisliği hem de sezonun derin deniz temasını yansıtır; oyun parçalarını yüzeyin altından çıkarmak için tasarlandı.</p>
 </section>
 
-<section class="sec" id="media">
+<section class="sec">
 <p class="lab">Medya</p>
 <h2 class="h2">Videolar</h2>
 <div class="tabs" role="tablist" aria-label="Videos">
@@ -152,7 +145,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #3C4E6A;outline-offset:3p
 </div>
 </section>
 
-<section class="sec" id="game">
+<section class="sec">
 <p class="lab">Oyun</p>
 <h2 class="h2">Oyun</h2>
 <div class="game">

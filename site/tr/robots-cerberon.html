@@ -45,8 +45,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #3C4E6A;outline-offset:3p
 .tabs{display:flex}
 .tab{font:700 15px 'Archivo','Helvetica Neue',Arial,sans-serif;padding:13px 22px;border:0;border-radius:0;background:#EEF1F0;color:#1C2433;cursor:pointer}
 .tab[aria-selected="true"]{background:#832A22;color:#FFFFFF}
-.vid{max-width:882px;border:1px solid #1C2433;border-radius:0 4px 4px 4px;overflow:hidden;background:#1C2433}
-.stage{position:relative;aspect-ratio:16/9;background-color:#1C2433;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:48px 48px}
+.vid{max-width:882px;border:1px solid #1F1F1F;border-radius:0 4px 4px 4px;overflow:hidden;background:#1F1F1F}
+.stage{position:relative;aspect-ratio:16/9;background-color:#1F1F1F;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:48px 48px}
 .stage button{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer;color:#EEF0F4;font-family:inherit;text-align:left}
 .stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .play{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:#832A22;display:flex;align-items:center;justify-content:center}
@@ -61,14 +61,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #3C4E6A;outline-offset:3p
 .nm{position:relative;display:inline-block}.nsub{display:none;position:absolute;left:-16px;top:100%;z-index:50;margin:0;padding:14px 0 0;list-style:none;min-width:210px}.nsub li{background:#6E231D}.nsub li:first-child{border-top:2px solid #E2B9B1}.nsub a{display:block;padding:11px 18px;white-space:nowrap;font-size:15px}.nsub a small{display:block;font-size:12px;color:#E2B9B1}.nsub a:hover,.nsub a:focus-visible{background:#832A22}.nm:hover .nsub,.nm:focus-within .nsub{display:block}
 .nbtn{font:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}.nm.open .nsub{display:block}
 .acct{display:inline-flex;align-items:center;margin-left:6px;color:#F6E9E4;line-height:0;border-radius:50%}.acct:hover{color:#FFFFFF}.acct svg{display:block}@media(max-width:760px){header>div{position:relative}.acct{position:absolute;top:18px;right:32px;margin:0}}
-
-/* 254-style season page: plate, resource pills, sticky section nav */
-.plate{display:block}
-.plate img{margin:0 auto!important;max-height:380px!important}
-.res{display:flex;flex-wrap:wrap;gap:12px}
-.res .btn{border-radius:999px;padding:10px 18px;font-size:16px}
-.sec{scroll-margin-top:56px}
-@media(max-width:640px){</style>
+</style>
 <link rel="stylesheet" href="/ui-assets/descartes.css?v=4">
   <script defer src="/ui-assets/google-analytics.js"></script>
 <meta name="description" content="Cerberon, Cartesian Robotics #25153’ün 2025–26 FTC DECODE sezonu robotu: üç volanlı atış sistemi, Pedro Pathing ve ölü tekerlek odometrisi.">
@@ -112,15 +105,15 @@ a:focus-visible,button:focus-visible{outline:2px solid #3C4E6A;outline-offset:3p
 <h1 class="h1">Cerberon<svg aria-hidden="true" width=".24em" height=".24em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M6 18 18 6M9 6h9v9"/></svg></h1>
 <p style="margin: 26px 0 14px; font-size: 18px; font-style: italic; color: #3C4E6A">"Güç. Hassasiyet. Üç Baş İleri."</p>
 <p style="margin: 0 0 28px; max-width: 33em">Cartesian Robotics #25153, DECODE sezonunda <strong>Cerberon</strong> ile Piri Reis Bölgesel 1 ve 2’de, Türkiye Şampiyonası’nda ve <em>FIRST</em> Şampiyonası Franklin Bölümü’nde yarıştı. Robot; yüksek hız, atış başarısı ve sürdürülebilir döngü süresi için tasarlandı.</p>
-<div class="res"><a class="btn" href="https://www.youtube.com/watch?v=LCqWA6gSCXA" target="_blank" rel="noopener noreferrer">Robot tanıtımı <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M6 18 18 6M9 6h9v9"/></svg></a></div>
+<a class="btn" href="https://www.youtube.com/watch?v=LCqWA6gSCXA" target="_blank" rel="noopener noreferrer">Robot tanıtımı <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M6 18 18 6M9 6h9v9"/></svg></a>
 </div>
 <div style="flex: 0 1 520px; min-width: 0; text-align: center">
-<div class="plate"><img src="/ui-assets/cerberon.webp" alt="Cerberon robotunun CAD görseli" style="display: block; max-width: 100%; object-fit: contain" width="2086" height="1986"></div>
+<img src="/ui-assets/cerberon.webp" alt="Cerberon robotunun CAD görseli" style="display: block; max-width: 100%; max-height: 330px; margin: 0 auto 22px; object-fit: contain" width="2086" height="1986">
 <a class="cad" href="https://cad.onshape.com/documents/fa8d571e6355d2a19925abbb/w/a25f97cae79b07c091408aa0/e/b68507a2d71a80de647424bf?renderMode=0&amp;uiState=6af8c44a343e5dc41c03723a" target="_blank" rel="noopener noreferrer">CAD'i gör <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M6 18 18 6M9 6h9v9"/></svg></a>
 </div>
 </section>
 
-<section class="sec" id="robot">
+<section class="sec">
 <p class="lab">Robot</p>
 <h2 class="h2">Özellikler</h2>
 <div class="spec">
@@ -131,7 +124,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #3C4E6A;outline-offset:3p
 </div>
 </section>
 
-<section class="sec" id="story">
+<section class="sec">
 <p class="lab">İsmin hikâyesi</p>
 <h2 class="h2">Neden Cerberon?</h2>
 <div class="eq">
@@ -144,7 +137,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #3C4E6A;outline-offset:3p
 <p style="margin: 0; max-width: 38em; font-size: 18px">Bu sezon robotumuza, mitolojideki üç başlı bekçi Cerberus'tan ve güç ile hassasiyeti simgeleyen top (cannon) kelimesinden esinlenerek Cerberon adını verdik.</p>
 </section>
 
-<section class="sec" id="media">
+<section class="sec">
 <p class="lab">Medya</p>
 <h2 class="h2">Videolar</h2>
 <div class="tabs" role="tablist" aria-label="Videos">
@@ -157,7 +150,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #3C4E6A;outline-offset:3p
 </div>
 </section>
 
-<section class="sec" id="game">
+<section class="sec">
 <p class="lab">Oyun</p>
 <h2 class="h2">Oyun</h2>
 <div class="game">

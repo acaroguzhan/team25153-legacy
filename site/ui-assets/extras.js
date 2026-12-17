@@ -112,12 +112,4 @@
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable
     if (((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !typing)) { e.preventDefault(); open() }
   })
-  // Season-page section nav: mark the section in view.
-  const rsn = document.querySelectorAll('.rsn a')
-  if (rsn.length && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) rsn.forEach((a) => a.setAttribute('aria-current', String(a.hash === '#' + e.target.id)))
-    }), { rootMargin: '-20% 0px -70% 0px' })
-    rsn.forEach((a) => { const t = document.querySelector(a.hash); if (t) io.observe(t) })
-  }
 })()
