@@ -4,9 +4,9 @@
   const TR = document.documentElement.lang === 'tr'
   const T = TR
     ? { search: 'Ara', ph: 'Sitede ara…', none: 'Sonuç yok.', close: 'Kapat', until: 'Başlangıca', d: 'g', h: 's', m: 'dk', s: 'sn',
-        bannerMsg: 'Bu sayfanın Türkçesi var.', bannerGo: 'Türkçe’ye geç', dismiss: 'Kapat' }
+        menu: 'Menü', bannerMsg: 'Bu sayfanın Türkçesi var.', bannerGo: 'Türkçe’ye geç', dismiss: 'Kapat' }
     : { search: 'Search', ph: 'Search the site…', none: 'No results.', close: 'Close', until: 'Starts in', d: 'd', h: 'h', m: 'm', s: 's',
-        bannerMsg: 'This page is available in Turkish.', bannerGo: 'Switch to Türkçe', dismiss: 'Dismiss' }
+        menu: 'Menu', bannerMsg: 'This page is available in Turkish.', bannerGo: 'Switch to Türkçe', dismiss: 'Dismiss' }
   const el = (tag, attrs = {}, text) => {
     const n = document.createElement(tag)
     for (const k in attrs) n.setAttribute(k, attrs[k])
@@ -17,11 +17,11 @@
 
   const css = el('style')
   css.textContent = `
-.x-bar{background:#1C2433;color:#F6E9E4;font:600 14px/1.4 Archivo,system-ui,sans-serif;padding:8px 16px;text-align:center}
-.x-bar a{color:#BFE6F2;margin-left:8px}
+.x-bar{background:#1F1B1A;color:#F6E9E4;font:600 14px/1.4 Archivo,system-ui,sans-serif;padding:8px 16px;text-align:center}
+.x-bar a{color:#E2B9B1;margin-left:8px}
 .x-bar button{margin-left:12px;background:none;border:1px solid #F6E9E4;color:inherit;border-radius:4px;padding:2px 8px;cursor:pointer;font:inherit}
 .x-ov{position:fixed;inset:0;background:rgba(28,36,51,.6);z-index:9999;display:flex;align-items:flex-start;justify-content:center;padding:10vh 16px}
-.x-box{background:#fff;color:#1C2433;width:min(640px,100%);border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.35);font:16px/1.4 Archivo,system-ui,sans-serif;overflow:hidden}
+.x-box{background:#fff;color:#1F1B1A;width:min(640px,100%);border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.35);font:16px/1.4 Archivo,system-ui,sans-serif;overflow:hidden}
 .x-box input{width:100%;box-sizing:border-box;border:0;border-bottom:1px solid #CFDDD6;padding:16px;font:inherit;outline:none}
 .x-box ul{list-style:none;margin:0;padding:0;max-height:55vh;overflow:auto}
 .x-box li a{display:block;padding:10px 16px;color:inherit;text-decoration:none}
@@ -112,4 +112,14 @@
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable
     if (((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !typing)) { e.preventDefault(); open() }
   })
+  // Mobile menu: the nav collapses behind a button below 900px (CSS in site.css).
+  const hdr = document.querySelector('header')
+  const mnav = hdr && hdr.querySelector('nav[aria-label]')
+  if (mnav && document.querySelector('link[href*="site.css"]')) {
+    mnav.id = mnav.id || 'mainnav'
+    const b = el('button', { type: 'button', class: 'burger', 'aria-label': T.menu, 'aria-expanded': 'false', 'aria-controls': mnav.id })
+    b.appendChild(el('span', { 'aria-hidden': 'true' }))
+    b.onclick = () => b.setAttribute('aria-expanded', String(hdr.classList.toggle('menu-open')))
+    mnav.parentNode.insertBefore(b, mnav)
+  }
 })()

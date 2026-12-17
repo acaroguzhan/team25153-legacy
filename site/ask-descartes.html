@@ -5,21 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cartesian Robotics #25153 — Ask Descartes</title>
 <meta name="description" content="Ask Descartes, our chatbot for questions about the FTC rulebook, the engineering design process and how competitions work.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&amp;display=swap">
+<link rel="preload" href="/ui-assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ui-assets/fonts.css?v=1">
+<link rel="stylesheet" href="/ui-assets/site.css?v=1">
 <style>
-body{margin:0;background:#F7F9F7}
-a{color:#3C4E6A}a:hover{color:#832A22}
-.paper{background-color:#F7F9F7;background-image:linear-gradient(#CFDDD6 1px,transparent 1px),linear-gradient(90deg,#CFDDD6 1px,transparent 1px),linear-gradient(#E4ECE8 1px,transparent 1px),linear-gradient(90deg,#E4ECE8 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
-.plain{background-color:#F7F9F7}
-.navlink{color:#F6E9E4;text-decoration:none}.navlink:hover{color:#FFFFFF;text-decoration:underline}
-.crumb a{color:#E2B9B1}.crumb a:hover{color:#FFFFFF}
-.foot a{color:#F6E9E4;text-decoration:none}.foot a:hover{color:#FFFFFF;text-decoration:underline}
-a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
-.nm{position:relative;display:inline-block}.nsub{display:none;position:absolute;left:-16px;top:100%;z-index:50;margin:0;padding:14px 0 0;list-style:none;min-width:210px}.nsub li{background:#6E231D}.nsub li:first-child{border-top:2px solid #E2B9B1}.nsub a{display:block;padding:11px 18px;white-space:nowrap;font-size:15px}.nsub a small{display:block;font-size:12px;color:#E2B9B1}.nsub a:hover,.nsub a:focus-visible{background:#832A22}.nm:hover .nsub,.nm:focus-within .nsub{display:block}
-.nbtn{font:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}.nm.open .nsub{display:block}
-.acct{display:inline-flex;align-items:center;margin-left:6px;color:#F6E9E4;line-height:0;border-radius:50%}.acct:hover{color:#FFFFFF}.acct svg{display:block}@media(max-width:760px){header>div{position:relative}.acct{position:absolute;top:18px;right:32px;margin:0}}
 </style>
 <link rel="stylesheet" href="/ui-assets/descartes.css?v=4">
   <script defer src="/ui-assets/google-analytics.js"></script>
@@ -27,7 +16,7 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 <link rel="stylesheet" href="/ui-assets/print.css?v=1" media="print">
 </head>
 <body>
-<div style="font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; color: #1C2433; font-size: 17px; line-height: 1.6">
+<div style="font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; color: #1F1B1A; font-size: 17px; line-height: 1.6">
 
 <header style="background: #832A22; border-bottom: 1px solid #6E231D">
 <div style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
@@ -62,25 +51,25 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 
 <main class="paper">
 <section style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 112px">
-<h2 style="margin: 0 0 20px; font-size: clamp(44px, 5vw, 72px); line-height: 0.92; font-weight: 800; font-stretch: 70%; color: #3C4E6A">What it can help with</h2>
-<div style="border-top: 2px solid #3C4E6A; padding-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px 40px">
+<h2 style="margin: 0 0 20px; font-size: clamp(44px, 5vw, 72px); line-height: 0.92; font-weight: 800; font-stretch: 70%; color: #3D3532">What it can help with</h2>
+<div style="border-top: 2px solid #3D3532; padding-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px 40px">
 <div>
 <div aria-hidden="true" style="width: 2px; height: 14px; background: #832A22; margin-bottom: 14px"></div>
-<h3 style="margin: 0 0 8px; font-size: 24px; line-height: 1.2; font-weight: 700; color: #1C2433">The rulebook</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3C4E6A">Questions about the BIOBUZZ Competition Manual, penalties, inspection and Team Updates.</p>
-</div>
-<div>
-<div aria-hidden="true" style="width: 2px; height: 14px; background: #832A22; margin-bottom: 14px"></div>
-<h3 style="margin: 0 0 8px; font-size: 24px; line-height: 1.2; font-weight: 700; color: #1C2433">The design process</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3C4E6A">How we go from a blank sheet to a robot: brainstorming, prototyping, iteration, testing.</p>
+<h3 style="margin: 0 0 8px; font-size: 24px; line-height: 1.2; font-weight: 700; color: #1F1B1A">The rulebook</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3D3532">Questions about the BIOBUZZ Competition Manual, penalties, inspection and Team Updates.</p>
 </div>
 <div>
 <div aria-hidden="true" style="width: 2px; height: 14px; background: #832A22; margin-bottom: 14px"></div>
-<h3 style="margin: 0 0 8px; font-size: 24px; line-height: 1.2; font-weight: 700; color: #1C2433">Competition logistics</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3C4E6A">What happens at an event, how matches and judging work, and what to bring.</p>
+<h3 style="margin: 0 0 8px; font-size: 24px; line-height: 1.2; font-weight: 700; color: #1F1B1A">The design process</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3D3532">How we go from a blank sheet to a robot: brainstorming, prototyping, iteration, testing.</p>
+</div>
+<div>
+<div aria-hidden="true" style="width: 2px; height: 14px; background: #832A22; margin-bottom: 14px"></div>
+<h3 style="margin: 0 0 8px; font-size: 24px; line-height: 1.2; font-weight: 700; color: #1F1B1A">Competition logistics</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3D3532">What happens at an event, how matches and judging work, and what to bring.</p>
 </div>
 </div>
-<p style="margin: 40px 0 0; font-size: 18px; color: #3C4E6A">Prefer to read instead? The same material is written up in <a href="/resources">Resources</a> and our <a href="/learn">Learning Center</a>.</p>
+<p style="margin: 40px 0 0; font-size: 18px; color: #3D3532">Prefer to read instead? The same material is written up in <a href="/resources">Resources</a> and our <a href="/learn">Learning Center</a>.</p>
 </section>
 </main>
 
@@ -115,6 +104,6 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 
 </div>
 <script defer src="/ui-assets/descartes.js?v=4"></script>
-<script defer src="/ui-assets/extras.js?v=3"></script>
+<script defer src="/ui-assets/extras.js?v=4"></script>
 </body>
 </html>

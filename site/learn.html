@@ -4,29 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cartesian Robotics #25153 — learning center sign in</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&amp;display=swap">
+<link rel="preload" href="/ui-assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ui-assets/fonts.css?v=1">
+<link rel="stylesheet" href="/ui-assets/site.css?v=1">
 <style>
-body{margin:0;background:#F7F9F7}
 a{color:#832A22}a:hover{color:#5E1C17}
-.paper{background-color:#F7F9F7;background-image:linear-gradient(#CFDDD6 1px,transparent 1px),linear-gradient(90deg,#CFDDD6 1px,transparent 1px),linear-gradient(#E4ECE8 1px,transparent 1px),linear-gradient(90deg,#E4ECE8 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
-.plain{background-color:#F7F9F7}
-.navlink{color:#F6E9E4;text-decoration:none}.navlink:hover{color:#FFFFFF;text-decoration:underline}
-.foot a{color:#F6E9E4;text-decoration:none}.foot a:hover{color:#FFFFFF;text-decoration:underline}
-a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
-.fld{display:block;width:100%;box-sizing:border-box;height:48px;padding:0 14px;font:inherit;font-size:17px;color:#1C2433;background:#FFFFFF;border:1px solid #8C9AAE;border-radius:4px}
-.fld::placeholder{color:#7A879B}
-.fld:focus{outline:none;border-color:#3C4E6A;box-shadow:0 0 0 3px #BFE6F2}
-.eye{position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;background:transparent;border-radius:4px;color:#3C4E6A;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.eye:hover{background:#EEF1F5}
-.eye:focus-visible{outline:2px solid #3C4E6A}
+.fld{display:block;width:100%;box-sizing:border-box;height:48px;padding:0 14px;font:inherit;font-size:17px;color:#1F1B1A;background:#FFFFFF;border:1px solid #A89F9A;border-radius:4px}
+.fld::placeholder{color:#8A817D}
+.fld:focus{outline:none;border-color:#3D3532;box-shadow:0 0 0 3px #E2B9B1}
+.eye{position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;background:transparent;border-radius:4px;color:#3D3532;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.eye:hover{background:#F2F0EE}
+.eye:focus-visible{outline:2px solid #3D3532}
 .go{display:block;width:100%;height:50px;border:0;border-radius:4px;background:#832A22;color:#F6E9E4;font:inherit;font-size:17px;font-weight:600;cursor:pointer}
 .go:hover{background:#6E231D}
-.go:focus-visible{outline:3px solid #BFE6F2;outline-offset:2px}
-.nm{position:relative;display:inline-block}.nsub{display:none;position:absolute;left:-16px;top:100%;z-index:50;margin:0;padding:14px 0 0;list-style:none;min-width:210px}.nsub li{background:#6E231D}.nsub li:first-child{border-top:2px solid #E2B9B1}.nsub a{display:block;padding:11px 18px;white-space:nowrap;font-size:15px}.nsub a small{display:block;font-size:12px;color:#E2B9B1}.nsub a:hover,.nsub a:focus-visible{background:#832A22}.nm:hover .nsub,.nm:focus-within .nsub{display:block}
-.nbtn{font:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}.nm.open .nsub{display:block}
-.acct{display:inline-flex;align-items:center;margin-left:6px;color:#F6E9E4;line-height:0;border-radius:50%}.acct:hover{color:#FFFFFF}.acct svg{display:block}@media(max-width:760px){header>div{position:relative}.acct{position:absolute;top:18px;right:32px;margin:0}}
+.go:focus-visible{outline:3px solid #E2B9B1;outline-offset:2px}
 </style>
 <link rel="stylesheet" href="/ui-assets/descartes.css?v=4">
   <script defer src="/ui-assets/google-analytics.js"></script>
@@ -34,7 +25,7 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 <link rel="stylesheet" href="/ui-assets/print.css?v=1" media="print">
 </head>
 <body>
-<div style="font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; color: #1C2433; font-size: 17px; line-height: 1.6">
+<div style="font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; color: #1F1B1A; font-size: 17px; line-height: 1.6">
 
 <header style="background: #832A22; border-bottom: 1px solid #6E231D">
 <div style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
@@ -62,14 +53,14 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 </div>
 
 <div style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #CFDDD6; border-left: 0; padding: 48px 44px; border-radius: 0 4px 4px 0">
-<p style="margin: 0 0 32px; font-size: 22px; font-weight: 600; color: #3C4E6A">Sign in to continue</p>
+<p style="margin: 0 0 32px; font-size: 22px; font-weight: 600; color: #3D3532">Sign in to continue</p>
 <form id="lms-form" style="display: flex; flex-direction: column; gap: 22px; max-width: 420px">
 <div>
-<label for="lms-user" style="display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; color: #1C2433">Username</label>
+<label for="lms-user" style="display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; color: #1F1B1A">Username</label>
 <input id="lms-user" class="fld" type="text" name="username" autocomplete="username" placeholder="username">
 </div>
 <div>
-<label for="lms-pass" style="display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; color: #1C2433">Password</label>
+<label for="lms-pass" style="display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; color: #1F1B1A">Password</label>
 <div style="position: relative">
 <input id="lms-pass" class="fld" type="password" name="password" autocomplete="current-password" placeholder="••••••••" style="padding-right: 52px">
 <button class="eye" type="button" id="pw-toggle" aria-label="Show password" aria-pressed="false">
@@ -81,15 +72,15 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 <button class="go" type="submit">Sign in</button>
 </form>
 <form id="lms-signup" hidden style="display: flex; flex-direction: column; gap: 18px; max-width: 420px">
-<p style="margin: 0 0 14px; font-size: 22px; font-weight: 600; color: #3C4E6A">Create an account</p>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px"><div><label for="su-firstname" style="display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; color: #1C2433">First name</label><input id="su-firstname" class="fld" type="text" name="firstname" required autocomplete="given-name"></div><div><label for="su-lastname" style="display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; color: #1C2433">Last name</label><input id="su-lastname" class="fld" type="text" name="lastname" required autocomplete="family-name"></div></div>
-<div><label for="su-email" style="display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; color: #1C2433">Email</label><input id="su-email" class="fld" type="email" name="email" required autocomplete="email"></div>
-<div><label for="su-username" style="display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; color: #1C2433">Username</label><input id="su-username" class="fld" type="text" name="username" required autocomplete="username"></div>
-<div><label for="su-password" style="display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; color: #1C2433">Password</label><input id="su-password" class="fld" type="password" name="password" required autocomplete="new-password"></div>
+<p style="margin: 0 0 14px; font-size: 22px; font-weight: 600; color: #3D3532">Create an account</p>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px"><div><label for="su-firstname" style="display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; color: #1F1B1A">First name</label><input id="su-firstname" class="fld" type="text" name="firstname" required autocomplete="given-name"></div><div><label for="su-lastname" style="display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; color: #1F1B1A">Last name</label><input id="su-lastname" class="fld" type="text" name="lastname" required autocomplete="family-name"></div></div>
+<div><label for="su-email" style="display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; color: #1F1B1A">Email</label><input id="su-email" class="fld" type="email" name="email" required autocomplete="email"></div>
+<div><label for="su-username" style="display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; color: #1F1B1A">Username</label><input id="su-username" class="fld" type="text" name="username" required autocomplete="username"></div>
+<div><label for="su-password" style="display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; color: #1F1B1A">Password</label><input id="su-password" class="fld" type="password" name="password" required autocomplete="new-password"></div>
 <p id="su-msg" role="alert" hidden style="margin: -6px 0 0; font-size: 15px"></p>
 <button class="go" type="submit">Create account</button>
 </form>
-<p style="margin: 28px 0 0; padding-top: 20px; border-top: 1px solid #CFDDD6; font-size: 16px; color: #4A5872"><span id="lms-switch">Don't have an account? <a href="#signup" id="to-signup" style="font-weight: 600">Sign up</a></span></p>
+<p style="margin: 28px 0 0; padding-top: 20px; border-top: 1px solid #CFDDD6; font-size: 16px; color: #5C5450"><span id="lms-switch">Don't have an account? <a href="#signup" id="to-signup" style="font-weight: 600">Sign up</a></span></p>
 </div>
 
 </div>
@@ -186,6 +177,6 @@ document.getElementById('lms-form').addEventListener('submit', function (e) {
 })();
 </script>
 <script defer src="/ui-assets/descartes.js?v=4"></script>
-<script defer src="/ui-assets/extras.js?v=3"></script>
+<script defer src="/ui-assets/extras.js?v=4"></script>
 </body>
 </html>

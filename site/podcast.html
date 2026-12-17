@@ -4,29 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Descartes Thinks | Cartesian Robotics #25153</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&amp;display=swap">
+<link rel="preload" href="/ui-assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ui-assets/fonts.css?v=1">
+<link rel="stylesheet" href="/ui-assets/site.css?v=1">
 <style>
-body{margin:0;background:#F7F9F7}
-a{color:#3C4E6A}a:hover{color:#832A22}
-.paper{background-color:#F7F9F7;background-image:linear-gradient(#CFDDD6 1px,transparent 1px),linear-gradient(90deg,#CFDDD6 1px,transparent 1px),linear-gradient(#E4ECE8 1px,transparent 1px),linear-gradient(90deg,#E4ECE8 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
-.plain{background-color:#F7F9F7}
-.navlink{color:#F6E9E4;text-decoration:none}.navlink:hover{color:#FFFFFF;text-decoration:underline}
-.crumb a{color:#E2B9B1}.crumb a:hover{color:#FFFFFF}
-.foot a{color:#F6E9E4;text-decoration:none}.foot a:hover{color:#FFFFFF;text-decoration:underline}
-a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 .play{width:64px;height:64px;flex:0 0 auto;border:0;border-radius:50%;background:#832A22;color:#F6E9E4;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .play:hover{background:#6E231D}
-.play:focus-visible{outline:3px solid #3C4E6A;outline-offset:3px}
-.ctl{min-width:44px;height:44px;padding:0 10px;border:1px solid #8C9AAE;border-radius:4px;background:#FFFFFF;color:#3C4E6A;font:inherit;font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;font-variant-numeric:tabular-nums}
-.ctl:hover{border-color:#3C4E6A;color:#1C2433}
-.ctl:focus-visible{outline:3px solid #3C4E6A;outline-offset:2px}
+.play:focus-visible{outline:3px solid #3D3532;outline-offset:3px}
+.ctl{min-width:44px;height:44px;padding:0 10px;border:1px solid #A89F9A;border-radius:4px;background:#FFFFFF;color:#3D3532;font:inherit;font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;font-variant-numeric:tabular-nums}
+.ctl:hover{border-color:#3D3532;color:#1F1B1A}
+.ctl:focus-visible{outline:3px solid #3D3532;outline-offset:2px}
 .seek{width:100%;margin:0;accent-color:#832A22;height:24px;cursor:pointer}
-.vol{width:120px;margin:0;accent-color:#3C4E6A;cursor:pointer}
-.nm{position:relative;display:inline-block}.nsub{display:none;position:absolute;left:-16px;top:100%;z-index:50;margin:0;padding:14px 0 0;list-style:none;min-width:210px}.nsub li{background:#6E231D}.nsub li:first-child{border-top:2px solid #E2B9B1}.nsub a{display:block;padding:11px 18px;white-space:nowrap;font-size:15px}.nsub a small{display:block;font-size:12px;color:#E2B9B1}.nsub a:hover,.nsub a:focus-visible{background:#832A22}.nm:hover .nsub,.nm:focus-within .nsub{display:block}
-.nbtn{font:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}.nm.open .nsub{display:block}
-.acct{display:inline-flex;align-items:center;margin-left:6px;color:#F6E9E4;line-height:0;border-radius:50%}.acct:hover{color:#FFFFFF}.acct svg{display:block}@media(max-width:760px){header>div{position:relative}.acct{position:absolute;top:18px;right:32px;margin:0}}
+.vol{width:120px;margin:0;accent-color:#3D3532;cursor:pointer}
 .stage{position:relative;aspect-ratio:16/9;background:#1B2230;border-radius:4px;overflow:hidden}
 .stage video{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#1B2230}
 .stage.on video{display:block}.stage.on .cover{display:none}
@@ -34,13 +23,13 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 .cover img{position:absolute;right:6%;bottom:0;height:96%;width:auto}
 .cover .go{position:absolute;left:44%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:#832A22;display:flex;align-items:center;justify-content:center;transition:background .15s}
 .cover:hover .go{background:#6E231D}
-.cover:focus-visible{outline:3px solid #BFE6F2;outline-offset:-3px}
+.cover:focus-visible{outline:3px solid #E2B9B1;outline-offset:-3px}
 .cover .cap{position:absolute;left:16px;bottom:14px;max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:700}
-.ep{display:flex;align-items:center;gap:16px;padding:14px 18px;border-left:3px solid #3C4E6A;background:#EEF2EF;border-radius:2px;text-decoration:none;color:#1C2433}
+.ep{display:flex;align-items:center;gap:16px;padding:14px 18px;border-left:3px solid #3D3532;background:#EEF2EF;border-radius:2px;text-decoration:none;color:#1F1B1A}
 .ep.on{background:#fff;border-left-color:#832A22;box-shadow:0 1px 3px rgba(28,36,51,.12)}
-.ep.soon{border:1px dashed #8C9AAE;border-left:3px solid #3C4E6A;background:transparent;color:#4A5872}
-.ep b{font-size:32px;line-height:1;font-weight:800;font-stretch:70%;color:#8C9AAE}.ep.on b{color:#832A22}
-.ep strong{display:block;font-size:15px;line-height:1.3}.ep small{font-size:12px;color:#4A5872}
+.ep.soon{border:1px dashed #A89F9A;border-left:3px solid #3D3532;background:transparent;color:#5C5450}
+.ep b{font-size:32px;line-height:1;font-weight:800;font-stretch:70%;color:#A89F9A}.ep.on b{color:#832A22}
+.ep strong{display:block;font-size:15px;line-height:1.3}.ep small{font-size:12px;color:#5C5450}
 </style>
 <link rel="stylesheet" href="/ui-assets/descartes.css?v=4">
   <script defer src="/ui-assets/google-analytics.js"></script>
@@ -48,7 +37,7 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 <link rel="stylesheet" href="/ui-assets/print.css?v=1" media="print">
 </head>
 <body>
-<div style="font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; color: #1C2433; font-size: 17px; line-height: 1.6">
+<div style="font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; color: #1F1B1A; font-size: 17px; line-height: 1.6">
 
 <header style="background: #832A22; border-bottom: 1px solid #6E231D">
 <div style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
@@ -89,8 +78,8 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 <button type="button" class="cover" id="cover" aria-label="Play video: Why hornets matter"><img src="/ui-assets/descartes-cutout.webp" alt="" width="820" height="934"><span class="go"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="#F6E9E4"><path d="M8 5v14l11-7z"></path></svg></span><span class="cap" id="ecap">Why hornets matter 1:16</span></button>
 <video id="viewer" controls playsinline preload="none" src="https://team25153.com/media/biobuzz-podcast-2-en-wide.mp4?v=2" aria-label="Video: Why hornets matter"></video>
 </div>
-<h3 id="et" style="margin: 28px 0 4px; font-size: clamp(30px, 3.2vw, 44px); line-height: 1; font-weight: 800; font-stretch: 72%; color: #1C2433">Why hornets matter</h3>
-<p id="em" style="margin: 0 0 16px; font-size: 15px; color: #4A5872">English · 1:16</p>
+<h3 id="et" style="margin: 28px 0 4px; font-size: clamp(30px, 3.2vw, 44px); line-height: 1; font-weight: 800; font-stretch: 72%; color: #1F1B1A">Why hornets matter</h3>
+<p id="em" style="margin: 0 0 16px; font-size: 15px; color: #5C5450">English · 1:16</p>
 <p id="ed" style="margin: 0 0 24px; max-width: 36em">Hornets look frightening, but they keep insect populations in check and protect the plants pollinators depend on.</p>
 <a id="edl" href="https://team25153.com/media/biobuzz-podcast-2-en-wide.mp4?v=2" download style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; padding: 10px 16px; border: 1px solid #832A22; border-radius: 4px; text-decoration: none; color: #832A22; background: #fff"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>Download the video</a>
 </article>
@@ -103,7 +92,7 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 <li><a class="ep" href="#stage" data-src="https://team25153.com/media/biobuzz-ep4-the-hidden-exchange-en-wide.mp4?v=1" data-title="The Hidden Exchange: a partnership inside the colony" data-meta="English · 1:26" data-desc="Adults feed larvae, and larvae feed adults back. Trophallaxis shows how a colony works as one system." data-cap="The Hidden Exchange 1:26"><b>03</b><span><strong>The Hidden Exchange</strong><small>English · 1:26</small></span></a></li>
 <li><a class="ep" href="#stage" data-src="https://team25153.com/media/biobuzz-ep5-no-species-stands-alone-en-wide.mp4?v=1" data-title="No Species Stands Alone: the hornet's place in the food web" data-meta="English · 1:27" data-desc="Hornets hunt, and they are hunted. Why protecting biodiversity means protecting how species interact." data-cap="No Species Stands Alone 1:27"><b>04</b><span><strong>No Species Stands Alone</strong><small>English · 1:27</small></span></a></li>
 </ol>
-<p style="margin: 28px 0 0; padding-top: 20px; border-top: 1px solid #CFDDD6; font-size: 15px; color: #4A5872">Want Descartes to think about a topic? <a href="/contact" style="font-weight: 700">Tell us</a></p>
+<p style="margin: 28px 0 0; padding-top: 20px; border-top: 1px solid #CFDDD6; font-size: 15px; color: #5C5450">Want Descartes to think about a topic? <a href="/contact" style="font-weight: 700">Tell us</a></p>
 </aside>
 
 </section>
@@ -143,6 +132,6 @@ a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 <script>document.getElementById('cover').onclick=function(){var s=document.getElementById('stage'),v=document.getElementById('viewer');s.classList.add('on');v.play();v.focus();s.scrollIntoView({block:'nearest',behavior:'smooth'})}</script>
 <script>document.querySelectorAll('[data-src]').forEach(function(a){a.onclick=function(e){e.preventDefault();var v=document.getElementById('viewer'),d=function(i){return document.getElementById(i)};d('stage').classList.add('on');v.src=a.dataset.src;v.setAttribute('aria-label','Video: '+a.dataset.title);d('et').textContent=a.dataset.title;d('em').textContent=a.dataset.meta;d('ed').textContent=a.dataset.desc;d('edl').href=a.dataset.src;d('ecap').textContent=a.dataset.cap;document.querySelectorAll('.ep[data-src]').forEach(function(x){x.classList.remove('on');x.removeAttribute('aria-current')});a.classList.add('on');a.setAttribute('aria-current','true');v.play();d('stage').scrollIntoView({block:'nearest',behavior:'smooth'})}})</script>
 <script defer src="/ui-assets/descartes.js?v=4"></script>
-<script defer src="/ui-assets/extras.js?v=3"></script>
+<script defer src="/ui-assets/extras.js?v=4"></script>
 </body>
 </html>

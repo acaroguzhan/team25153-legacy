@@ -4,51 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cartesian Robotics #25153 — Software</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&amp;display=swap">
+<link rel="preload" href="/ui-assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ui-assets/fonts.css?v=1">
+<link rel="stylesheet" href="/ui-assets/site.css?v=1">
 <style>
-body{margin:0;background:#F7F9F7}
-a{color:#3C4E6A}a:hover{color:#832A22}
-.paper{background-color:#F7F9F7;background-image:linear-gradient(#CFDDD6 1px,transparent 1px),linear-gradient(90deg,#CFDDD6 1px,transparent 1px),linear-gradient(#E4ECE8 1px,transparent 1px),linear-gradient(90deg,#E4ECE8 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
-.plain{background-color:#F7F9F7}
-.navlink{color:#F6E9E4;text-decoration:none}.navlink:hover{color:#FFFFFF;text-decoration:underline}
-.crumb a{color:#E2B9B1}.crumb a:hover{color:#FFFFFF}
-.foot a{color:#F6E9E4;text-decoration:none}.foot a:hover{color:#FFFFFF;text-decoration:underline}
-a:focus-visible{outline:2px solid #BFE6F2;outline-offset:3px}
 .dir{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:0 48px;background:#F7F9F7}
-.lk{display:block;padding:18px 0 20px;border-top:1px solid #B9C4D0;text-decoration:none;color:#1C2433}
+.lk{display:block;padding:18px 0 20px;border-top:1px solid #D3CBC6;text-decoration:none;color:#1F1B1A}
 .lk:hover{background:#FFFFFF}
 .lk:hover .lt{color:#832A22;text-decoration:underline}
-.lk:focus-visible{outline:3px solid #3C4E6A;outline-offset:2px}
-.lt{margin:0 0 4px;font-size:19px;line-height:1.25;font-weight:700;color:#1C2433}
-.ld{margin:0 0 6px;font-size:15px;line-height:1.5;color:#4A5872}
+.lk:focus-visible{outline:3px solid #3D3532;outline-offset:2px}
+.lt{margin:0 0 4px;font-size:19px;line-height:1.25;font-weight:700;color:#1F1B1A}
+.ld{margin:0 0 6px;font-size:15px;line-height:1.5;color:#5C5450}
 .lu{margin:0;font-size:13px;color:#832A22}
 .grp{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:48px 56px}
-.gh{margin:0 0 6px;font-size:22px;line-height:1.1;font-weight:800;font-stretch:75%;color:#3C4E6A}
+.gh{margin:0 0 6px;font-size:22px;line-height:1.1;font-weight:800;font-stretch:75%;color:#3D3532}
 .gl{list-style:none;margin:0;padding:0;background:#F7F9F7;border-bottom:1px solid #CFDDD6}
-.gi{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-top:1px solid #CFDDD6;text-decoration:none;color:#1C2433;font-size:16px}
+.gi{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-top:1px solid #CFDDD6;text-decoration:none;color:#1F1B1A;font-size:16px}
 .gi:hover .gt{color:#832A22;text-decoration:underline}
-.gi:focus-visible{outline:3px solid #3C4E6A;outline-offset:2px}
+.gi:focus-visible{outline:3px solid #3D3532;outline-offset:2px}
 .gt{font-weight:600}
-.gd{flex:0 0 auto;font-size:13px;color:#4A5872}
+.gd{flex:0 0 auto;font-size:13px;color:#5C5450}
 .back{display:inline-block;margin-bottom:40px;font-size:15px;font-weight:600}
-code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:0.9em;background:#E9EEF3;color:#1C2433;padding:1px 5px;border-radius:3px}
-pre{margin:0 0 20px;padding:18px 20px;background:#1C2433;color:#E9EEF5;border-radius:4px;overflow-x:auto;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:14px;line-height:1.55}
+code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:0.9em;background:#F3ECEA;color:#1F1B1A;padding:1px 5px;border-radius:3px}
+pre{margin:0 0 20px;padding:18px 20px;background:#1F1B1A;color:#F3ECEA;border-radius:4px;overflow-x:auto;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:14px;line-height:1.55}
 pre code{background:none;color:inherit;padding:0;font-size:inherit}
-.mod{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 14px;border:0;border-left:3px solid transparent;background:transparent;color:#3C4E6A;font:inherit;font-size:16px;font-weight:600;text-align:left;cursor:pointer}
-.mod:hover{background:#FFFFFF;color:#1C2433}
+.mod{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 14px;border:0;border-left:3px solid transparent;background:transparent;color:#3D3532;font:inherit;font-size:16px;font-weight:600;text-align:left;cursor:pointer}
+.mod:hover{background:#FFFFFF;color:#1F1B1A}
 .mod[aria-pressed="true"]{border-left-color:#832A22;background:#FFFFFF;color:#832A22}
-.mod:focus-visible{outline:3px solid #3C4E6A;outline-offset:-3px}
-.mn{font-size:14px;color:#4A5872;font-variant-numeric:tabular-nums;width:22px}
-.art h3{margin:32px 0 10px;font-size:26px;line-height:1.1;font-weight:800;font-stretch:75%;color:#3C4E6A}
+.mod:focus-visible{outline:3px solid #3D3532;outline-offset:-3px}
+.mn{font-size:14px;color:#5C5450;font-variant-numeric:tabular-nums;width:22px}
+.art h3{margin:32px 0 10px;font-size:26px;line-height:1.1;font-weight:800;font-stretch:75%;color:#3D3532}
 .art p{margin:0 0 16px;max-width:40em}
 .art dl{margin:0 0 16px}
 .art dt{font-weight:700;margin-top:12px}
 .art dd{margin:2px 0 0;max-width:40em}
-.nm{position:relative;display:inline-block}.nsub{display:none;position:absolute;left:-16px;top:100%;z-index:50;margin:0;padding:14px 0 0;list-style:none;min-width:210px}.nsub li{background:#6E231D}.nsub li:first-child{border-top:2px solid #E2B9B1}.nsub a{display:block;padding:11px 18px;white-space:nowrap;font-size:15px}.nsub a small{display:block;font-size:12px;color:#E2B9B1}.nsub a:hover,.nsub a:focus-visible{background:#832A22}.nm:hover .nsub,.nm:focus-within .nsub{display:block}
-.nbtn{font:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}.nm.open .nsub{display:block}
-.acct{display:inline-flex;align-items:center;margin-left:6px;color:#F6E9E4;line-height:0;border-radius:50%}.acct:hover{color:#FFFFFF}.acct svg{display:block}@media(max-width:760px){header>div{position:relative}.acct{position:absolute;top:18px;right:32px;margin:0}}
 </style>
 <link rel="stylesheet" href="/ui-assets/descartes.css?v=4">
   <script defer src="/ui-assets/google-analytics.js"></script>
@@ -56,7 +45,7 @@ pre code{background:none;color:inherit;padding:0;font-size:inherit}
 <link rel="stylesheet" href="/ui-assets/print.css?v=1" media="print">
 </head>
 <body>
-<div style="font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; color: #1C2433; font-size: 17px; line-height: 1.6">
+<div style="font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; color: #1F1B1A; font-size: 17px; line-height: 1.6">
 
 <header style="background: #832A22; border-bottom: 1px solid #6E231D">
 <div style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
@@ -90,7 +79,7 @@ pre code{background:none;color:inherit;padding:0;font-size:inherit}
 <section style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 120px">
 <a class="back" href="/resources">← Back to Resources</a>
 <div style="display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-start; margin-bottom: 88px">
-<aside style="flex: 0 1 300px; min-width: 0; background: #F7F9F7; border-top: 2px solid #3C4E6A; padding-top: 14px">
+<aside style="flex: 0 1 300px; min-width: 0; background: #F7F9F7; border-top: 2px solid #3D3532; padding-top: 14px">
 <p style="margin: 0 0 8px; font-size: 15px; font-weight: 600; color: #832A22">Course modules</p>
 <ul style="list-style: none; margin: 0 0 20px; padding: 0">
 <li><button class="mod" type="button" data-mod="0" aria-pressed="true"><span class="mn">01</span>The FTC Stack &amp; Setup</button></li>
@@ -99,13 +88,13 @@ pre code{background:none;color:inherit;padding:0;font-size:inherit}
 <li><button class="mod" type="button" data-mod="3" aria-pressed="false"><span class="mn">04</span>Advanced Mechanisms &amp; PID</button></li>
 <li><button class="mod" type="button" data-mod="4" aria-pressed="false"><span class="mn">05</span>Vision &amp; Autonomous</button></li>
 </ul>
-<p style="margin: 0 0 10px; padding-top: 14px; border-top: 1px solid #CFDDD6; font-size: 14px; line-height: 1.5; color: #4A5872">This curriculum reflects Cartesian Robotics's internal training standards for Java programming and FTC hardware control.</p>
+<p style="margin: 0 0 10px; padding-top: 14px; border-top: 1px solid #CFDDD6; font-size: 14px; line-height: 1.5; color: #5C5450">This curriculum reflects Cartesian Robotics's internal training standards for Java programming and FTC hardware control.</p>
 <a href="https://github.com/FIRST-Tech-Challenge/FtcRobotController" style="font-size: 15px; font-weight: 600">Official SDK Repository</a>
 </aside>
 <article style="flex: 1 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #CFDDD6; border-radius: 4px; padding: 36px 40px">
 <div class="art" data-panel="0">
 <p style="margin: 0 0 6px; font-size: 15px; color: #832A22">Module 01</p>
-<h2 style="margin: 0 0 18px; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; font-weight: 800; font-stretch: 70%; color: #1C2433">The FTC Stack &amp; Setup</h2>
+<h2 style="margin: 0 0 18px; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; font-weight: 800; font-stretch: 70%; color: #1F1B1A">The FTC Stack &amp; Setup</h2>
 <p>Welcome to the Cartesian Robotics Software Engineering Course. This guide moves beyond the basic installation of Android Studio and dives into the architecture of modern FTC programming.</p>
 <h3>The Android Studio Environment</h3>
 <p>While OnBot Java and Blocks exist, competitive teams standardize on Android Studio. It provides Git integration, powerful autocomplete, and the ability to pull in external dependencies like FTCLib and RoadRunner via Gradle.</p>
@@ -119,7 +108,7 @@ pre code{background:none;color:inherit;padding:0;font-size:inherit}
 </div>
 <div class="art" data-panel="1" hidden>
 <p style="margin: 0 0 6px; font-size: 15px; color: #832A22">Module 02</p>
-<h2 style="margin: 0 0 18px; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; font-weight: 800; font-stretch: 70%; color: #1C2433">Hardware Mapping &amp; Control</h2>
+<h2 style="margin: 0 0 18px; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; font-weight: 800; font-stretch: 70%; color: #1F1B1A">Hardware Mapping &amp; Control</h2>
 <p>Before the code can move a motor, it must find it in the robot's configuration file. This is done via the <code>HardwareMap</code>.</p>
 <h3>Initializing Hardware</h3>
 <p>In a <code>LinearOpMode</code>, the first thing you do inside <code>runOpMode()</code> is declare your hardware variables and map them to the names configured on the Driver Station app.</p>
@@ -169,7 +158,7 @@ rightDrive.setPower(rightPower);</code></pre>
 </div>
 <div class="art" data-panel="2" hidden>
 <p style="margin: 0 0 6px; font-size: 15px; color: #832A22">Module 03</p>
-<h2 style="margin: 0 0 18px; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; font-weight: 800; font-stretch: 70%; color: #1C2433">Drivetrain &amp; Kinematics</h2>
+<h2 style="margin: 0 0 18px; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; font-weight: 800; font-stretch: 70%; color: #1F1B1A">Drivetrain &amp; Kinematics</h2>
 <p>Mecanum wheels allow a robot to move in any direction (holonomic drive) without changing its orientation. This requires specific vector math.</p>
 <h3>Robot-Centric Mecanum Math</h3>
 <p>To drive a mecanum base, we calculate the power for each of the 4 wheels based on three inputs: Forward (Y), Strafe (X), and Turn (RX). The denominator ensures that if the combined power exceeds 1.0, all motors are scaled down proportionally.</p>
@@ -209,7 +198,7 @@ double frontLeftPower = (rotY + rotX + rx) / denominator;
 </div>
 <div class="art" data-panel="3" hidden>
 <p style="margin: 0 0 6px; font-size: 15px; color: #832A22">Module 04</p>
-<h2 style="margin: 0 0 18px; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; font-weight: 800; font-stretch: 70%; color: #1C2433">Advanced Mechanisms &amp; PID</h2>
+<h2 style="margin: 0 0 18px; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; font-weight: 800; font-stretch: 70%; color: #1F1B1A">Advanced Mechanisms &amp; PID</h2>
 <p>When controlling arms, elevators, or linear slides, simple <code>setPower()</code> is not enough. Gravity will pull the arm down, and the arm will slam into its limits if not slowed down gracefully. We solve this with PIDF Control.</p>
 <h3>The PIDF Concept</h3>
 <dl><dt>Proportional (P)</dt><dd>The core driver. The further you are from the target, the more power is applied.</dd><dt>Integral (I)</dt><dd>Adds power over time if the arm is stuck just below the target (overcoming steady-state error).</dd><dt>Derivative (D)</dt><dd>The "brakes". It looks at how fast you are approaching the target and slows the motor down to prevent overshoot.</dd><dt>Feedforward (F)</dt><dd>A constant power added to counteract gravity. For an elevator, it's a constant. For a rotating arm, it involves cosine math.</dd></dl>
@@ -238,7 +227,7 @@ armMotor.setPower(power);</code></pre>
 </div>
 <div class="art" data-panel="4" hidden>
 <p style="margin: 0 0 6px; font-size: 15px; color: #832A22">Module 05</p>
-<h2 style="margin: 0 0 18px; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; font-weight: 800; font-stretch: 70%; color: #1C2433">Vision &amp; Autonomous</h2>
+<h2 style="margin: 0 0 18px; font-size: clamp(36px, 4vw, 56px); line-height: 0.95; font-weight: 800; font-stretch: 70%; color: #1F1B1A">Vision &amp; Autonomous</h2>
 <p>Autonomous periods rely heavily on computer vision to read randomized game elements and AprilTags to determine the robot's absolute position on the field.</p>
 <h3>The VisionPortal</h3>
 <p>Introduced recently, the VisionPortal handles camera streams and allows you to attach multiple processors (like AprilTagProcessor and custom OpenCV pipelines) simultaneously.</p>
@@ -398,6 +387,6 @@ document.querySelectorAll('[data-mod]').forEach(function (b) {
 });
 </script>
 <script defer src="/ui-assets/descartes.js?v=4"></script>
-<script defer src="/ui-assets/extras.js?v=3"></script>
+<script defer src="/ui-assets/extras.js?v=4"></script>
 </body>
 </html>

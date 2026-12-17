@@ -4,18 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DIVE – INTO THE DEEP Portfolyosu | Cartesian Robotics #25153</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&amp;display=swap">
+<link rel="preload" href="/ui-assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ui-assets/fonts.css?v=1">
 <style>
 body{margin:0;background:#14171C}
-a{color:#E9EEF5}
-.vw{height:100vh;min-height:620px;display:flex;flex-direction:column;background-color:#14171C;background-image:linear-gradient(#232933 1px,transparent 1px),linear-gradient(90deg,#232933 1px,transparent 1px),linear-gradient(#1A1E25 1px,transparent 1px),linear-gradient(90deg,#1A1E25 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px;color:#E9EEF5;overflow:hidden}
+a{color:#F3ECEA}
+.vw{height:100vh;min-height:620px;display:flex;flex-direction:column;background-color:#14171C;background-image:linear-gradient(#232933 1px,transparent 1px),linear-gradient(90deg,#232933 1px,transparent 1px),linear-gradient(#1A1E25 1px,transparent 1px),linear-gradient(90deg,#1A1E25 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px;color:#F3ECEA;overflow:hidden}
 .pg{background-image:url(/ui-assets/sprite-dive.jpg);background-size:100% 1600%;background-repeat:no-repeat;background-color:#FFFFFF}
 .stagewrap{flex:1 1 auto;position:relative;min-height:0}
 .stage{position:absolute;inset:0;overflow:auto;display:flex;padding:20px 96px;box-sizing:border-box}
 .book{position:relative;display:flex;flex:0 0 auto;margin:auto;aspect-ratio:1520 / 1075;perspective:2800px}
-.zl{min-width:3.6em;text-align:center;font-size:14px;font-weight:600;color:#E9EEF5;font-variant-numeric:tabular-nums}
+.zl{min-width:3.6em;text-align:center;font-size:14px;font-weight:600;color:#F3ECEA;font-variant-numeric:tabular-nums}
 .printonly{display:none}
 @media print{
 @page{margin:0}
@@ -32,25 +31,25 @@ body{background:#FFFFFF}
 .leaf.idle{transition:none}
 .back{transform:rotateY(180deg)}
 .hit{position:absolute;top:0;bottom:0;width:50%;border:0;background:transparent;cursor:pointer;z-index:4;padding:0}
-.hit:focus-visible{outline:3px solid #BFE6F2;outline-offset:3px}
+.hit:focus-visible{outline:3px solid #E2B9B1;outline-offset:3px}
 .hit[aria-disabled="true"]{cursor:default}
 .hl{left:0}.hr{right:0}
-.arw{position:absolute;top:50%;margin-top:-26px;width:52px;height:52px;border-radius:50%;border:1px solid #3A4250;background:#1C2028;color:#E9EEF5;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5}
+.arw{position:absolute;top:50%;margin-top:-26px;width:52px;height:52px;border-radius:50%;border:1px solid #4A413E;background:#1C2028;color:#F3ECEA;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5}
 .arw:hover{background:#832A22;border-color:#832A22}
-.arw[aria-disabled="true"]{opacity:0.25;cursor:default;background:#1C2028;border-color:#3A4250}
-.arw:focus-visible{outline:3px solid #BFE6F2;outline-offset:3px}
+.arw[aria-disabled="true"]{opacity:0.25;cursor:default;background:#1C2028;border-color:#4A413E}
+.arw:focus-visible{outline:3px solid #E2B9B1;outline-offset:3px}
 .al{left:24px}.ar{right:24px}
-.tb{min-height:44px;padding:0 12px;border:0;border-radius:4px;background:transparent;color:#C9D1DD;font:inherit;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px;cursor:pointer;text-decoration:none}
+.tb{min-height:44px;padding:0 12px;border:0;border-radius:4px;background:transparent;color:#DDD5D1;font:inherit;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px;cursor:pointer;text-decoration:none}
 .tb:hover{background:#262C36;color:#FFFFFF}
 .tb[aria-pressed="true"]{background:#262C36;color:#FFFFFF}
-.tb:focus-visible{outline:3px solid #BFE6F2;outline-offset:2px}
+.tb:focus-visible{outline:3px solid #E2B9B1;outline-offset:2px}
 .tb[aria-disabled="true"]{opacity:0.3;cursor:default;background:transparent}
 .strip[hidden]{display:none}
 .strip{display:flex;gap:10px;overflow-x:auto;padding:14px 24px;background:#1A1E25;border-top:1px solid #2A303A}
 .th{flex:0 0 auto;height:96px;aspect-ratio:760 / 1075;border:2px solid transparent;border-radius:2px;padding:0;cursor:pointer;opacity:0.75}
 .th:hover{opacity:1}
 .th[aria-current="true"]{border-color:#C2483C;opacity:1}
-.th:focus-visible{outline:3px solid #BFE6F2;outline-offset:2px}
+.th:focus-visible{outline:3px solid #E2B9B1;outline-offset:2px}
 </style> <script defer src="/ui-assets/google-analytics.js"></script>
 <meta name="description" content="Hilda için hazırladığımız FTC INTO THE DEEP 2024–25 mühendislik portfolyosu DIVE: su altı alım kolu, karton prototipten karbon fibere yinelemeli geliştirme.">
 <meta property="og:type" content="website">
@@ -69,10 +68,10 @@ body{background:#FFFFFF}
 <header style="flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 16px 10px 24px; background: #14171C; border-bottom: 1px solid #2A303A">
 <div style="display: flex; align-items: center; gap: 16px; min-width: 0">
 <a href="/tr" aria-label="Cartesian Robotics ana sayfa" style="display: block; line-height: 0"><img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height: 26px; width: auto" width="640" height="182"></a>
-<span aria-hidden="true" style="width: 1px; height: 24px; background: #3A4250"></span>
+<span aria-hidden="true" style="width: 1px; height: 24px; background: #4A413E"></span>
 <div style="min-width: 0">
 <h1 style="margin: 0; font-size: 22px; line-height: 1.05; font-weight: 800; font-stretch: 72%; color: #FFFFFF; white-space: nowrap">DIVE – Into The Deep</h1>
-<p style="margin: 0; font-size: 13px; color: #9AA4B3; white-space: nowrap">2024–25 FTC Into The Deep</p>
+<p style="margin: 0; font-size: 13px; color: #B3AAA5; white-space: nowrap">2024–25 FTC Into The Deep</p>
 </div>
 </div>
 <div style="display: flex; align-items: center; gap: 4px">
@@ -122,14 +121,14 @@ body{background:#FFFFFF}
 <div style="display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 16px">
 <button class="tb" type="button" data-act="first" aria-disabled="true" aria-label="İlk sayfa"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5v14"></path><path d="M17 5l-7 7 7 7"></path></svg></button>
 <button class="tb" type="button" data-act="prev" aria-disabled="true" aria-label="Önceki sayfalar"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button>
-<p aria-live="polite" style="margin: 0 8px; min-width: 10em; text-align: center; font-size: 14px; font-weight: 600; color: #E9EEF5; font-variant-numeric: tabular-nums"><span data-label>Kapak</span></p>
+<p aria-live="polite" style="margin: 0 8px; min-width: 10em; text-align: center; font-size: 14px; font-weight: 600; color: #F3ECEA; font-variant-numeric: tabular-nums"><span data-label>Kapak</span></p>
 <button class="tb" type="button" data-act="next" aria-disabled="false" aria-label="Sonraki sayfalar"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
 <button class="tb" type="button" data-act="last" aria-disabled="false" aria-label="Son sayfa"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5v14"></path><path d="M7 5l7 7-7 7"></path></svg></button>
-<span aria-hidden="true" style="width: 1px; height: 22px; margin: 0 6px; background: #3A4250"></span>
+<span aria-hidden="true" style="width: 1px; height: 22px; margin: 0 6px; background: #4A413E"></span>
 <button class="tb" type="button" data-act="zoomOut" aria-disabled="true" aria-label="Uzaklaştır"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M8 11h6M16 16l4 4"></path></svg></button>
 <button class="tb zl" type="button" data-act="zoomReset" aria-label="Yakınlaştırmayı sıfırla, şu an %100">100%</button>
 <button class="tb" type="button" data-act="zoomIn" aria-disabled="false" aria-label="Yakınlaştır"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M8 11h6M11 8v6M16 16l4 4"></path></svg></button>
-<span aria-hidden="true" style="width: 1px; height: 22px; margin: 0 6px; background: #3A4250"></span>
+<span aria-hidden="true" style="width: 1px; height: 22px; margin: 0 6px; background: #4A413E"></span>
 <button class="tb" type="button" data-act="thumbs" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6" height="7" rx="1"></rect><rect x="14" y="4" width="6" height="7" rx="1"></rect><rect x="4" y="14" width="6" height="7" rx="1"></rect><rect x="14" y="14" width="6" height="7" rx="1"></rect></svg>Sayfalar</button>
 <button class="tb" type="button" data-act="print"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 9V4h10v5"></path><rect x="4" y="9" width="16" height="8" rx="1.5"></rect><path d="M7 14h10v6H7z"></path></svg>Yazdır</button>
 </div>
@@ -238,6 +237,6 @@ body{background:#FFFFFF}
   render();
 })();
 </script>
-<script defer src="/ui-assets/extras.js?v=3"></script>
+<script defer src="/ui-assets/extras.js?v=4"></script>
 </body>
 </html>
