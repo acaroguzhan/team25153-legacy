@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cartesian Robotics #25153 — SHOW – Centerstage</title>
 <link rel="preload" href="/ui-assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/ui-assets/fonts.css?v=1">
+<link rel="stylesheet" href="/ui-assets/theme.css?v=1">
 <style>
 body{margin:0;background:#14171C}
 a{color:#F3ECEA}
@@ -31,25 +31,25 @@ body{background:#FFFFFF}
 .leaf.idle{transition:none}
 .back{transform:rotateY(180deg)}
 .hit{position:absolute;top:0;bottom:0;width:50%;border:0;background:transparent;cursor:pointer;z-index:4;padding:0}
-.hit:focus-visible{outline:3px solid #E2B9B1;outline-offset:3px}
+.hit:focus-visible{outline:3px solid var(--accent-soft);outline-offset:3px}
 .hit[aria-disabled="true"]{cursor:default}
 .hl{left:0}.hr{right:0}
 .arw{position:absolute;top:50%;margin-top:-26px;width:52px;height:52px;border-radius:50%;border:1px solid #4A413E;background:#1C2028;color:#F3ECEA;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5}
-.arw:hover{background:#832A22;border-color:#832A22}
+.arw:hover{background:var(--accent);border-color:var(--accent)}
 .arw[aria-disabled="true"]{opacity:0.25;cursor:default;background:#1C2028;border-color:#4A413E}
-.arw:focus-visible{outline:3px solid #E2B9B1;outline-offset:3px}
+.arw:focus-visible{outline:3px solid var(--accent-soft);outline-offset:3px}
 .al{left:24px}.ar{right:24px}
 .tb{min-height:44px;padding:0 12px;border:0;border-radius:4px;background:transparent;color:#DDD5D1;font:inherit;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px;cursor:pointer;text-decoration:none}
 .tb:hover{background:#262C36;color:#FFFFFF}
 .tb[aria-pressed="true"]{background:#262C36;color:#FFFFFF}
-.tb:focus-visible{outline:3px solid #E2B9B1;outline-offset:2px}
+.tb:focus-visible{outline:3px solid var(--accent-soft);outline-offset:2px}
 .tb[aria-disabled="true"]{opacity:0.3;cursor:default;background:transparent}
 .strip[hidden]{display:none}
 .strip{display:flex;gap:10px;overflow-x:auto;padding:14px 24px;background:#1A1E25;border-top:1px solid #2A303A}
 .th{flex:0 0 auto;height:96px;aspect-ratio:760 / 985;border:2px solid transparent;border-radius:2px;padding:0;cursor:pointer;opacity:0.75}
 .th:hover{opacity:1}
 .th[aria-current="true"]{border-color:#C2483C;opacity:1}
-.th:focus-visible{outline:3px solid #E2B9B1;outline-offset:2px}
+.th:focus-visible{outline:3px solid var(--accent-soft);outline-offset:2px}
 </style>
   <script defer src="/ui-assets/google-analytics.js"></script>
 <link rel="manifest" href="/manifest.webmanifest">
@@ -232,6 +232,6 @@ body{background:#FFFFFF}
   render();
 })();
 </script>
-<script defer src="/ui-assets/extras.js?v=4"></script>
+<script defer src="/ui-assets/extras.js?v=5"></script>
 </body>
 </html>

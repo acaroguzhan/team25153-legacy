@@ -5,51 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cartesian Robotics #25153 — HILDA</title>
 <link rel="preload" href="/ui-assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/ui-assets/fonts.css?v=1">
-<link rel="stylesheet" href="/ui-assets/site.css?v=1">
+<link rel="stylesheet" href="/ui-assets/theme.css?v=1">
+<link rel="stylesheet" href="/ui-assets/site.css?v=3">
 <style>
-a:focus-visible,button:focus-visible{outline:2px solid #3D3532;outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--charcoal);outline-offset:3px}
 [hidden]{display:none!important}
 .gut{padding:0 32px}
-.sec{max-width:1240px;margin:0 auto;padding:72px 0 36px;border-bottom:1px solid #CFDDD6}
+.sec{max-width:1240px;margin:0 auto;padding:72px 0 36px;border-bottom:1px solid var(--grid)}
 .sec:last-child{border-bottom:0;padding-bottom:96px}
-.lab{margin:0 0 6px;display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700;font-stretch:75%;color:#3D3532}
-.lab:before{content:"";width:3px;height:16px;background:#832A22}
-.h2{margin:0 0 30px;font-size:44px;line-height:1;font-weight:800;font-stretch:70%;color:#1F1B1A}
 .hero{max-width:1240px;margin:0 auto;padding:60px 0 72px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:40px 56px}
-.eye{margin:0;font-size:19px;line-height:1.2;font-weight:700;font-stretch:75%;color:#3D3532}
-.eye b{color:#832A22;font-weight:700}
-.h1{margin:0;font-size:clamp(56px,7.4vw,108px);line-height:.9;font-weight:800;font-stretch:70%;letter-spacing:-.01em;color:#1F1B1A;text-transform:uppercase}
-.h1 svg{color:#832A22;vertical-align:top;margin:.08em 0 0 .18em}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid #A89F9A;border-radius:4px;background:rgba(255,255,255,.6);font-size:17px;font-weight:600;color:#1F1B1A;text-decoration:none}
-.btn:hover{border-color:#832A22;color:#832A22}
-.cad{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#832A22;text-decoration:none}
+.eye{margin:0;font-size:19px;line-height:1.2;font-weight:700;font-stretch:75%;color:var(--charcoal)}
+.eye b{color:var(--accent);font-weight:700}
+.h1{margin:0;font-size:clamp(56px,7.4vw,108px);line-height:.9;font-weight:800;font-stretch:70%;letter-spacing:-.01em;color:var(--ink);text-transform:uppercase}
+.h1 svg{color:var(--accent);vertical-align:top;margin:.08em 0 0 .18em}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid #A89F9A;border-radius:4px;background:rgba(255,255,255,.6);font-size:17px;font-weight:600;color:var(--ink);text-decoration:none}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.cad{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);text-decoration:none}
 .cad:hover{text-decoration:underline}
-.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:1px;background:#CFDDD6;border:1px solid #CFDDD6;border-radius:4px;overflow:hidden}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:1px;background:var(--grid);border:1px solid var(--grid);border-radius:4px;overflow:hidden}
 .spec>div{display:flex;gap:22px;padding:20px 22px;background:#FFFFFF}
-.spec .n{flex:none;font-size:15px;line-height:1.8;font-weight:700;color:#832A22;font-variant-numeric:tabular-nums}
+.spec .n{flex:none;font-size:15px;line-height:1.8;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
 .spec p{margin:0}
-.spec .d{margin-top:4px;font-size:15px;line-height:1.55;color:#5C5450}
+.spec .d{margin-top:4px;font-size:15px;line-height:1.55;color:var(--muted)}
 .eq{display:flex;align-items:center;gap:14px;margin-bottom:28px}
-.eq>div{flex:1 1 0;min-width:0;padding:20px 22px 22px;background:#FFFFFF;border:1px solid #CFDDD6;border-radius:4px}
-.eq>span{flex:none;font-size:30px;line-height:1;color:#3D3532}
-.eq h3{margin:0 0 8px;font-size:40px;line-height:1;font-weight:800;font-stretch:70%;color:#1F1B1A}
-.eq p{margin:0;font-size:15px;color:#5C5450}
-.eq .sum{background:#832A22;border-color:#832A22}
-.eq .sum h3,.eq .sum p{color:#F6E9E4}
+.eq>div{flex:1 1 0;min-width:0;padding:20px 22px 22px;background:#FFFFFF;border:1px solid var(--grid);border-radius:4px}
+.eq>span{flex:none;font-size:30px;line-height:1;color:var(--charcoal)}
+.eq h3{margin:0 0 8px;font-size:40px;line-height:1;font-weight:800;font-stretch:70%;color:var(--ink)}
+.eq p{margin:0;font-size:15px;color:var(--muted)}
+.eq .sum{background:var(--accent);border-color:var(--accent)}
+.eq .sum h3,.eq .sum p{color:var(--cream)}
 .tabs{display:flex}
-.tab{font:700 15px 'Archivo','Helvetica Neue',Arial,sans-serif;padding:13px 22px;border:0;border-radius:0;background:#F0EEEC;color:#1F1B1A;cursor:pointer}
-.tab[aria-selected="true"]{background:#832A22;color:#FFFFFF}
+.tab{font:700 15px 'Archivo','Helvetica Neue',Arial,sans-serif;padding:13px 22px;border:0;border-radius:0;background:#F0EEEC;color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);color:#FFFFFF}
 .vid{max-width:882px;border:1px solid #1F1F1F;border-radius:0 4px 4px 4px;overflow:hidden;background:#1F1F1F}
 .stage{position:relative;aspect-ratio:16/9;background-color:#1F1F1F;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:48px 48px}
 .stage button{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer;color:#F2F0EE;font-family:inherit;text-align:left}
 .stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.play{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:#832A22;display:flex;align-items:center;justify-content:center}
-.stage button:hover .play{background:#6E231D}
+.play{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center}
+.stage button:hover .play{background:var(--accent-dark)}
 .word{position:absolute;left:4.5%;bottom:6%;font-size:clamp(34px,7vw,88px);line-height:.9;font-weight:800;font-stretch:70%}
 .soon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#CFC6C1}
 .capt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;padding:15px 18px;font-size:16px;font-weight:600;color:#FFFFFF}
-.capt span{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#E2B9B1}
+.capt span{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-soft)}
 .game{display:flex;flex-wrap:wrap;gap:28px 48px}
 .glogo{margin:0 0 22px}.glogo img{display:block;max-width:100%;height:auto}
 @media(max-width:760px){.gut{padding:0 20px}.eq{flex-direction:column;align-items:stretch}.eq>span{text-align:center}.h2{font-size:38px}.sec{padding-top:56px}}
@@ -60,9 +57,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #3D3532;outline-offset:3p
 <link rel="stylesheet" href="/ui-assets/print.css?v=1" media="print">
 </head>
 <body>
-<div style="font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; color: #1F1B1A; font-size: 17px; line-height: 1.6">
+<div style="font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; color: var(--ink); font-size: 17px; line-height: 1.6">
 
-<header style="background: #832A22; border-bottom: 1px solid #6E231D">
+<header style="background: var(--accent); border-bottom: 1px solid var(--accent-dark)">
 <div style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
 <a href="/" aria-label="Cartesian Robotics home" style="display: block; line-height: 0"><img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height: 34px; width: auto" width="640" height="182"></a>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; font-size: 16px">
@@ -85,9 +82,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #3D3532;outline-offset:3p
 <section class="hero">
 <div style="flex: 1 1 480px; min-width: 0">
 <p class="eye">2024–25 <b>INTO THE DEEP</b></p>
-<div aria-hidden="true" style="width: 48px; height: 3px; background: #832A22; margin: 14px 0 20px"></div>
+<div aria-hidden="true" style="width: 48px; height: 3px; background: var(--accent); margin: 14px 0 20px"></div>
 <h1 class="h1">HILDA<svg aria-hidden="true" width=".24em" height=".24em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M6 18 18 6M9 6h9v9"/></svg></h1>
-<p style="margin: 26px 0 14px; font-size: 18px; font-style: italic; color: #3D3532">"Into the Deep, Beyond All Limits."</p>
+<p style="margin: 26px 0 14px; font-size: 18px; font-style: italic; color: var(--charcoal)">"Into the Deep, Beyond All Limits."</p>
 <p style="margin: 0 0 28px; max-width: 33em"><strong>HILDA</strong> was built for the 2024–25 FTC INTO THE DEEP season. Featuring an innovative arm and intake system designed for submersible game pieces, HILDA demonstrated exceptional performance throughout the season.</p>
 <a class="btn" href="https://www.youtube.com/watch?v=ewlDPvRK4U4" target="_blank" rel="noopener noreferrer">Game reveal <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M6 18 18 6M9 6h9v9"/></svg></a>
 </div>
@@ -136,7 +133,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #3D3532;outline-offset:3p
 <div style="flex: 1 1 420px; min-width: 0; max-width: 62em">
 <h3 class="glogo"><img src="/ui-assets/logo-into-the-deep.png" alt="INTO THE DEEP presented by RTX" width="290" height="204"></h3>
 <p style="margin: 0 0 16px">Two alliances compete to collect and deliver samples, score specimens on the chamber, and ascend the submersible structure at the end of the match.</p>
-<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #3D3532">2024–25 <em>FIRST</em> Tech Challenge season</p>
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--charcoal)">2024–25 <em>FIRST</em> Tech Challenge season</p>
 </div>
 </div>
 </section>
@@ -144,15 +141,15 @@ a:focus-visible,button:focus-visible{outline:2px solid #3D3532;outline-offset:3p
 </div>
 </main>
 
-<footer id="contact" class="foot" style="background: #6E231D; color: #EDCFC8">
+<footer id="contact" class="foot" style="background: var(--accent-dark); color: var(--cream-2)">
 <div style="max-width: 1240px; margin: 0 auto; padding: 64px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px 64px">
 <div style="flex: 1.4 1 300px; min-width: 0">
 <img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height: 40px; width: auto; display: block; margin-bottom: 20px" width="640" height="182">
 <p style="margin: 0 0 14px; max-width: 26em; font-size: 15px; line-height: 1.65">A student-led FTC robotics team that believes in the power of thinking and creating.</p>
-<p style="margin: 0; font-size: 22px; font-weight: 700; font-style: italic; font-stretch: 80%; color: #F6E9E4">"I think, therefore I can."</p>
+<p style="margin: 0; font-size: 22px; font-weight: 700; font-style: italic; font-stretch: 80%; color: var(--cream)">"I think, therefore I can."</p>
 </div>
 <nav aria-label="Quick links" style="flex: 0 1 200px; font-size: 15px; line-height: 2">
-<h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 700; color: #F6E9E4">Quick links</h2>
+<h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 700; color: var(--cream)">Quick links</h2>
 <a href="/awards" style="display: block">Team</a>
 <a href="/#robots" style="display: block">Our Robots</a>
 <a href="/portfolio" style="display: block">Portfolio</a>
@@ -165,12 +162,12 @@ a:focus-visible,button:focus-visible{outline:2px solid #3D3532;outline-offset:3p
 <a href="/ask-descartes" style="display: block">Ask Descartes</a>
 </nav>
 <div style="flex: 1 1 260px; min-width: 0; font-size: 15px; line-height: 1.7">
-<h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 700; color: #F6E9E4">Contact</h2>
+<h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 700; color: var(--cream)">Contact</h2>
 <p style="margin: 0 0 12px">ODTÜ Geliştirme Vakfı Ankara Okulları<br>Üniversiteler, İhsan Doğramacı Blv No:5,<br>06800 Çankaya/Ankara</p>
 <p style="margin: 0"><a href="mailto:cartesian25153@gmail.com">cartesian25153@gmail.com</a><br><a href="https://instagram.com/cartesian25153">@cartesian25153</a></p>
 </div>
 </div>
-<div style="max-width: 1240px; margin: 0 auto; padding: 20px 32px 32px; border-top: 1px solid #8A3A32; font-size: 14px; color: #E2B9B1">© 2026 Cartesian Robotics #25153. All rights reserved.<span aria-hidden="true" style="margin: 0 10px">·</span><a href="/privacy" style="color: #E2B9B1">Privacy &amp; Cookies</a><span aria-hidden="true" style="margin: 0 10px">·</span><button type="button" onclick="window.cartesianCookieSettings &amp;&amp; window.cartesianCookieSettings()" style="font: inherit; color: #E2B9B1; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer">Cookie settings</button></div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 20px 32px 32px; border-top: 1px solid var(--accent-mid); font-size: 14px; color: var(--accent-soft)">© 2026 Cartesian Robotics #25153. All rights reserved.<span aria-hidden="true" style="margin: 0 10px">·</span><a href="/privacy" style="color: var(--accent-soft)">Privacy &amp; Cookies</a><span aria-hidden="true" style="margin: 0 10px">·</span><button type="button" onclick="window.cartesianCookieSettings &amp;&amp; window.cartesianCookieSettings()" style="font: inherit; color: var(--accent-soft); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer">Cookie settings</button></div>
 </footer>
 
 </div>
@@ -191,6 +188,6 @@ a:focus-visible,button:focus-visible{outline:2px solid #3D3532;outline-offset:3p
 })()
 </script>
 <script defer src="/ui-assets/descartes.js?v=4"></script>
-<script defer src="/ui-assets/extras.js?v=4"></script>
+<script defer src="/ui-assets/extras.js?v=5"></script>
 </body>
 </html>

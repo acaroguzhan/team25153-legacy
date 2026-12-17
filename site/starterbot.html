@@ -6,14 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cartesian Robotics #25153 - KABOOM Starterbot</title>
 <link rel="preload" href="/ui-assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/ui-assets/fonts.css?v=1">
-<link rel="stylesheet" href="/ui-assets/site.css?v=1">
+<link rel="stylesheet" href="/ui-assets/theme.css?v=1">
+<link rel="stylesheet" href="/ui-assets/site.css?v=3">
 <style>
-.card{display:flex;flex-direction:column;background:#FFFFFF;border:1px solid #CFDDD6;border-top:3px solid #832A22;border-radius:4px;padding:30px 32px 32px}
-.go{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:#832A22;color:#F6E9E4;text-decoration:none;font-weight:600;padding:13px 20px;border-radius:4px}
-.go:hover{background:#6E231D;color:#F6E9E4}
-.ph{color:#5C5450;font-style:italic}
-.starterbot-video{display:block;width:100%;max-height:600px;object-fit:contain;background:#1F1B1A;border:1px solid #CFDDD6;border-radius:4px}
+.card{display:flex;flex-direction:column;background:#FFFFFF;border:1px solid var(--grid);border-top:3px solid var(--accent);border-radius:4px;padding:30px 32px 32px}
+.go{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:var(--accent);color:var(--cream);text-decoration:none;font-weight:600;padding:13px 20px;border-radius:4px}
+.go:hover{background:var(--accent-dark);color:var(--cream)}
+.ph{color:var(--muted);font-style:italic}
+.starterbot-video{display:block;width:100%;max-height:600px;object-fit:contain;background:var(--ink);border:1px solid var(--grid);border-radius:4px}
 </style>
 <link rel="stylesheet" href="/ui-assets/descartes.css?v=4">
 <script defer src="/ui-assets/google-analytics.js"></script>
@@ -23,9 +23,9 @@
 
 <body>
 
-<div style="font-family:'Archivo','Helvetica Neue',Arial,sans-serif;color:#1F1B1A;font-size:17px;line-height:1.6">
+<div style="font-family:'Archivo','Helvetica Neue',Arial,sans-serif;color:var(--ink);font-size:17px;line-height:1.6">
 
-<header style="background:#832A22;border-bottom:1px solid #6E231D">
+<header style="background:var(--accent);border-bottom:1px solid var(--accent-dark)">
 <div style="max-width:1240px;margin:0 auto;padding:18px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px">
 <a href="/" aria-label="Cartesian Robotics home" style="display:block;line-height:0">
 <img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height:34px;width:auto" width="640" height="182">
@@ -44,23 +44,23 @@
 </div>
 </header>
 
-<section style="background:#832A22;color:#F6E9E4">
+<section style="background:var(--accent);color:var(--cream)">
 <div style="max-width:1240px;margin:0 auto;padding:56px 32px 72px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:32px 72px">
 
 <div style="flex:1 1 380px;min-width:0">
-<nav class="crumb" aria-label="Breadcrumb" style="font-size:15px;color:#E2B9B1;margin-bottom:16px">
+<nav class="crumb" aria-label="Breadcrumb" style="font-size:15px;color:var(--accent-soft);margin-bottom:16px">
 <a href="/">Cartesian Robotics</a>
 <span aria-hidden="true" style="margin:0 8px">›</span>
 <a href="/resources">Resources</a>
 <span aria-hidden="true" style="margin:0 8px">›</span>
-<span aria-current="page" style="color:#F6E9E4">KABOOM</span>
+<span aria-current="page" style="color:var(--cream)">KABOOM</span>
 </nav>
 
-<p style="margin:0 0 8px;font-size:16px;color:#E2B9B1">MEET OUR STARTERBOT</p>
-<h1 style="margin:0;font-size:clamp(56px,7vw,104px);line-height:0.9;font-weight:800;font-stretch:70%;letter-spacing:-0.01em;color:#F6E9E4">KABOOM</h1>
+<p style="margin:0 0 8px;font-size:16px;color:var(--accent-soft)">MEET OUR STARTERBOT</p>
+<h1 style="margin:0;font-size:clamp(56px,7vw,104px);line-height:0.9;font-weight:800;font-stretch:70%;letter-spacing:-0.01em;color:var(--cream)">KABOOM</h1>
 </div>
 
-<p style="flex:1 1 420px;min-width:0;max-width:32em;margin:0;font-size:19px;line-height:1.55;color:#EDCFC8">
+<p style="flex:1 1 420px;min-width:0;max-width:32em;margin:0;font-size:19px;line-height:1.55;color:var(--cream-2)">
 Meet KABOOM, our team's Starterbot. Explore the robot's CAD and source code using the links below.
 </p>
 
@@ -71,9 +71,9 @@ Meet KABOOM, our team's Starterbot. Explore the robot's CAD and source code usin
 
 <section style="max-width:1240px;margin:0 auto;padding:72px 32px 112px">
 
-<div style="display:flex;flex-wrap:wrap;gap:24px 64px;margin-bottom:64px;background:#F7F9F7;padding:4px 0">
+<div style="display:flex;flex-wrap:wrap;gap:24px 64px;margin-bottom:64px;background:var(--paper);padding:4px 0">
 
-<h2 style="flex:1 1 260px;min-width:0;margin:0;font-size:clamp(36px,4vw,56px);line-height:0.95;font-weight:800;font-stretch:70%;color:#3D3532">
+<h2 style="flex:1 1 260px;min-width:0;margin:0;font-size:clamp(36px,4vw,56px);line-height:0.95;font-weight:800;font-stretch:70%;color:var(--charcoal)">
 About the build
 </h2>
 
@@ -86,8 +86,8 @@ KABOOM is our team's Starterbot build. Use the resources below to explore its de
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px">
 
 <article class="card">
-<p style="margin:0 0 6px;font-size:15px;font-weight:600;color:#832A22">Mechanical</p>
-<h2 style="margin:0 0 14px;font-size:44px;line-height:0.95;font-weight:800;font-stretch:70%;color:#1F1B1A">CAD</h2>
+<p style="margin:0 0 6px;font-size:15px;font-weight:600;color:var(--accent)">Mechanical</p>
+<h2 style="margin:0 0 14px;font-size:44px;line-height:0.95;font-weight:800;font-stretch:70%;color:var(--ink)">CAD</h2>
 <p class="ph" style="margin:0 0 26px">Explore the KABOOM robot design in its Onshape document.</p>
 
 <a class="go" href="https://cad.onshape.com/documents/17509b83e990e2a10bd6c702/w/4ac065ba4f054a424f70f2f5/e/bac0efc49da2f2d61088f516?renderMode=0&amp;uiState=6af83c7e4bb5bfac52a57fd7" target="_blank" rel="noopener noreferrer">
@@ -99,8 +99,8 @@ Open the CAD
 </article>
 
 <article class="card">
-<p style="margin:0 0 6px;font-size:15px;font-weight:600;color:#832A22">Software</p>
-<h2 style="margin:0 0 14px;font-size:44px;line-height:0.95;font-weight:800;font-stretch:70%;color:#1F1B1A">Code</h2>
+<p style="margin:0 0 6px;font-size:15px;font-weight:600;color:var(--accent)">Software</p>
+<h2 style="margin:0 0 14px;font-size:44px;line-height:0.95;font-weight:800;font-stretch:70%;color:var(--ink)">Code</h2>
 <p class="ph" style="margin:0 0 26px">Browse the team's KABOOM code repository on GitHub.</p>
 
 <a class="go" href="https://github.com/mehmetucr/nfr-products-ftc-biobuzz-starterbot" target="_blank" rel="noopener noreferrer">
@@ -116,10 +116,10 @@ View the code
 <!-- KABOOM video, now below CAD and Code -->
 <section style="margin:64px 0 0">
   <div style="margin-bottom:20px">
-    <p style="margin:0 0 8px;font-size:15px;font-weight:600;color:#832A22">
+    <p style="margin:0 0 8px;font-size:15px;font-weight:600;color:var(--accent)">
       SEE IT IN ACTION
     </p>
-    <h2 style="margin:0;font-size:clamp(36px,4vw,56px);line-height:.95;font-weight:800;font-stretch:70%;color:#3D3532">
+    <h2 style="margin:0;font-size:clamp(36px,4vw,56px);line-height:.95;font-weight:800;font-stretch:70%;color:var(--charcoal)">
       Meet KABOOM
     </h2>
   </div>
@@ -136,7 +136,7 @@ View the code
   </video>
 </section>
 
-<p style="margin:40px 0 0;font-size:17px;color:#5C5450">
+<p style="margin:40px 0 0;font-size:17px;color:var(--muted)">
 Stuck while building it?
 <a href="/ask-descartes">Ask Descartes</a> or
 <a href="/resources">browse the rest of our resources</a>.
@@ -145,7 +145,7 @@ Stuck while building it?
 </section>
 </main>
 
-<footer id="contact" class="foot" style="background:#6E231D;color:#EDCFC8">
+<footer id="contact" class="foot" style="background:var(--accent-dark);color:var(--cream-2)">
 
 <div style="max-width:1240px;margin:0 auto;padding:64px 32px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px 64px">
 
@@ -154,13 +154,13 @@ Stuck while building it?
 <p style="margin:0 0 14px;max-width:26em;font-size:15px;line-height:1.65">
 A student-led FTC robotics team that believes in the power of thinking and creating.
 </p>
-<p style="margin:0;font-size:22px;font-weight:700;font-style:italic;font-stretch:80%;color:#F6E9E4">
+<p style="margin:0;font-size:22px;font-weight:700;font-style:italic;font-stretch:80%;color:var(--cream)">
 "I think, therefore I can."
 </p>
 </div>
 
 <nav aria-label="Quick links" style="flex:0 1 200px;font-size:15px;line-height:2">
-<h2 style="margin:0 0 4px;font-size:16px;font-weight:700;color:#F6E9E4">Quick links</h2>
+<h2 style="margin:0 0 4px;font-size:16px;font-weight:700;color:var(--cream)">Quick links</h2>
 <a href="/awards" style="display:block">Team</a>
 <a href="/#robots" style="display:block">Our Robots</a>
 <a href="/portfolio" style="display:block">Portfolio</a>
@@ -174,7 +174,7 @@ A student-led FTC robotics team that believes in the power of thinking and creat
 </nav>
 
 <div style="flex:1 1 260px;min-width:0;font-size:15px;line-height:1.7">
-<h2 style="margin:0 0 10px;font-size:16px;font-weight:700;color:#F6E9E4">Contact</h2>
+<h2 style="margin:0 0 10px;font-size:16px;font-weight:700;color:var(--cream)">Contact</h2>
 <p style="margin:0 0 12px">
 ODTÜ Geliştirme Vakfı Ankara Okulları<br>
 Üniversiteler, İhsan Doğramacı Blv No:5,<br>
@@ -188,10 +188,10 @@ ODTÜ Geliştirme Vakfı Ankara Okulları<br>
 
 </div>
 
-<div style="max-width:1240px;margin:0 auto;padding:20px 32px 32px;border-top:1px solid #8A3A32;font-size:14px;color:#E2B9B1">
+<div style="max-width:1240px;margin:0 auto;padding:20px 32px 32px;border-top:1px solid var(--accent-mid);font-size:14px;color:var(--accent-soft)">
 © 2026 Cartesian Robotics #25153. All rights reserved.
 <span aria-hidden="true" style="margin:0 10px">·</span>
-<a href="/privacy" style="color:#E2B9B1">Privacy &amp; Cookies</a>
+<a href="/privacy" style="color:var(--accent-soft)">Privacy &amp; Cookies</a>
 </div>
 
 </footer>
@@ -200,6 +200,6 @@ ODTÜ Geliştirme Vakfı Ankara Okulları<br>
 
 <script defer src="/ui-assets/descartes.js?v=4"></script>
 
-<script defer src="/ui-assets/extras.js?v=4"></script>
+<script defer src="/ui-assets/extras.js?v=5"></script>
 </body>
 </html>

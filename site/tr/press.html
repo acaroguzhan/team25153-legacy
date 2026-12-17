@@ -25,30 +25,29 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
 <link rel="preload" href="/ui-assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/ui-assets/fonts.css?v=1">
-<link rel="stylesheet" href="/ui-assets/site.css?v=1">
+<link rel="stylesheet" href="/ui-assets/theme.css?v=1">
+<link rel="stylesheet" href="/ui-assets/site.css?v=3">
 <style>
 
 .pl{display:flex;flex-wrap:wrap;gap:24px}
-.pc{flex:1 1 calc(50% - 12px);min-width:300px;background:#FFFFFF;border:1px solid #CFDDD6;display:flex;flex-direction:column;text-decoration:none;color:#1F1B1A}.pc:hover{border-color:#832A22}
-.pimg{display:block;line-height:0;overflow:hidden;background:#1F1B1A}.pimg img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .3s}.pc:hover .pimg img{transform:scale(1.03)}
+.pc{flex:1 1 calc(50% - 12px);min-width:300px;background:#FFFFFF;border:1px solid var(--grid);display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}.pc:hover{border-color:var(--accent)}
+.pimg{display:block;line-height:0;overflow:hidden;background:var(--ink)}.pimg img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .3s}.pc:hover .pimg img{transform:scale(1.03)}
 .pb{display:flex;flex-direction:column;padding:20px 22px 24px}
-.pm{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:10px}.ps{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#832A22}.py{font-size:14px;color:#5C5450}
-.pt{font-size:20px;line-height:1.3;font-weight:700}.pc:hover .pt{color:#832A22}
-.pgo{margin-top:16px;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#832A22}
+.pm{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:10px}.ps{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}.py{font-size:14px;color:var(--muted)}
+.pt{font-size:20px;line-height:1.3;font-weight:700}.pc:hover .pt{color:var(--accent)}
+.pgo{margin-top:16px;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .pc.big{flex:1 1 100%;flex-direction:row}.pc.big .pimg{flex:0 0 56%;position:relative;min-height:300px}.pc.big .pimg img{position:absolute;inset:0;height:100%;aspect-ratio:auto}.pc.big .pb{justify-content:center;padding:36px 40px}.pc.big .pt{font-size:clamp(26px,2.8vw,38px);line-height:1.15;font-weight:800}
 @media(max-width:900px){.pc.big{flex-direction:column}.pc.big .pimg{flex:none;min-height:0;aspect-ratio:16/9}.pc.big .pb{padding:24px 22px}}
-.lab{margin:0 0 6px;display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700;font-stretch:75%;color:#3D3532}.lab:before{content:"";width:3px;height:16px;background:#832A22}
-.h2{margin:0 0 30px;font-size:44px;line-height:1;font-weight:800;font-stretch:70%;color:#1F1B1A}
-.pcon{margin-top:48px;background:#832A22;color:#F6E9E4;padding:32px 36px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}.pcon h2{margin:0 0 6px;font-size:28px;line-height:1;font-weight:800;font-stretch:72%}.pcon p{margin:0;font-size:17px;color:#EDCFC8}.pcon a.m{display:inline-block;padding:13px 20px;border:1px solid #E2B9B1;border-radius:4px;color:#F6E9E4;font-weight:600;text-decoration:none}.pcon a.m:hover{background:#6E231D;color:#FFFFFF}
+.lab{margin:0 0 6px;display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700;font-stretch:75%;color:var(--charcoal)}.lab:before{content:"";width:3px;height:16px;background:var(--accent)}
+.pcon{margin-top:48px;background:var(--accent);color:var(--cream);padding:32px 36px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}.pcon h2{margin:0 0 6px;font-size:28px;line-height:1;font-weight:800;font-stretch:72%}.pcon p{margin:0;font-size:17px;color:var(--cream-2)}.pcon a.m{display:inline-block;padding:13px 20px;border:1px solid var(--accent-soft);border-radius:4px;color:var(--cream);font-weight:600;text-decoration:none}.pcon a.m:hover{background:var(--accent-dark);color:#FFFFFF}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/ui-assets/print.css?v=1" media="print">
 </head>
 <body>
-<div style="font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; color: #1F1B1A; font-size: 17px; line-height: 1.6">
+<div style="font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; color: var(--ink); font-size: 17px; line-height: 1.6">
 
-<header style="background: #832A22; border-bottom: 1px solid #6E231D">
+<header style="background: var(--accent); border-bottom: 1px solid var(--accent-dark)">
 <div style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
 <a href="/tr" aria-label="Cartesian Robotics ana sayfa" style="display: block; line-height: 0"><img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height: 34px; width: auto" width="640" height="182"></a>
 <nav aria-label="Ana menü" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; font-size: 16px">
@@ -65,11 +64,11 @@
 </div>
 </header>
 
-<section style="background: #832A22; color: #F6E9E4; overflow: hidden">
-<div style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 56px">
-<nav class="crumb" aria-label="Gezinti yolu" style="font-size: 15px; color: #E2B9B1; margin-bottom: 16px"><a href="/tr">Cartesian Robotics</a><span aria-hidden="true" style="margin: 0 8px">›</span><span aria-current="page" style="color: #F6E9E4">Basında Biz</span></nav>
-<h1 style="margin: 0 0 24px; font-size: clamp(56px, 7vw, 104px); line-height: 0.9; font-weight: 800; font-stretch: 70%; letter-spacing: -0.01em; color: #F6E9E4">Basında Biz</h1>
-<p style="margin: 0; max-width: 28em; font-size: 19px; line-height: 1.55; color: #EDCFC8">Haberlerde Cartesian Robotics.</p>
+<section style="background: var(--accent); color: var(--cream); overflow: hidden">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 64px">
+<nav class="crumb" aria-label="Gezinti yolu" style="font-size: 15px; color: var(--accent-soft); margin-bottom: 16px"><a href="/tr">Cartesian Robotics</a><span aria-hidden="true" style="margin: 0 8px">›</span><span aria-current="page" style="color: var(--cream)">Basında Biz</span></nav>
+<h1 style="margin: 0 0 24px; font-size: clamp(56px, 7vw, 104px); line-height: 0.9; font-weight: 800; font-stretch: 70%; letter-spacing: -0.01em; color: var(--cream)">Basında Biz</h1>
+<p style="margin: 0; max-width: 28em; font-size: 19px; line-height: 1.55; color: var(--cream-2)">Haberlerde Cartesian Robotics.</p>
 </div>
 </section>
 
@@ -82,20 +81,20 @@
 <a class="pc" href="https://www.webtekno.com/cartesian-robotics-ilham-veren-first-hikayesi-h229609.html" target="_blank" rel="noopener noreferrer"><span class="pimg"><img src="/ui-assets/press-webtekno.webp?v=2" alt="" loading="lazy" width="1200" height="675"></span><span class="pb"><span class="pm"><span class="ps">Webtekno</span><span class="py">30.11.2026</span></span><span class="pt">Bir Robot Yarışmasında Rakibinize Yardım Eder miydiniz? Cartesian Robotics'in İlham Veren FIRST Hikâyesi</span><span class="pgo">Haberi oku ↗</span></span></a>
 <a class="pc" href="https://www.mynet.com/haber/7-ogrenciyle-kuruldu-abd-deki-dunya-sampiyonasi-ndan-odulle-dondu-cartesian-robotics-in-hik-yesi-110107323150" target="_blank" rel="noopener noreferrer"><span class="pimg"><img src="/ui-assets/press-mynet.webp?v=2" alt="" loading="lazy" width="1200" height="675"></span><span class="pb"><span class="pm"><span class="ps">Mynet</span><span class="py">29.11.2026</span></span><span class="pt">7 Öğrenciyle Kuruldu, ABD'deki Dünya Şampiyonası'ndan Ödülle Döndü: Cartesian Robotics'in Hikâyesi</span><span class="pgo">Haberi oku ↗</span></span></a>
 </div>
-<p style="margin: 20px 0 0; font-size: 14px; color: #5C5450">Görseller ilgili haberlerden alınmıştır.</p>
+<p style="margin: 20px 0 0; font-size: 14px; color: var(--muted)">Görseller ilgili haberlerden alınmıştır.</p>
 <div class="pcon"><div><h2>Basın iletişimi</h2><p>Haber ve röportaj talepleri için bize yazabilirsiniz.</p></div><a class="m" href="mailto:cartesian25153@gmail.com">cartesian25153@gmail.com</a></div>
 </div>
 </main>
 
-<footer id="contact" class="foot" style="background: #6E231D; color: #EDCFC8">
+<footer id="contact" class="foot" style="background: var(--accent-dark); color: var(--cream-2)">
 <div style="max-width: 1240px; margin: 0 auto; padding: 64px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px 64px">
 <div style="flex: 1.4 1 300px; min-width: 0">
 <img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height: 40px; width: auto; display: block; margin-bottom: 20px" width="640" height="182">
 <p style="margin: 0 0 14px; max-width: 26em; font-size: 15px; line-height: 1.65">Düşünmenin ve üretmenin gücüne inanan, öğrenci liderliğindeki bir FTC robotik takımı.</p>
-<p style="margin: 0; font-size: 22px; font-weight: 700; font-style: italic; font-stretch: 80%; color: #F6E9E4">"Düşünüyorum, öyleyse yapabilirim."</p>
+<p style="margin: 0; font-size: 22px; font-weight: 700; font-style: italic; font-stretch: 80%; color: var(--cream)">"Düşünüyorum, öyleyse yapabilirim."</p>
 </div>
 <nav aria-label="Hızlı bağlantılar" style="flex: 0 1 200px; font-size: 15px; line-height: 2">
-<h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 700; color: #F6E9E4">Hızlı bağlantılar</h2>
+<h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 700; color: var(--cream)">Hızlı bağlantılar</h2>
 <a href="/tr/awards" style="display: block">Takım</a>
 <a href="/tr#robots" style="display: block">Robotlarımız</a>
 <a href="/tr/portfolio" style="display: block">Portfolyo</a>
@@ -108,17 +107,17 @@
 <a href="/tr/ask-descartes" style="display: block">Descartes'a Sor</a>
 </nav>
 <div style="flex: 1 1 260px; min-width: 0; font-size: 15px; line-height: 1.7">
-<h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 700; color: #F6E9E4">İletişim</h2>
+<h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 700; color: var(--cream)">İletişim</h2>
 <p style="margin: 0 0 12px">ODTÜ Geliştirme Vakfı Ankara Okulları<br>Üniversiteler, İhsan Doğramacı Blv No:5,<br>06800 Çankaya/Ankara</p>
 <p style="margin: 0"><a href="mailto:cartesian25153@gmail.com">cartesian25153@gmail.com</a><br><a href="https://instagram.com/cartesian25153">@cartesian25153</a></p>
 </div>
 </div>
-<div style="max-width: 1240px; margin: 0 auto; padding: 20px 32px 32px; border-top: 1px solid #8A3A32; font-size: 14px; color: #E2B9B1">© 2026 Cartesian Robotics #25153. Tüm hakları saklıdır.<span aria-hidden="true" style="margin: 0 10px">·</span><a href="/tr/privacy" style="color: #E2B9B1">Gizlilik &amp; Çerezler</a><span aria-hidden="true" style="margin: 0 10px">·</span><button type="button" onclick="window.cartesianCookieSettings &amp;&amp; window.cartesianCookieSettings()" style="font: inherit; color: #E2B9B1; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer">Çerez ayarları</button></div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 20px 32px 32px; border-top: 1px solid var(--accent-mid); font-size: 14px; color: var(--accent-soft)">© 2026 Cartesian Robotics #25153. Tüm hakları saklıdır.<span aria-hidden="true" style="margin: 0 10px">·</span><a href="/tr/privacy" style="color: var(--accent-soft)">Gizlilik &amp; Çerezler</a><span aria-hidden="true" style="margin: 0 10px">·</span><button type="button" onclick="window.cartesianCookieSettings &amp;&amp; window.cartesianCookieSettings()" style="font: inherit; color: var(--accent-soft); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer">Çerez ayarları</button></div>
 </footer>
 
 </div>
 
 <script defer src="/ui-assets/descartes.js?v=4"></script>
-<script defer src="/ui-assets/extras.js?v=4"></script>
+<script defer src="/ui-assets/extras.js?v=5"></script>
 </body>
 </html>

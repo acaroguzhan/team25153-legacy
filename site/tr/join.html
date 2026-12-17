@@ -5,20 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Takıma Katıl | Cartesian Robotics #25153</title>
 <link rel="preload" href="/ui-assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/ui-assets/fonts.css?v=1">
-<link rel="stylesheet" href="/ui-assets/site.css?v=1">
+<link rel="stylesheet" href="/ui-assets/theme.css?v=1">
+<link rel="stylesheet" href="/ui-assets/site.css?v=3">
 <style>
-.fld{display:block;width:100%;box-sizing:border-box;height:48px;padding:0 14px;font:inherit;font-size:17px;color:#1F1B1A;background:#FFFFFF;border:1px solid #A89F9A;border-radius:4px}
+.fld{display:block;width:100%;box-sizing:border-box;height:48px;padding:0 14px;font:inherit;font-size:17px;color:var(--ink);background:#FFFFFF;border:1px solid #A89F9A;border-radius:4px}
 .fld::placeholder{color:#8A817D}
-.fld:focus{outline:none;border-color:#3D3532;box-shadow:0 0 0 3px #E2B9B1}
-.ta{height:160px;padding:12px 14px;resize:vertical;line-height:1.5}
-.lb{display:block;margin-bottom:6px;font-size:15px;font-weight:600;color:#1F1B1A}
+.fld:focus{outline:none;border-color:var(--charcoal);box-shadow:0 0 0 3px var(--accent-soft)}
 .err{margin:6px 0 0;font-size:14px;color:#A32D2D}
-.go{height:50px;padding:0 28px;border:0;border-radius:4px;background:#832A22;color:#F6E9E4;font:inherit;font-size:17px;font-weight:600;cursor:pointer}
-.go:hover{background:#6E231D}
-.go:focus-visible{outline:3px solid #3D3532;outline-offset:2px}
-.dt{margin:0 0 4px;font-size:15px;font-weight:600;color:#832A22}
-.dd{margin:0;font-size:18px;line-height:1.55}
+.go{height:50px;padding:0 28px;border:0;border-radius:4px;background:var(--accent);color:var(--cream);font:inherit;font-size:17px;font-weight:600;cursor:pointer}
+.go:hover{background:var(--accent-dark)}
+.go:focus-visible{outline:3px solid var(--charcoal);outline-offset:2px}
 </style>
 <link rel="stylesheet" href="/ui-assets/descartes.css?v=4">
   <script defer src="/ui-assets/google-analytics.js"></script>
@@ -34,9 +30,9 @@
 <link rel="stylesheet" href="/ui-assets/print.css?v=1" media="print">
 </head>
 <body>
-<div style="font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; color: #1F1B1A; font-size: 17px; line-height: 1.6">
+<div style="font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; color: var(--ink); font-size: 17px; line-height: 1.6">
 
-<header style="background: #832A22; border-bottom: 1px solid #6E231D">
+<header style="background: var(--accent); border-bottom: 1px solid var(--accent-dark)">
 <div style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
 <a href="/tr" aria-label="Cartesian Robotics ana sayfa" style="display: block; line-height: 0"><img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height: 34px; width: auto" width="640" height="182"></a>
 <nav aria-label="Ana menü" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; font-size: 16px">
@@ -53,10 +49,10 @@
 </div>
 </header>
 
-<section style="background: #832A22; color: #F6E9E4">
+<section style="background: var(--accent); color: var(--cream)">
 <div style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 64px">
-<nav class="crumb" aria-label="Gezinti yolu" style="font-size: 15px; color: #E2B9B1; margin-bottom: 16px"><a href="/tr">Cartesian Robotics</a><span aria-hidden="true" style="margin: 0 8px">›</span><span>Katıl</span><span aria-hidden="true" style="margin: 0 8px">›</span><span aria-current="page" style="color: #F6E9E4">Takıma Katıl</span></nav>
-<h1 style="margin: 0; font-size: clamp(56px, 7vw, 104px); line-height: 0.9; font-weight: 800; font-stretch: 70%; letter-spacing: -0.01em; color: #F6E9E4">Takıma Katıl</h1>
+<nav class="crumb" aria-label="Gezinti yolu" style="font-size: 15px; color: var(--accent-soft); margin-bottom: 16px"><a href="/tr">Cartesian Robotics</a><span aria-hidden="true" style="margin: 0 8px">›</span><span>Katıl</span><span aria-hidden="true" style="margin: 0 8px">›</span><span aria-current="page" style="color: var(--cream)">Takıma Katıl</span></nav>
+<h1 style="margin: 0; font-size: clamp(56px, 7vw, 104px); line-height: 0.9; font-weight: 800; font-stretch: 70%; letter-spacing: -0.01em; color: var(--cream)">Takıma Katıl</h1>
 </div>
 </section>
 
@@ -64,15 +60,15 @@
 <section style="max-width: 1240px; margin: 0 auto; padding: 88px 32px 112px; display: flex; flex-wrap: wrap; gap: 48px 72px">
 
 <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
-<div style="background: #F7F9F7; padding: 4px 0">
-<p style="margin: 0 0 10px; font-size: 16px; color: #832A22">Üye ol</p>
-<h2 style="margin: 0; font-size: clamp(44px, 5vw, 72px); line-height: 0.92; font-weight: 800; font-stretch: 70%; color: #3D3532">Nasıl katılırsınız?</h2>
+<div style="background: var(--paper); padding: 4px 0">
+<p style="margin: 0 0 10px; font-size: 16px; color: var(--accent)">Üye ol</p>
+<h2 style="margin: 0; font-size: clamp(44px, 5vw, 72px); line-height: 0.92; font-weight: 800; font-stretch: 70%; color: var(--charcoal)">Nasıl katılırsınız?</h2>
 </div>
-<ol style="margin: 0; padding: 0; list-style: none; background: #F7F9F7; border-top: 2px solid #3D3532"><li style="padding: 18px 0; border-bottom: 1px solid #CFDDD6; display: flex; gap: 16px"><b style="font-size: 28px; line-height: 1; font-weight: 800; font-stretch: 70%; color: #832A22">01</b><span><strong style="display: block; font-size: 19px">İlgini bildir</strong><span class="dd" style="font-size: 17px">Formu doldur; kim olduğunu ve seni en çok hangi alanın heyecanlandırdığını bilelim.</span></span></li><li style="padding: 18px 0; border-bottom: 1px solid #CFDDD6; display: flex; gap: 16px"><b style="font-size: 28px; line-height: 1; font-weight: 800; font-stretch: 70%; color: #832A22">02</b><span><strong style="display: block; font-size: 19px">Moodle görevlerini tamamla</strong><span class="dd" style="font-size: 17px">Bir Moodle daveti alacaksın. Verilen görevleri kendi hızında tamamla.</span></span></li><li style="padding: 18px 0; border-bottom: 1px solid #CFDDD6; display: flex; gap: 16px"><b style="font-size: 28px; line-height: 1; font-weight: 800; font-stretch: 70%; color: #832A22">03</b><span><strong style="display: block; font-size: 19px">Mülakat</strong><span class="dd" style="font-size: 17px">Takım liderlerimiz başvurunu inceleyip kısa bir mülakat için seninle iletişime geçecek.</span></span></li><li style="padding: 18px 0; border-bottom: 1px solid #CFDDD6; display: flex; gap: 16px"><b style="font-size: 28px; line-height: 1; font-weight: 800; font-stretch: 70%; color: #832A22">04</b><span><strong style="display: block; font-size: 19px">Cartesian’a hoş geldin!</strong><span class="dd" style="font-size: 17px">Seçilirsen takıma alınır ve becerilerine uygun bir alt takımla eşleştirilirsin.</span></span></li></ol>
+<ol style="margin: 0; padding: 0; list-style: none; background: var(--paper); border-top: 2px solid var(--charcoal)"><li style="padding: 18px 0; border-bottom: 1px solid var(--grid); display: flex; gap: 16px"><b style="font-size: 28px; line-height: 1; font-weight: 800; font-stretch: 70%; color: var(--accent)">01</b><span><strong style="display: block; font-size: 19px">İlgini bildir</strong><span class="dd" style="font-size: 17px">Formu doldur; kim olduğunu ve seni en çok hangi alanın heyecanlandırdığını bilelim.</span></span></li><li style="padding: 18px 0; border-bottom: 1px solid var(--grid); display: flex; gap: 16px"><b style="font-size: 28px; line-height: 1; font-weight: 800; font-stretch: 70%; color: var(--accent)">02</b><span><strong style="display: block; font-size: 19px">Moodle görevlerini tamamla</strong><span class="dd" style="font-size: 17px">Bir Moodle daveti alacaksın. Verilen görevleri kendi hızında tamamla.</span></span></li><li style="padding: 18px 0; border-bottom: 1px solid var(--grid); display: flex; gap: 16px"><b style="font-size: 28px; line-height: 1; font-weight: 800; font-stretch: 70%; color: var(--accent)">03</b><span><strong style="display: block; font-size: 19px">Mülakat</strong><span class="dd" style="font-size: 17px">Takım liderlerimiz başvurunu inceleyip kısa bir mülakat için seninle iletişime geçecek.</span></span></li><li style="padding: 18px 0; border-bottom: 1px solid var(--grid); display: flex; gap: 16px"><b style="font-size: 28px; line-height: 1; font-weight: 800; font-stretch: 70%; color: var(--accent)">04</b><span><strong style="display: block; font-size: 19px">Cartesian’a hoş geldin!</strong><span class="dd" style="font-size: 17px">Seçilirsen takıma alınır ve becerilerine uygun bir alt takımla eşleştirilirsin.</span></span></li></ol>
 </div>
 
-<form id="join-form" novalidate style="flex: 1.4 1 520px; min-width: 0; align-self: flex-start; background: #FFFFFF; border: 1px solid #CFDDD6; border-radius: 4px; padding: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
-<h2 style="grid-column: 1 / -1; margin: 0 0 4px; font-size: 32px; line-height: 1; font-weight: 800; font-stretch: 72%; color: #1F1B1A">Katılım Başvurusu</h2>
+<form id="join-form" novalidate style="flex: 1.4 1 520px; min-width: 0; align-self: flex-start; background: #FFFFFF; border: 1px solid var(--grid); border-radius: 4px; padding: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
+<h2 style="grid-column: 1 / -1; margin: 0 0 4px; font-size: 32px; line-height: 1; font-weight: 800; font-stretch: 72%; color: var(--ink)">Katılım Başvurusu</h2>
 <div>
 <label class="lb" for="jn-name">Ad soyad *</label>
 <input id="jn-name" class="fld" type="text" autocomplete="name" placeholder="Adınız" name="name" aria-invalid="false">
@@ -101,21 +97,21 @@
 <button class="go" type="submit">Başvuruyu gönder</button>
 <p role="status" id="join-form-sent" hidden style="margin: 0; font-size: 16px; font-weight: 600; color: #0F6E56">Başvuru gönderildi! Moodle davetiyeni birkaç gün içinde göndereceğiz.</p>
 </div>
-<p style="grid-column: 1 / -1; margin: 0; font-size: 14px; color: #5C5450">Bilgilerinizi yalnızca size yanıt vermek için kullanırız. Ayrıntılar için <a href="/tr/privacy">Gizlilik Politikası</a> ve <a href="/tr/privacy#tr">KVKK Aydınlatma Metni</a> sayfalarına bakabilirsiniz.</p>
+<p style="grid-column: 1 / -1; margin: 0; font-size: 14px; color: var(--muted)">Bilgilerinizi yalnızca size yanıt vermek için kullanırız. Ayrıntılar için <a href="/tr/privacy">Gizlilik Politikası</a> ve <a href="/tr/privacy#tr">KVKK Aydınlatma Metni</a> sayfalarına bakabilirsiniz.</p>
 </form>
 
 </section>
 </main>
 
-<footer id="contact" class="foot" style="background: #6E231D; color: #EDCFC8">
+<footer id="contact" class="foot" style="background: var(--accent-dark); color: var(--cream-2)">
 <div style="max-width: 1240px; margin: 0 auto; padding: 64px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px 64px">
 <div style="flex: 1.4 1 300px; min-width: 0">
 <img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height: 40px; width: auto; display: block; margin-bottom: 20px" width="640" height="182">
 <p style="margin: 0 0 14px; max-width: 26em; font-size: 15px; line-height: 1.65">Düşünmenin ve üretmenin gücüne inanan, öğrenci liderliğindeki bir FTC robotik takımı.</p>
-<p style="margin: 0; font-size: 22px; font-weight: 700; font-style: italic; font-stretch: 80%; color: #F6E9E4">"Düşünüyorum, öyleyse yapabilirim."</p>
+<p style="margin: 0; font-size: 22px; font-weight: 700; font-style: italic; font-stretch: 80%; color: var(--cream)">"Düşünüyorum, öyleyse yapabilirim."</p>
 </div>
 <nav aria-label="Hızlı bağlantılar" style="flex: 0 1 200px; font-size: 15px; line-height: 2">
-<h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 700; color: #F6E9E4">Hızlı bağlantılar</h2>
+<h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 700; color: var(--cream)">Hızlı bağlantılar</h2>
 <a href="/tr/awards" style="display: block">Takım</a>
 <a href="/tr#robots" style="display: block">Robotlarımız</a>
 <a href="/tr/portfolio" style="display: block">Portfolyo</a>
@@ -128,12 +124,12 @@
 <a href="/tr/ask-descartes" style="display: block">Descartes'a Sor</a>
 </nav>
 <div style="flex: 1 1 260px; min-width: 0; font-size: 15px; line-height: 1.7">
-<h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 700; color: #F6E9E4">İletişim</h2>
+<h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 700; color: var(--cream)">İletişim</h2>
 <p style="margin: 0 0 12px">ODTÜ Geliştirme Vakfı Ankara Okulları<br>Üniversiteler, İhsan Doğramacı Blv No:5,<br>06800 Çankaya/Ankara</p>
 <p style="margin: 0"><a href="mailto:cartesian25153@gmail.com">cartesian25153@gmail.com</a><br><a href="https://instagram.com/cartesian25153">@cartesian25153</a></p>
 </div>
 </div>
-<div style="max-width: 1240px; margin: 0 auto; padding: 20px 32px 32px; border-top: 1px solid #8A3A32; font-size: 14px; color: #E2B9B1">© 2026 Cartesian Robotics #25153. Tüm hakları saklıdır.<span aria-hidden="true" style="margin: 0 10px">·</span><a href="/tr/privacy" style="color: #E2B9B1">Gizlilik &amp; Çerezler</a><span aria-hidden="true" style="margin: 0 10px">·</span><button type="button" onclick="window.cartesianCookieSettings &amp;&amp; window.cartesianCookieSettings()" style="font: inherit; color: #E2B9B1; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer">Çerez ayarları</button></div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 20px 32px 32px; border-top: 1px solid var(--accent-mid); font-size: 14px; color: var(--accent-soft)">© 2026 Cartesian Robotics #25153. Tüm hakları saklıdır.<span aria-hidden="true" style="margin: 0 10px">·</span><a href="/tr/privacy" style="color: var(--accent-soft)">Gizlilik &amp; Çerezler</a><span aria-hidden="true" style="margin: 0 10px">·</span><button type="button" onclick="window.cartesianCookieSettings &amp;&amp; window.cartesianCookieSettings()" style="font: inherit; color: var(--accent-soft); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer">Çerez ayarları</button></div>
 </footer>
 
 </div>
@@ -181,6 +177,6 @@
   });
 })();
 </script> <script defer src="/ui-assets/descartes.js?v=4"></script>
-<script defer src="/ui-assets/extras.js?v=4"></script>
+<script defer src="/ui-assets/extras.js?v=5"></script>
 </body>
 </html>

@@ -122,4 +122,13 @@
     b.onclick = () => b.setAttribute('aria-expanded', String(hdr.classList.toggle('menu-open')))
     mnav.parentNode.insertBefore(b, mnav)
   }
+  // Fade-in for blocks that start below the fold (CSS: .rv/.in in site.css; off for reduced-motion).
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches && document.querySelector('link[href*="site.css"]')) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) }
+    }), { rootMargin: '0px 0px -8% 0px' })
+    document.querySelectorAll('.rb, .pc, .sec, .rbs-head, .proof-in').forEach((n) => {
+      if (n.getBoundingClientRect().top > innerHeight) { n.classList.add('rv'); io.observe(n) }
+    })
+  }
 })()

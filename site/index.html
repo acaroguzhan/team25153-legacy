@@ -7,30 +7,30 @@
 <title>Cartesian Robotics #25153 - </title>
 
 <link rel="preload" href="/ui-assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/ui-assets/fonts.css?v=1">
-<link rel="stylesheet" href="/ui-assets/site.css?v=1">
+<link rel="stylesheet" href="/ui-assets/theme.css?v=1">
+<link rel="stylesheet" href="/ui-assets/site.css?v=3">
 <style>
-.navlink{color:#F6E9E4;text-decoration:none}
+.navlink{color:var(--cream);text-decoration:none}
 .navlink:hover{color:#FFFFFF;text-decoration:underline}
-.foot a{color:#F6E9E4;text-decoration:none}
+.foot a{color:var(--cream);text-decoration:none}
 .foot a:hover{color:#FFFFFF;text-decoration:underline}
 
-.rc{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 16px 22px;background:rgba(255,255,255,0.5);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);box-shadow:0 0 0 0.5px #CFDDD6;text-decoration:none;color:#1F1B1A}
+.rc{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 16px 22px;background:rgba(255,255,255,0.5);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);box-shadow:0 0 0 0.5px var(--grid);text-decoration:none;color:var(--ink)}
 .rc:hover .rn{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-.rc:focus-visible{outline:3px solid #3D3532;outline-offset:-3px}
+.rc:focus-visible{outline:3px solid var(--charcoal);outline-offset:-3px}
 .ri{width:100%;height:120px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
 .ri img{display:block;max-width:100%;max-height:100%;object-fit:contain}
-.rs{margin:0 0 4px;font-size:13px;font-weight:600;color:#832A22;font-variant-numeric:tabular-nums}
-.rn{margin:0;font-size:26px;line-height:1;font-weight:800;font-stretch:75%;color:#832A22}
-.rd{display:block;width:20px;height:2px;background:#E2B9B1;margin:10px auto 8px}
-.rg{margin:0;font-size:12px;color:#5C5450}
+.rs{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.rn{margin:0;font-size:26px;line-height:1;font-weight:800;font-stretch:75%;color:var(--accent)}
+.rd{display:block;width:20px;height:2px;background:var(--accent-soft);margin:10px auto 8px}
+.rg{margin:0;font-size:12px;color:var(--muted)}
 
 /* KABOOM Starterbot popup */
 #kaboom-popup-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(14,46,56,.72);opacity:1;visibility:visible;transition:opacity .2s ease,visibility .2s ease}
 #kaboom-popup-overlay.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
-#kaboom-popup{position:relative;width:min(560px,100%);box-sizing:border-box;padding:38px 34px 30px;border:3px solid #832A22;border-radius:8px;background:#F7F9F7;color:#1F1B1A;box-shadow:12px 12px 0 #E2B9B1;font-family:'Archivo','Helvetica Neue',Arial,sans-serif;text-align:center}
-#kaboom-popup .popup-eyebrow{margin:0 0 12px;color:#5C5450;font-size:13px;font-weight:700;letter-spacing:.14em}
-#kaboom-popup h2{margin:0 0 14px;color:#832A22;font-size:clamp(42px,10vw,68px);line-height:.9;font-weight:800;letter-spacing:-.02em}
+#kaboom-popup{position:relative;width:min(560px,100%);box-sizing:border-box;padding:38px 34px 30px;border:3px solid var(--accent);border-radius:8px;background:var(--paper);color:var(--ink);box-shadow:12px 12px 0 var(--accent-soft);font-family:'Archivo','Helvetica Neue',Arial,sans-serif;text-align:center}
+#kaboom-popup .popup-eyebrow{margin:0 0 12px;color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.14em}
+#kaboom-popup h2{margin:0 0 14px;color:var(--accent);font-size:clamp(42px,10vw,68px);line-height:.9;font-weight:800;letter-spacing:-.02em}
 #kaboom-popup .popup-image{
 display:block;
 width:100%;
@@ -41,42 +41,42 @@ margin:0 auto 20px;
 background:transparent;
 mix-blend-mode:multiply;
 }
-#kaboom-popup p.popup-description{margin:0 auto 24px;max-width:30em;font-size:17px;line-height:1.5;color:#3D3532}
-#kaboom-popup-close{position:absolute;top:8px;right:12px;border:0;background:transparent;color:#832A22;cursor:pointer;font-size:32px;line-height:1;padding:4px 8px}
-#kaboom-popup-close:hover{color:#6E231D}
-#kaboom-popup-action{display:inline-block;border:0;border-radius:4px;background:#832A22;color:#F6E9E4;text-decoration:none;cursor:pointer;font:600 16px 'Archivo','Helvetica Neue',Arial,sans-serif;padding:13px 24px;transition:background .2s ease}
-#kaboom-popup-action:hover{background:#6E231D;color:#FFFFFF}
-#kaboom-popup-dismiss{display:block;margin:14px auto 0;border:0;background:transparent;color:#5C5450;cursor:pointer;font:500 14px 'Archivo','Helvetica Neue',Arial,sans-serif;padding:6px 12px}
+#kaboom-popup p.popup-description{margin:0 auto 24px;max-width:30em;font-size:17px;line-height:1.5;color:var(--charcoal)}
+#kaboom-popup-close{position:absolute;top:8px;right:12px;border:0;background:transparent;color:var(--accent);cursor:pointer;font-size:32px;line-height:1;padding:4px 8px}
+#kaboom-popup-close:hover{color:var(--accent-dark)}
+#kaboom-popup-action{display:inline-block;border:0;border-radius:4px;background:var(--accent);color:var(--cream);text-decoration:none;cursor:pointer;font:600 16px 'Archivo','Helvetica Neue',Arial,sans-serif;padding:13px 24px;transition:background .2s ease}
+#kaboom-popup-action:hover{background:var(--accent-dark);color:#FFFFFF}
+#kaboom-popup-dismiss{display:block;margin:14px auto 0;border:0;background:transparent;color:var(--muted);cursor:pointer;font:500 14px 'Archivo','Helvetica Neue',Arial,sans-serif;padding:6px 12px}
 #kaboom-popup-dismiss:hover{text-decoration:underline}
 
 @media(max-width:600px){
-#kaboom-popup{padding:38px 22px 26px;box-shadow:7px 7px 0 #E2B9B1}
+#kaboom-popup{padding:38px 22px 26px;box-shadow:7px 7px 0 var(--accent-soft)}
 #kaboom-popup .popup-image{height:150px}
 #kaboom-popup p.popup-description{font-size:16px}
 }
 
 
-.rbs{position:relative;overflow:hidden;background:#F7F9F7;border-top:1px solid #CFDDD6;border-bottom:1px solid #CFDDD6}
+.rbs{position:relative;overflow:hidden;background:var(--paper);border-top:1px solid var(--grid);border-bottom:1px solid var(--grid)}
 .rbs-in{position:relative;max-width:1240px;margin:0 auto;padding:72px 32px 76px}
 .rbs-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:34px}
-.rbs-head h2{margin:0;font-size:clamp(40px,4.6vw,64px);line-height:.95;font-weight:800;font-stretch:72%;color:#1F1B1A}
+.rbs-head h2{margin:0;font-size:clamp(40px,4.6vw,64px);line-height:.95;font-weight:800;font-stretch:72%;color:var(--ink)}
 .rbs-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 28px}
 .rb-hornet{order:1}.rb-kaboom{order:2}.rb-cerberon{order:3}.rb-hilda{order:4}.rb-x{order:5}
 .rbs .rb-cap h3{font-size:clamp(28px,2.5vw,36px)}
-.rb{display:block;color:#1F1B1A;text-decoration:none}
-.rb-img{position:relative;height:340px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:22px;border-bottom:2px solid #CFDDD6;transition:border-color .2s}
+.rb{display:block;color:var(--ink);text-decoration:none}
+.rb-img{position:relative;height:340px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:22px;border-bottom:2px solid var(--grid);transition:border-color .2s}
 .rb-img:after{content:"";position:absolute;left:14%;right:14%;bottom:12px;height:30px;background:radial-gradient(ellipse at center,rgba(28,36,51,.24),rgba(28,36,51,0) 70%);filter:blur(5px)}
 .rb-img img{position:relative;z-index:1;display:block;max-width:96%;max-height:300px;width:auto;height:auto;transition:transform .25s}
-.rb:hover .rb-img{border-color:#832A22}.rb:hover .rb-img img{transform:translateY(-6px) scale(1.03)}
-.rb:focus-visible{outline:3px solid #3D3532;outline-offset:6px}
+.rb:hover .rb-img{border-color:var(--accent)}.rb:hover .rb-img img{transform:translateY(-6px) scale(1.03)}
+.rb:focus-visible{outline:3px solid var(--charcoal);outline-offset:6px}
 .rb-cap{padding-top:26px}
 .rb-cap p{margin:0}
-.rb-cap .t{font-size:17px;font-weight:700;color:#1F1B1A}
-.rb-cap h3{margin:8px 0 8px;font-size:clamp(34px,3vw,42px);line-height:1;font-weight:800;font-stretch:70%;text-transform:uppercase;letter-spacing:.01em;color:#1F1B1A}
-.rb:hover .rb-cap h3{color:#832A22}
-.rb-cap .g{font-size:17px;line-height:1.4;font-weight:600;color:#3D3532}
-.rb-cap .y{margin-top:12px;font-size:15px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#5C5450}
-.rbs-more{margin:46px 0 0;padding-top:20px;border-top:1px solid #CFDDD6;font-size:17px;color:#3D3532}
+.rb-cap .t{font-size:17px;font-weight:700;color:var(--ink)}
+.rb-cap h3{margin:8px 0 8px;font-size:clamp(34px,3vw,42px);line-height:1;font-weight:800;font-stretch:70%;text-transform:uppercase;letter-spacing:.01em;color:var(--ink)}
+.rb:hover .rb-cap h3{color:var(--accent)}
+.rb-cap .g{font-size:17px;line-height:1.4;font-weight:600;color:var(--charcoal)}
+.rb-cap .y{margin-top:12px;font-size:15px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.rbs-more{margin:46px 0 0;padding-top:20px;border-top:1px solid var(--grid);font-size:17px;color:var(--charcoal)}
 .rbs-more a{font-weight:700}
 @media(max-width:1100px){.rbs .rb-cap h3{font-size:clamp(34px,3vw,42px)}.rbs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 36px}.rb-img{height:340px}.rb-img img{max-height:300px}}
 @media(max-width:640px){.rbs-grid{grid-template-columns:1fr;gap:44px}.rb-img{height:300px}.rb-img img{max-height:260px}.rbs-in{padding:56px 20px 60px}.rbs-more{display:none}}
@@ -147,9 +147,9 @@ Maybe later
 })();
 </script>
 
-<div style="font-family:'Archivo','Helvetica Neue',Arial,sans-serif;color:#1F1B1A;font-size:17px;line-height:1.6">
+<div style="font-family:'Archivo','Helvetica Neue',Arial,sans-serif;color:var(--ink);font-size:17px;line-height:1.6">
 
-<header style="background:#832A22;border-bottom:1px solid #6E231D">
+<header style="background:var(--accent);border-bottom:1px solid var(--accent-dark)">
 <div style="max-width:1240px;margin:0 auto;padding:18px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px">
 
 <a href="/" aria-label="Cartesian Robotics home" style="display:block;line-height:0">
@@ -171,19 +171,19 @@ Maybe later
 </div>
 </header>
 
-<section style="background:#832A22;color:#F6E9E4;overflow:hidden">
-<div style="max-width:1240px;margin:0 auto;padding:64px 32px 0;display:flex;flex-wrap:wrap;align-items:flex-end;gap:32px 56px">
+<section style="background:var(--accent);color:var(--cream);overflow:hidden">
+<div style="max-width:1240px;margin:0 auto;padding:56px 32px 0;display:flex;flex-wrap:wrap;align-items:flex-end;gap:32px 56px">
 
 <div style="flex:1 1 520px;min-width:0;padding-bottom:80px">
-<h1 style="margin:0 0 28px;font-size:clamp(56px,7.4vw,112px);line-height:.9;font-weight:800;font-stretch:70%;letter-spacing:-.01em;color:#F6E9E4">I think, therefore I can.</h1>
-<p style="margin:0 0 32px;max-width:30em;font-size:20px;line-height:1.5;color:#EDCFC8">Cartesian Robotics is FTC team #25153: more than 25 students in Ankara who think a problem through, then build the answer.</p>
-<a href="/awards" style="display:inline-block;background:#E2B9B1;color:#3A1512;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:4px">Meet the team</a>
+<h1 style="margin:0 0 28px;font-size:clamp(56px,7vw,104px);line-height:.9;font-weight:800;font-stretch:70%;letter-spacing:-.01em;color:var(--cream)">I think, therefore I can.</h1>
+<p style="margin:0 0 32px;max-width:30em;font-size:20px;line-height:1.5;color:var(--cream-2)">Cartesian Robotics is FTC team #25153: more than 25 students in Ankara who think a problem through, then build the answer.</p>
+<a href="/awards" style="display:inline-block;background:var(--accent-soft);color:#3A1512;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:4px">Meet the team</a>
 </div>
 
 <div style="flex:1 1 360px;min-width:0;display:flex;justify-content:center;align-self:flex-end;position:relative">
 <img src="/ui-assets/descartes-cutout-clean.webp" alt="Illustration of René Descartes, the team mascot" style="display:block;width:auto;max-width:100%;height:clamp(340px,40vw,560px);object-fit:contain;object-position:bottom" width="820" height="934">
-<div style="position:absolute;left:0;bottom:40px;background:#F6E9E4;color:#832A22;padding:10px 16px 8px;border-radius:2px">
-<p style="margin:0;font-size:14px;color:#6E231D">Team</p>
+<div style="position:absolute;left:0;bottom:40px;background:var(--cream);color:var(--accent);padding:10px 16px 8px;border-radius:2px">
+<p style="margin:0;font-size:14px;color:var(--accent-dark)">Team</p>
 <p style="margin:0;font-size:40px;line-height:.95;font-weight:800;font-stretch:70%;font-variant-numeric:tabular-nums">#25153</p>
 </div>
 </div>
@@ -193,6 +193,9 @@ Maybe later
 
 <main class="paper">
 
+<!--stats:start-->
+<section class="proof" aria-label="Track record"><div class="proof-in"><div class="pf"><b>15</b><span>Awards</span></div><div class="pf"><b>3</b><span>Seasons</span></div><div class="pf"><b>1</b><span>FIRST Championship award</span></div><a class="pf-go" href="/awards">All awards →</a></div></section>
+<!--stats:end-->
 <section id="robots" class="rbs">
 <div class="rbs-in">
 
@@ -228,19 +231,19 @@ Maybe later
 </div>
 </section>
 
-<section style="background:#FFFFFF;border-top:1px solid #CFDDD6;border-bottom:1px solid #CFDDD6">
+<section style="background:#FFFFFF;border-top:1px solid var(--grid);border-bottom:1px solid var(--grid)">
 <div style="max-width:1240px;margin:0 auto;padding:96px 32px;display:flex;flex-wrap:wrap;gap:32px 80px">
 
 <div style="flex:1 1 320px;min-width:0">
-<p style="margin:0 0 10px;font-size:16px;color:#832A22">Our mission</p>
-<h2 style="margin:0;font-size:clamp(44px,5vw,72px);line-height:.92;font-weight:800;font-stretch:70%;color:#3D3532">Not Just Building Robots</h2>
+<p style="margin:0 0 10px;font-size:16px;color:var(--accent)">Our mission</p>
+<h2 style="margin:0;font-size:clamp(44px,5vw,72px);line-height:.92;font-weight:800;font-stretch:70%;color:var(--charcoal)">Not Just Building Robots</h2>
 </div>
 
 <div style="flex:1.4 1 480px;min-width:0;max-width:38em">
 <p style="margin:0 0 16px">René Descartes argued that he must exist because he could think. Our motto takes that one step further: think a problem through, and you can build the answer to it.</p>
 <p style="margin:0 0 16px">Since 2022 we've turned that order into a structured design process that every new member learns. We use it to teach middle school students engineering, creativity, strategy and teamwork, and to spread STEM culture in our community.</p>
 <p style="margin:0 0 16px">We're proud of our national and international results, but we measure success by the students we inspire.</p>
-<p style="margin:0;font-size:22px;line-height:1.4;font-weight:600;color:#832A22">For us, robotics is not just about building robots - it is about thinking, producing, and inspiring.</p>
+<p style="margin:0;font-size:22px;line-height:1.4;font-weight:600;color:var(--accent)">For us, robotics is not just about building robots - it is about thinking, producing, and inspiring.</p>
 </div>
 
 </div>
@@ -250,37 +253,37 @@ Maybe later
 
 <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 48px;margin-bottom:36px">
 <div>
-<p style="margin:0 0 10px;font-size:16px;color:#832A22">Proudly supported by</p>
-<h2 style="margin:0;font-size:clamp(40px,4.6vw,64px);line-height:.95;font-weight:800;font-stretch:72%;color:#3D3532">Our Sponsors &amp; Partners</h2>
+<p style="margin:0 0 10px;font-size:16px;color:var(--accent)">Proudly supported by</p>
+<h2 style="margin:0;font-size:clamp(40px,4.6vw,64px);line-height:.95;font-weight:800;font-stretch:72%;color:var(--charcoal)">Our Sponsors &amp; Partners</h2>
 </div>
 </div>
 
-<div style="border-top:2px solid #3D3532;padding-top:16px;background:#F7F9F7">
+<div style="border-top:2px solid var(--charcoal);padding-top:16px;background:var(--paper)">
 <!--sponsors:start-->
-<p style="margin:0 0 16px;font-size:15px;color:#5C5450">Major partners</p>
+<p style="margin:0 0 16px;font-size:15px;color:var(--muted)">Major partners</p>
 
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px">
-<div style="background:#FFFFFF;border:1px solid #CFDDD6;border-radius:2px;height:128px;display:flex;align-items:center;justify-content:center">
+<div style="background:#FFFFFF;border:1px solid var(--grid);border-radius:2px;height:128px;display:flex;align-items:center;justify-content:center">
 <img src="/ui-assets/sponsor-yamanturk.jpg" alt="Yamantürk Vakfı" style="height:100px;width:auto;max-width:90%" width="270" height="130" loading="lazy" decoding="async">
 </div>
-<div style="background:#FFFFFF;border:1px solid #CFDDD6;border-radius:2px;height:128px;display:flex;align-items:center;justify-content:center">
+<div style="background:#FFFFFF;border:1px solid var(--grid);border-radius:2px;height:128px;display:flex;align-items:center;justify-content:center">
 <img src="/ui-assets/sponsor-pasifik.webp" alt="Pasifik Teknoloji" style="height:48px;width:auto;max-width:80%" width="975" height="245" loading="lazy" decoding="async">
 </div>
 </div>
 
-<p style="margin:24px 0 12px;font-size:14px;color:#5C5450">Supporting partners</p>
+<p style="margin:24px 0 12px;font-size:14px;color:var(--muted)">Supporting partners</p>
 
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(197px,1fr));gap:16px">
-<div style="background:#FFFFFF;border:1px solid #CFDDD6;border-radius:2px;height:105px;display:flex;align-items:center;justify-content:center">
+<div style="background:#FFFFFF;border:1px solid var(--grid);border-radius:2px;height:105px;display:flex;align-items:center;justify-content:center">
 <img src="/ui-assets/sponsor-fabulab.webp" alt="FabuLab" style="height:57px;width:auto;max-width:80%" width="449" height="445" loading="lazy" decoding="async">
 </div>
-<div style="background:#FFFFFF;border:1px solid #CFDDD6;border-radius:2px;height:105px;display:flex;align-items:center;justify-content:center">
+<div style="background:#FFFFFF;border:1px solid var(--grid);border-radius:2px;height:105px;display:flex;align-items:center;justify-content:center">
 <img src="/ui-assets/sponsor-nfr-products.webp" alt="NFR Products" style="width:92%;height:auto;max-height:72px;object-fit:contain" width="1080" height="129" loading="lazy" decoding="async">
 </div>
-<div style="background:#FFFFFF;border:1px solid #CFDDD6;border-radius:2px;height:105px;display:flex;align-items:center;justify-content:center">
+<div style="background:#FFFFFF;border:1px solid var(--grid);border-radius:2px;height:105px;display:flex;align-items:center;justify-content:center">
 <img src="/ui-assets/sponsor-makinas-group.png" alt="Makinas Group" style="width:82px;height:82px;object-fit:contain" width="365" height="365" loading="lazy" decoding="async">
 </div>
-<div style="background:#FFFFFF;border:1px solid #CFDDD6;border-radius:2px;height:105px;display:flex;align-items:center;justify-content:center">
+<div style="background:#FFFFFF;border:1px solid var(--grid);border-radius:2px;height:105px;display:flex;align-items:center;justify-content:center">
 <img src="/ui-assets/sponsor-ruzgem.png" alt="RÜZGEM — METU Center for Wind Energy Research" style="width:88%;height:auto;max-height:72px;object-fit:contain" width="576" height="183" loading="lazy" decoding="async">
 </div>
 </div>
@@ -290,17 +293,17 @@ Maybe later
 
 </main>
 
-<footer id="contact" class="foot" style="background:#6E231D;color:#EDCFC8">
+<footer id="contact" class="foot" style="background:var(--accent-dark);color:var(--cream-2)">
 <div style="max-width:1240px;margin:0 auto;padding:64px 32px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px 64px">
 
 <div style="flex:1.4 1 300px;min-width:0">
 <img src="/ui-assets/wordmark-light.png" alt="Cartesian" style="height:40px;width:auto;display:block;margin-bottom:20px" width="640" height="182">
 <p style="margin:0 0 14px;max-width:26em;font-size:15px;line-height:1.65">A student-led FTC robotics team that believes in the power of thinking and creating.</p>
-<p style="margin:0;font-size:22px;font-weight:700;font-style:italic;font-stretch:80%;color:#F6E9E4">"I think, therefore I can."</p>
+<p style="margin:0;font-size:22px;font-weight:700;font-style:italic;font-stretch:80%;color:var(--cream)">"I think, therefore I can."</p>
 </div>
 
 <nav aria-label="Quick links" style="flex:0 1 200px;font-size:15px;line-height:2">
-<h2 style="margin:0 0 4px;font-size:16px;font-weight:700;color:#F6E9E4">Quick links</h2>
+<h2 style="margin:0 0 4px;font-size:16px;font-weight:700;color:var(--cream)">Quick links</h2>
 <a href="/awards" style="display:block">Team</a>
 <a href="#robots" style="display:block">Our Robots</a>
 <a href="/starterbot" style="display:block">KABOOM Starterbot</a>
@@ -315,7 +318,7 @@ Maybe later
 </nav>
 
 <div style="flex:1 1 260px;min-width:0;font-size:15px;line-height:1.7">
-<h2 style="margin:0 0 10px;font-size:16px;font-weight:700;color:#F6E9E4">Contact</h2>
+<h2 style="margin:0 0 10px;font-size:16px;font-weight:700;color:var(--cream)">Contact</h2>
 <p style="margin:0 0 12px">ODTÜ Geliştirme Vakfı Ankara Okulları<br>Üniversiteler, İhsan Doğramacı Blv No:5,<br>06800 Çankaya/Ankara</p>
 <p style="margin:0">
 <a href="mailto:cartesian25153@gmail.com">cartesian25153@gmail.com</a><br>
@@ -325,12 +328,12 @@ Maybe later
 
 </div>
 
-<div style="max-width:1240px;margin:0 auto;padding:20px 32px 32px;border-top:1px solid #8A3A32;font-size:14px;color:#E2B9B1">
+<div style="max-width:1240px;margin:0 auto;padding:20px 32px 32px;border-top:1px solid var(--accent-mid);font-size:14px;color:var(--accent-soft)">
 © 2026 Cartesian Robotics #25153. All rights reserved.
 <span aria-hidden="true" style="margin:0 10px">·</span>
-<a href="/privacy" style="color:#E2B9B1">Privacy &amp; Cookies</a>
+<a href="/privacy" style="color:var(--accent-soft)">Privacy &amp; Cookies</a>
 <span aria-hidden="true" style="margin:0 10px">·</span>
-<button type="button" onclick="window.cartesianCookieSettings &amp;&amp; window.cartesianCookieSettings()" style="font:inherit;color:#E2B9B1;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer">Cookie settings</button>
+<button type="button" onclick="window.cartesianCookieSettings &amp;&amp; window.cartesianCookieSettings()" style="font:inherit;color:var(--accent-soft);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer">Cookie settings</button>
 </div>
 </footer>
 
@@ -338,6 +341,6 @@ Maybe later
 
 <script defer src="/ui-assets/descartes.js?v=4"></script>
 
-<script defer src="/ui-assets/extras.js?v=4"></script>
+<script defer src="/ui-assets/extras.js?v=5"></script>
 </body>
 </html>
