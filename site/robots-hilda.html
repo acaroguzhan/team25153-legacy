@@ -61,6 +61,20 @@ a:focus-visible,button:focus-visible{outline:2px solid #3C4E6A;outline-offset:3p
 .nm{position:relative;display:inline-block}.nsub{display:none;position:absolute;left:-16px;top:100%;z-index:50;margin:0;padding:14px 0 0;list-style:none;min-width:210px}.nsub li{background:#6E231D}.nsub li:first-child{border-top:2px solid #E2B9B1}.nsub a{display:block;padding:11px 18px;white-space:nowrap;font-size:15px}.nsub a small{display:block;font-size:12px;color:#E2B9B1}.nsub a:hover,.nsub a:focus-visible{background:#832A22}.nm:hover .nsub,.nm:focus-within .nsub{display:block}
 .nbtn{font:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}.nm.open .nsub{display:block}
 .acct{display:inline-flex;align-items:center;margin-left:6px;color:#F6E9E4;line-height:0;border-radius:50%}.acct:hover{color:#FFFFFF}.acct svg{display:block}@media(max-width:760px){header>div{position:relative}.acct{position:absolute;top:18px;right:32px;margin:0}}
+
+/* 254-style season page: plate, resource pills, sticky section nav */
+.plate{position:relative;display:block;background:#FFFFFF;border:1px solid #CFDDD6;border-radius:4px;padding:28px 20px 46px;text-decoration:none}
+.plate img{margin:0 auto!important;max-height:380px!important}
+.plate-hint{position:absolute;right:14px;bottom:12px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4A5872}
+.plate:hover{border-color:#832A22}.plate:hover .plate-hint{color:#832A22}
+.res{display:flex;flex-wrap:wrap;gap:12px}
+.res .btn{border-radius:999px;padding:10px 18px;font-size:16px}
+.rsn{position:sticky;top:0;z-index:20;background:rgba(247,249,247,.95);backdrop-filter:blur(8px);border-bottom:1px solid #CFDDD6}
+.rsn ul{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:0 32px;list-style:none;overflow-x:auto}
+.rsn a{display:block;padding:15px 16px;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:#3C4E6A;text-decoration:none;border-bottom:3px solid transparent}
+.rsn a:hover{color:#832A22}.rsn a[aria-current="true"]{color:#1C2433;border-bottom-color:#832A22}
+.sec{scroll-margin-top:56px}
+@media(max-width:640px){.rsn ul{padding:0 12px}.rsn a{padding:14px 10px}}
 </style>
 <link rel="stylesheet" href="/ui-assets/descartes.css?v=4">
   <script defer src="/ui-assets/google-analytics.js"></script>
@@ -88,6 +102,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #3C4E6A;outline-offset:3p
 </header>
 
 <main class="paper">
+<nav class="rsn" aria-label="On this page"><ul><li><a href="#robot">The Robot</a></li><li><a href="#story">Naming story</a></li><li><a href="#media">Media</a></li><li><a href="#game">The Game</a></li></ul></nav>
 <div class="gut">
 
 <section class="hero">
@@ -97,15 +112,15 @@ a:focus-visible,button:focus-visible{outline:2px solid #3C4E6A;outline-offset:3p
 <h1 class="h1">HILDA<svg aria-hidden="true" width=".24em" height=".24em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M6 18 18 6M9 6h9v9"/></svg></h1>
 <p style="margin: 26px 0 14px; font-size: 18px; font-style: italic; color: #3C4E6A">"Into the Deep, Beyond All Limits."</p>
 <p style="margin: 0 0 28px; max-width: 33em"><strong>HILDA</strong> was built for the 2024–25 FTC INTO THE DEEP season. Featuring an innovative arm and intake system designed for submersible game pieces, HILDA demonstrated exceptional performance throughout the season.</p>
-<a class="btn" href="https://www.youtube.com/watch?v=ewlDPvRK4U4" target="_blank" rel="noopener noreferrer">Game reveal <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M6 18 18 6M9 6h9v9"/></svg></a>
+<div class="res"><a class="btn" href="https://www.youtube.com/watch?v=ewlDPvRK4U4" target="_blank" rel="noopener noreferrer">Game reveal <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M6 18 18 6M9 6h9v9"/></svg></a></div>
 </div>
 <div style="flex: 0 1 520px; min-width: 0; text-align: center">
-<img src="/ui-assets/hilda.webp" alt="CAD render of robot HILDA" style="display: block; max-width: 100%; max-height: 330px; margin: 0 auto 22px; object-fit: contain" width="527" height="533">
+<a class="plate" href="/ui-assets/hilda.webp" target="_blank" rel="noopener"><img src="/ui-assets/hilda.webp" alt="CAD render of robot HILDA" style="display: block; max-width: 100%; object-fit: contain" width="527" height="533"><span class="plate-hint">View full size ↗</span></a>
 <a class="cad" href="https://cad.onshape.com/documents/59d4dd560ed8f6b161234d3a/w/7b02d02a0c95d1329f080c57/e/2da5f71503c684e7cbee8b56?renderMode=0&amp;uiState=6af8c4270c66d948bd448f33" target="_blank" rel="noopener noreferrer">View CAD <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M6 18 18 6M9 6h9v9"/></svg></a>
 </div>
 </section>
 
-<section class="sec">
+<section class="sec" id="robot">
 <p class="lab">The Robot</p>
 <h2 class="h2">Specifications</h2>
 <div class="spec">
@@ -118,14 +133,14 @@ a:focus-visible,button:focus-visible{outline:2px solid #3C4E6A;outline-offset:3p
 </div>
 </section>
 
-<section class="sec">
+<section class="sec" id="story">
 <p class="lab">Naming story</p>
 <h2 class="h2">Why HILDA?</h2>
 
 <p style="margin: 0; max-width: 38em; font-size: 18px">HILDA stands for Highly Intelligent Linear Drive Assembly. The name captures both the clever engineering and the season's deep-sea theme, built to retrieve game pieces from below the surface.</p>
 </section>
 
-<section class="sec">
+<section class="sec" id="media">
 <p class="lab">Media</p>
 <h2 class="h2">Videos</h2>
 <div class="tabs" role="tablist" aria-label="Videos">
@@ -137,7 +152,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #3C4E6A;outline-offset:3p
 </div>
 </section>
 
-<section class="sec">
+<section class="sec" id="game">
 <p class="lab">The Game</p>
 <h2 class="h2">The Game</h2>
 <div class="game">
@@ -199,6 +214,6 @@ a:focus-visible,button:focus-visible{outline:2px solid #3C4E6A;outline-offset:3p
 })()
 </script>
 <script defer src="/ui-assets/descartes.js?v=4"></script>
-<script defer src="/ui-assets/extras.js?v=2"></script>
+<script defer src="/ui-assets/extras.js?v=3"></script>
 </body>
 </html>
