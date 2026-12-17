@@ -145,7 +145,7 @@
         "Lightweight Carbon Fiber Frame"
       ],
       "prev": {
-        "label": "X",
+        "label": "G.E.N.",
         "to": "/robots/centerstage"
       },
       "next": {
@@ -155,11 +155,11 @@
     },
     {
       "slug": "centerstage",
-      "name": "X",
+      "name": "G.E.N.",
       "year": "2023 \u2013 24",
       "competition": "FTC Centerstage",
       "tagline": "Precision on Every Axis.",
-      "description": "X was our breakthrough robot for the 2023\u201324 FTC Centerstage season. Named after the Cartesian coordinate axes, it embodies our team's identity through precise, coordinate-based movement and strategic gameplay.",
+      "description": "G.E.N. was our breakthrough robot for the 2023\u201324 FTC Centerstage season. Named after the Cartesian coordinate axes, it embodies our team's identity through precise, coordinate-based movement and strategic gameplay.",
       "whyTitle": "Why X?",
       "whyText": "X is named after the Cartesian axes \u2014 a direct nod to our team identity. The name reflects our philosophy: every move is calculated, every position is precise, and every strategy is data-driven.",
       "image": "/uploads/centerstage.png",
