@@ -89,6 +89,23 @@ mix-blend-mode:multiply;
 .rbs-more a{font-weight:700}
 @media(max-width:1100px){.rbs .rb-cap h3{font-size:clamp(34px,3vw,42px)}.rbs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 36px}.rb-img{height:340px}.rb-img img{max-height:300px}}
 @media(max-width:640px){.rbs-grid{grid-template-columns:1fr;gap:44px}.rb-img{height:300px}.rb-img img{max-height:260px}.rbs-in{padding:56px 20px 60px}.rbs-more{display:none}}
+/* robot selector: pale-blue band, eyebrow + big year, 3-up large renders */
+.rbs{background:#EDF3FA;border-color:#DCE5F0}
+.rbs-in:before{content:"2026";position:absolute;right:0;top:36px;font-size:clamp(200px,32vw,440px);font-weight:800;line-height:.8;letter-spacing:-.03em;color:#E0E8F2;pointer-events:none;user-select:none}
+.rbs-head,.rbs-grid{position:relative;z-index:1}
+.rbs-eye{margin:0 0 12px;font-size:15px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#3C5A8C}
+.rbs-head{align-items:flex-end;margin-bottom:56px}
+.rbs-head h2{color:#14171F}
+.rbs-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:64px 48px}
+.rb-hornet,.rb-kaboom,.rb-cerberon{grid-column:span 2}.rb-hilda,.rb-x{grid-column:span 3}
+.rb-img{height:clamp(300px,30vw,420px);padding-bottom:28px;border-bottom:1px solid #CBD6E4}
+.rb-img img{max-height:clamp(250px,26vw,370px)}
+.rb-cap{padding-top:28px}
+.rb-cap .t{font-size:18px;font-weight:600}
+.rb-cap .g{font-size:20px;font-weight:600;color:#1C2433}
+.rb-cap .y{font-weight:500;letter-spacing:.03em;color:#6B7585}
+@media(max-width:1100px){.rbs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 36px}.rb-hornet,.rb-kaboom,.rb-cerberon,.rb-hilda,.rb-x{grid-column:auto}}
+@media(max-width:640px){.rbs-grid{grid-template-columns:1fr}.rb-img{height:300px}.rb-img img{max-height:260px}.rbs-in:before{top:60px}}
 </style>
 
 <link rel="stylesheet" href="/ui-assets/descartes.css?v=4">
@@ -214,7 +231,7 @@ Belki sonra
 <div class="rbs-in">
 
 <div class="rbs-head">
-<h2>Robotlarımız</h2>
+<div><p class="rbs-eye">Bu sezon</p><h2>Robotlar</h2></div>
 <a href="/tr/portfolio" style="font-size:15px;font-weight:600">Portfolyolarımızı görün</a>
 </div>
 
