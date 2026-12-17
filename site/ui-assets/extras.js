@@ -20,8 +20,6 @@
 .x-bar{background:#1C2433;color:#F6E9E4;font:600 14px/1.4 Archivo,system-ui,sans-serif;padding:8px 16px;text-align:center}
 .x-bar a{color:#BFE6F2;margin-left:8px}
 .x-bar button{margin-left:12px;background:none;border:1px solid #F6E9E4;color:inherit;border-radius:4px;padding:2px 8px;cursor:pointer;font:inherit}
-.x-sbtn{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;text-decoration:none}
-.x-sbtn:hover{text-decoration:underline}
 .x-ov{position:fixed;inset:0;background:rgba(28,36,51,.6);z-index:9999;display:flex;align-items:flex-start;justify-content:center;padding:10vh 16px}
 .x-box{background:#fff;color:#1C2433;width:min(640px,100%);border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.35);font:16px/1.4 Archivo,system-ui,sans-serif;overflow:hidden}
 .x-box input{width:100%;box-sizing:border-box;border:0;border-bottom:1px solid #CFDDD6;padding:16px;font:inherit;outline:none}
@@ -114,12 +112,4 @@
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable
     if (((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !typing)) { e.preventDefault(); open() }
   })
-  // Button next to the EN/TR language link in the header.
-  const lang = document.querySelector('a[hreflang][title="English"], a[hreflang][title="Türkçe"]')
-  if (lang && lang.parentNode) {
-    const b = el('button', { type: 'button', class: 'navlink x-sbtn', 'aria-label': T.search, title: T.search + ' ( / )' }, '⌕')
-    b.style.cssText = 'font-size:20px;line-height:1;margin-left:14px'
-    b.onclick = open
-    lang.parentNode.insertBefore(b, lang.nextSibling)
-  }
 })()

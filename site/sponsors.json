@@ -1,0 +1,14 @@
+{
+  "tiers": [
+    { "id": "major", "label": { "en": "Major partners", "tr": "Ana ortaklar" }, "cardHeight": 128, "minCol": 240, "labelStyle": "margin:0 0 16px;font-size:15px;color:#4A5872" },
+    { "id": "supporting", "label": { "en": "Supporting partners", "tr": "Destekleyen ortaklar" }, "cardHeight": 105, "minCol": 197, "labelStyle": "margin:24px 0 12px;font-size:14px;color:#4A5872" }
+  ],
+  "sponsors": [
+    { "tier": "major", "file": "sponsor-yamanturk.jpg", "alt": { "en": "Yamantürk Vakfı", "tr": "Yamantürk Vakfı" }, "w": 270, "h": 130, "style": "height:100px;width:auto;max-width:90%" },
+    { "tier": "major", "file": "sponsor-pasifik.webp", "alt": { "en": "Pasifik Teknoloji", "tr": "Pasifik Teknoloji" }, "w": 975, "h": 245, "style": "height:48px;width:auto;max-width:80%" },
+    { "tier": "supporting", "file": "sponsor-fabulab.webp", "alt": { "en": "FabuLab", "tr": "FabuLab" }, "w": 449, "h": 445, "style": "height:57px;width:auto;max-width:80%" },
+    { "tier": "supporting", "file": "sponsor-nfr-products.webp", "alt": { "en": "NFR Products", "tr": "NFR Products" }, "w": 1080, "h": 129, "style": "width:92%;height:auto;max-height:72px;object-fit:contain" },
+    { "tier": "supporting", "file": "sponsor-makinas-group.png", "alt": { "en": "Makinas Group", "tr": "Makinas Group" }, "w": 365, "h": 365, "style": "width:82px;height:82px;object-fit:contain" },
+    { "tier": "supporting", "file": "sponsor-ruzgem.png", "alt": { "en": "RÜZGEM — METU Center for Wind Energy Research", "tr": "RÜZGEM — ODTÜ Rüzgâr Enerjisi Araştırma Merkezi" }, "w": 576, "h": 183, "style": "width:88%;height:auto;max-height:72px;object-fit:contain" }
+  ]
+}
