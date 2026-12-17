@@ -145,8 +145,8 @@ function apiKey() {
 const MODELS = [
   process.env.JUDGE_MODEL,
   process.env.DESCARTES_MODEL,
-  'google/gemma-4-31b-it:free',
-  'baidu/ernie-5.5-flash-preview:free',
+  'nvidia/nemotron-3-ultra-550b-a55b:free', // tested: returns clean JSON (~20 s)
+  'google/gemma-4-31b-it:free', // often 429 upstream
   'openrouter/free',
 ].filter(Boolean)
 
@@ -188,10 +188,11 @@ async function callModel(messages) {
             'HTTP-Referer': 'https://team25153.com',
             'X-Title': 'Cartesian Judge Room',
           },
-          body: JSON.stringify({ model, messages, temperature: 0.3, max_tokens: 1400 }),
+          body: JSON.stringify({ model, messages, temperature: 0.3, max_tokens: 3000 }),
         })
         if (!r.ok) {
           last = new Error(`${model}: HTTP ${r.status}`)
+          console.error('judge model failed', last.message)
           break // next model
         }
         const j = await r.json()
@@ -200,6 +201,7 @@ async function callModel(messages) {
         const b = text.lastIndexOf('}')
         if (a < 0 || b <= a) {
           last = new Error(`${model}: no JSON`)
+          console.error('judge model failed', last.message)
           continue
         }
         return JSON.parse(text.slice(a, b + 1))
