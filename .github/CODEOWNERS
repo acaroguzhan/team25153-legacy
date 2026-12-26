@@ -1,0 +1,7 @@
+* @acaroguzhan
+/server/ @acaroguzhan
+/.github/ @acaroguzhan
+/Dockerfile @acaroguzhan
+/docker/ @acaroguzhan
+/docker-compose*.yml @acaroguzhan
+/start.sh @acaroguzhan
