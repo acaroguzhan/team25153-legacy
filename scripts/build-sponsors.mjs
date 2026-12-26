@@ -7,7 +7,7 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
 
 const render = (lang) => S.tiers.map((t) => {
   const cards = S.sponsors.filter((s) => s.tier === t.id).map((s) =>
-    `<div style="background:#FFFFFF;border:1px solid #CFDDD6;border-radius:2px;height:${t.cardHeight}px;display:flex;align-items:center;justify-content:center">\n` +
+    `<div style="background:#FFFFFF;border:1px solid var(--grid);border-radius:2px;height:${t.cardHeight}px;display:flex;align-items:center;justify-content:center">\n` +
     `<img src="/ui-assets/${s.file}" alt="${esc(s.alt[lang])}" style="${s.style}" width="${s.w}" height="${s.h}" loading="lazy" decoding="async">\n</div>`).join('\n')
   return `<p style="${t.labelStyle}">${esc(t.label[lang])}</p>\n\n<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(${t.minCol}px,1fr));gap:16px">\n${cards}\n</div>`
 }).join('\n\n')
