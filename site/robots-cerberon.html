@@ -122,8 +122,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--charcoal);outline-o
 <p class="lab">Media</p>
 <h2 class="h2">Videos</h2>
 <div class="tabs" role="tablist" aria-label="Videos">
-<button type="button" class="tab" role="tab" aria-selected="true" data-v="reveal">Game reveal</button>
-<button type="button" class="tab" role="tab" aria-selected="false" data-v="action">Robot in action</button>
+<button type="button" class="tab" role="tab" aria-selected="true" data-v="action">Robot in action</button>
+<button type="button" class="tab" role="tab" aria-selected="false" data-v="reveal">Game reveal</button>
 </div>
 <div class="vid">
 <div class="stage" id="stage" style="background-image:url(/ui-assets/thumb-LCqWA6gSCXA.jpg);background-size:cover;background-position:center" data-id="LCqWA6gSCXA" data-title="2025–2026 DECODE presented by RTX Game Animation"><button type="button" aria-label="Play video: 2025–2026 DECODE presented by RTX Game Animation"><span class="play"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M8 5v14l11-7z"/></svg></span></button></div>
@@ -190,6 +190,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--charcoal);outline-o
   }
   stage.addEventListener('click', function (e) { if (e.target.closest('button')) play() })
   document.querySelectorAll('.tab').forEach(function (t) { t.addEventListener('click', function () { show(t) }) })
+  show(document.querySelector('.tab[aria-selected="true"]'))
 })()
 </script>
 <script defer src="/ui-assets/descartes.js?v=4"></script>

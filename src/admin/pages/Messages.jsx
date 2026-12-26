@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Loader2, MailIcon, InboxIcon } from 'lucide-react'
-import { api } from '../api'
+import { Loader2, MailIcon, InboxIcon, Download } from 'lucide-react'
+import { api, getToken } from '../api'
 
 export default function Messages() {
   const [messages, setMessages] = useState(null)
@@ -68,6 +68,14 @@ export default function Messages() {
               <p className="text-sm text-gray-700 whitespace-pre-wrap leading-relaxed border-t border-gray-100 pt-3">
                 {m.message}
               </p>
+              {m.file && (
+                <a
+                  href={`/message-files/${m.file.stored}?token=${getToken()}`}
+                  className="mt-3 flex w-fit items-center gap-1.5 text-sm font-semibold text-navy hover:underline"
+                >
+                  <Download size={14} /> {m.file.name} ({(m.file.size / 1024 / 1024).toFixed(1)} MB)
+                </a>
+              )}
               <a
                 href={`mailto:${m.email}?subject=${encodeURIComponent(`Re: ${m.subject}`)}`}
                 className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-crimson hover:underline"

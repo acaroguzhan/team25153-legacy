@@ -9,6 +9,16 @@
 <link rel="stylesheet" href="/ui-assets/theme.css?v=1">
 <link rel="stylesheet" href="/ui-assets/site.css?v=3">
 <style>
+.fld{display:block;width:100%;box-sizing:border-box;height:48px;padding:0 14px;font:inherit;font-size:17px;color:var(--ink);background:#FFFFFF;border:1px solid #A89F9A;border-radius:4px}
+.fld::placeholder{color:#8A817D}
+.fld:focus{outline:none;border-color:var(--charcoal);box-shadow:0 0 0 3px var(--accent-soft)}
+.err{margin:6px 0 0;font-size:14px;color:#A32D2D}
+.kgo{height:50px;padding:0 28px;border:0;border-radius:4px;background:var(--accent);color:var(--cream);font:inherit;font-size:17px;font-weight:600;cursor:pointer}
+.kgo:hover{background:var(--accent-dark)}
+.kgo:focus-visible{outline:3px solid var(--charcoal);outline-offset:2px}
+.kgo:disabled{opacity:.6;cursor:default}
+.fld.fl{height:auto;padding:11px 14px;font-size:15px;cursor:pointer}
+.fld.ta{height:160px;padding:12px 14px;resize:vertical;line-height:1.5}
 .card{display:flex;flex-direction:column;background:#FFFFFF;border:1px solid var(--grid);border-top:3px solid var(--accent);border-radius:4px;padding:30px 32px 32px}
 .go{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:var(--accent);color:var(--cream);text-decoration:none;font-weight:600;padding:13px 20px;border-radius:4px}
 .go:hover{background:var(--accent-dark);color:var(--cream)}
@@ -144,6 +154,57 @@ Koda bak
   </video>
 </section>
 
+<!-- Kaboom story form: posts to /api/messages (CMS > Messages) -->
+<section id="share" style="margin:64px 0 0">
+<div style="margin-bottom:20px">
+<p style="margin:0 0 8px;font-size:15px;font-weight:600;color:var(--accent)">KABOOM'U KULLANDINIZ MI?</p>
+<h2 style="margin:0 0 12px;font-size:clamp(36px,4vw,56px);line-height:.95;font-weight:800;font-stretch:70%;color:var(--charcoal)">Kaboom hikâyeni paylaş</h2>
+<p style="margin:0;max-width:40em;font-size:18px;line-height:1.55">KABOOM'u yaptınız ya da başlangıç noktası olarak mı kullandınız? Nasıl gittiğini ve neler yaptığınızı bize anlatın. Diğer takımların onunla neler yaptığını görmeyi çok seviyoruz.</p>
+</div>
+<form id="kaboom-form" novalidate style="max-width:882px;background:#FFFFFF;border:1px solid var(--grid);border-radius:4px;padding:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 20px">
+<div>
+<label class="lb" for="kb-team">Takım adı *</label>
+<input id="kb-team" class="fld" type="text" placeholder="Takımınızın adı" name="team" aria-invalid="false" aria-describedby="kaboom-form-err-team">
+<p class="err" id="kaboom-form-err-team" hidden>Takım adınızı yazın.</p>
+</div>
+<div>
+<label class="lb" for="kb-num">Takım numarası *</label>
+<input id="kb-num" class="fld" type="text" placeholder="örn. 12345" name="number" aria-invalid="false" aria-describedby="kaboom-form-err-number">
+<p class="err" id="kaboom-form-err-number" hidden>Takım numaranızı yazın.</p>
+</div>
+<div>
+<label class="lb" for="kb-name">Adınız <span style="font-weight:400;color:var(--muted)">(isteğe bağlı)</span></label>
+<input id="kb-name" class="fld" type="text" autocomplete="name" placeholder="Adınız Soyadınız" name="name" aria-invalid="false" aria-describedby="kaboom-form-err-name">
+</div>
+<div>
+<label class="lb" for="kb-email">E-posta *</label>
+<input id="kb-email" class="fld" type="email" autocomplete="email" placeholder="eposta@ornek.com" name="email" aria-invalid="false" aria-describedby="kaboom-form-err-email">
+<p class="err" id="kaboom-form-err-email" hidden>Geçerli bir e-posta adresi yazın.</p>
+</div>
+<div style="grid-column:1 / -1">
+<label class="lb" for="kb-story">Kaboom'u nasıl kullandınız? *</label>
+<textarea id="kb-story" class="fld ta" placeholder="Neler yaptınız ya da değiştirdiniz, turnuvalarda nasıl gitti, neyi geliştirirdiniz..." name="story" aria-invalid="false" aria-describedby="kaboom-form-err-story"></textarea>
+<p class="err" id="kaboom-form-err-story" hidden>Kaboom'u nasıl kullandığınızı anlatın.</p>
+</div>
+<div style="grid-column:1 / -1">
+<label class="lb" for="kb-link">Fotoğraf veya video bağlantısı <span style="font-weight:400;color:var(--muted)">(isteğe bağlı)</span></label>
+<input id="kb-link" class="fld" type="url" placeholder="https://..." name="link" aria-invalid="false" aria-describedby="kaboom-form-err-link">
+<p class="err" id="kaboom-form-err-link" hidden>http:// veya https:// ile başlayan tam bir bağlantı yazın.</p>
+</div>
+<div style="grid-column:1 / -1">
+<label class="lb" for="kb-file">Video dosyası <span style="font-weight:400;color:var(--muted)">(isteğe bağlı)</span></label>
+<input id="kb-file" class="fld fl" type="file" name="file" accept="video/*" aria-invalid="false" aria-describedby="kb-file-hint kaboom-form-err-file">
+<p id="kb-file-hint" style="margin:6px 0 0;font-size:14px;color:var(--muted)">En fazla 19 MB video (MP4, MOV...). Daha büyükse yukarıya bağlantısını yapıştırın.</p>
+<p class="err" id="kaboom-form-err-file" hidden>En fazla 19 MB bir video dosyası seçin.</p>
+</div>
+<div style="grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+<button class="kgo" type="submit">Hikâyeni gönder</button>
+<p role="status" id="kaboom-form-sent" hidden style="margin:0;font-size:16px;font-weight:600;color:#0F6E56">Teşekkürler! Hikâyen gönderildi.</p>
+</div>
+<p style="grid-column:1 / -1;margin:0;font-size:14px;color:var(--muted)">Bilgilerinizi yalnızca size cevap vermek için kullanırız. <a href="/tr/privacy">Gizlilik Politikası</a> · <a href="/tr/privacy#tr">KVKK Aydınlatma Metni</a>.</p>
+</form>
+</section>
+
 <p style="margin:40px 0 0;font-size:17px;color:var(--muted)">
 Yaparken takıldınız mı?
 <a href="/tr/ask-descartes">Descartes'a Sor</a> ya da
@@ -206,6 +267,60 @@ ODTÜ Geliştirme Vakfı Ankara Okulları<br>
 
 </div>
 
+<script>
+(function () {
+  var form = document.getElementById('kaboom-form');
+  if (!form) return;
+  var sent = document.getElementById('kaboom-form-sent');
+  var MAX = 19 * 1024 * 1024;
+  var rules = {
+    team: function (el) { return el.value.trim() !== ''; },
+    number: function (el) { return el.value.trim() !== ''; },
+    email: function (el) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()); },
+    story: function (el) { return el.value.trim() !== ''; },
+    link: function (el) { return el.value.trim() === '' || /^https?:\/\/\S+$/i.test(el.value.trim()); },
+    file: function (el) { var f = el.files[0]; return !f || (f.size <= MAX && /^video\//.test(f.type)); }
+  };
+  Object.keys(rules).forEach(function (k) {
+    var el = form.elements[k];
+    var clear = function () { el.setAttribute('aria-invalid', 'false'); document.getElementById('kaboom-form-err-' + k).hidden = true; sent.hidden = true; };
+    el.addEventListener('input', clear);
+    el.addEventListener('change', clear);
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = true, first = null;
+    Object.keys(rules).forEach(function (k) {
+      var el = form.elements[k];
+      var good = rules[k](el);
+      el.setAttribute('aria-invalid', good ? 'false' : 'true');
+      document.getElementById('kaboom-form-err-' + k).hidden = good;
+      if (!good) { ok = false; if (!first) first = el; }
+    });
+    if (!ok) { first.focus(); return; }
+    var v = function (k) { return form.elements[k].value.trim(); };
+    var team = v('team') + ' #' + v('number').replace(/^#/, '');
+    var data = new FormData();
+    data.append('name', v('name') || 'Belirtilmedi');
+    data.append('email', v('email'));
+    data.append('phone', '');
+    data.append('subject', 'Kaboom story: ' + team);
+    data.append('message', 'Takım: ' + team + '\n\nKaboom\'u nasıl kullandılar:\n' + v('story') + (v('link') ? '\n\nFotoğraf/video bağlantısı: ' + v('link') : ''));
+    var file = form.elements.file.files[0];
+    if (file) data.append('file', file);
+    var btn = form.querySelector('button[type=submit]');
+    var label = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Gönderiliyor...';
+    fetch('/api/messages', { method: 'POST', body: data }).then(function (r) {
+      if (r.status === 413) throw new Error('Bu video 19 MB’tan büyük. Bunun yerine bağlantısını yapıştırın.');
+      if (!r.ok) throw new Error('Üzgünüz, hikâyen gönderilemedi. Lütfen cartesian25153@gmail.com adresine e-posta gönderin.');
+      sent.hidden = false; form.reset();
+    }).catch(function (err) {
+      alert(err && /19 MB/.test(err.message) ? err.message : 'Üzgünüz, hikâyen gönderilemedi. Lütfen cartesian25153@gmail.com adresine e-posta gönderin.');
+    }).then(function () { btn.disabled = false; btn.textContent = label; });
+  });
+})();
+</script>
 <script defer src="/ui-assets/descartes.js?v=4"></script>
 
 <script defer src="/ui-assets/extras.js?v=5"></script>

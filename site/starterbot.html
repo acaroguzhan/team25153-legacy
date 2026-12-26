@@ -9,6 +9,16 @@
 <link rel="stylesheet" href="/ui-assets/theme.css?v=1">
 <link rel="stylesheet" href="/ui-assets/site.css?v=3">
 <style>
+.fld{display:block;width:100%;box-sizing:border-box;height:48px;padding:0 14px;font:inherit;font-size:17px;color:var(--ink);background:#FFFFFF;border:1px solid #A89F9A;border-radius:4px}
+.fld::placeholder{color:#8A817D}
+.fld:focus{outline:none;border-color:var(--charcoal);box-shadow:0 0 0 3px var(--accent-soft)}
+.err{margin:6px 0 0;font-size:14px;color:#A32D2D}
+.kgo{height:50px;padding:0 28px;border:0;border-radius:4px;background:var(--accent);color:var(--cream);font:inherit;font-size:17px;font-weight:600;cursor:pointer}
+.kgo:hover{background:var(--accent-dark)}
+.kgo:focus-visible{outline:3px solid var(--charcoal);outline-offset:2px}
+.kgo:disabled{opacity:.6;cursor:default}
+.fld.fl{height:auto;padding:11px 14px;font-size:15px;cursor:pointer}
+.fld.ta{height:160px;padding:12px 14px;resize:vertical;line-height:1.5}
 .card{display:flex;flex-direction:column;background:#FFFFFF;border:1px solid var(--grid);border-top:3px solid var(--accent);border-radius:4px;padding:30px 32px 32px}
 .go{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:var(--accent);color:var(--cream);text-decoration:none;font-weight:600;padding:13px 20px;border-radius:4px}
 .go:hover{background:var(--accent-dark);color:var(--cream)}
@@ -136,6 +146,57 @@ View the code
   </video>
 </section>
 
+<!-- Kaboom story form: posts to /api/messages (CMS > Messages) -->
+<section id="share" style="margin:64px 0 0">
+<div style="margin-bottom:20px">
+<p style="margin:0 0 8px;font-size:15px;font-weight:600;color:var(--accent)">USED KABOOM?</p>
+<h2 style="margin:0 0 12px;font-size:clamp(36px,4vw,56px);line-height:.95;font-weight:800;font-stretch:70%;color:var(--charcoal)">Share your Kaboom story</h2>
+<p style="margin:0;max-width:40em;font-size:18px;line-height:1.55">Built KABOOM or used it as a starting point? Tell us how it went and what you made of it. We love seeing what other teams do with it.</p>
+</div>
+<form id="kaboom-form" novalidate style="max-width:882px;background:#FFFFFF;border:1px solid var(--grid);border-radius:4px;padding:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 20px">
+<div>
+<label class="lb" for="kb-team">Team name *</label>
+<input id="kb-team" class="fld" type="text" placeholder="Your team name" name="team" aria-invalid="false" aria-describedby="kaboom-form-err-team">
+<p class="err" id="kaboom-form-err-team" hidden>Enter your team name.</p>
+</div>
+<div>
+<label class="lb" for="kb-num">Team number *</label>
+<input id="kb-num" class="fld" type="text" placeholder="e.g. 12345" name="number" aria-invalid="false" aria-describedby="kaboom-form-err-number">
+<p class="err" id="kaboom-form-err-number" hidden>Enter your team number.</p>
+</div>
+<div>
+<label class="lb" for="kb-name">Your name <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+<input id="kb-name" class="fld" type="text" autocomplete="name" placeholder="Your Name" name="name" aria-invalid="false" aria-describedby="kaboom-form-err-name">
+</div>
+<div>
+<label class="lb" for="kb-email">Email *</label>
+<input id="kb-email" class="fld" type="email" autocomplete="email" placeholder="your@email.com" name="email" aria-invalid="false" aria-describedby="kaboom-form-err-email">
+<p class="err" id="kaboom-form-err-email" hidden>Enter a valid email address.</p>
+</div>
+<div style="grid-column:1 / -1">
+<label class="lb" for="kb-story">How did you use Kaboom? *</label>
+<textarea id="kb-story" class="fld ta" placeholder="What did you build or change, how did it go at events, what would you improve..." name="story" aria-invalid="false" aria-describedby="kaboom-form-err-story"></textarea>
+<p class="err" id="kaboom-form-err-story" hidden>Tell us how you used Kaboom.</p>
+</div>
+<div style="grid-column:1 / -1">
+<label class="lb" for="kb-link">Photo or video link <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+<input id="kb-link" class="fld" type="url" placeholder="https://..." name="link" aria-invalid="false" aria-describedby="kaboom-form-err-link">
+<p class="err" id="kaboom-form-err-link" hidden>Enter a full link starting with http:// or https://.</p>
+</div>
+<div style="grid-column:1 / -1">
+<label class="lb" for="kb-file">Video file <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+<input id="kb-file" class="fld fl" type="file" name="file" accept="video/*" aria-invalid="false" aria-describedby="kb-file-hint kaboom-form-err-file">
+<p id="kb-file-hint" style="margin:6px 0 0;font-size:14px;color:var(--muted)">A video up to 19 MB (MP4, MOV...). Bigger? Paste a link above instead.</p>
+<p class="err" id="kaboom-form-err-file" hidden>Choose a video file up to 19 MB.</p>
+</div>
+<div style="grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+<button class="kgo" type="submit">Send your story</button>
+<p role="status" id="kaboom-form-sent" hidden style="margin:0;font-size:16px;font-weight:600;color:#0F6E56">Thanks! Your story was sent.</p>
+</div>
+<p style="grid-column:1 / -1;margin:0;font-size:14px;color:var(--muted)">We use your details only to reply to you. See our <a href="/privacy">Privacy Policy</a> · <span lang="tr"><a href="/privacy#tr">KVKK Aydınlatma Metni</a></span>.</p>
+</form>
+</section>
+
 <p style="margin:40px 0 0;font-size:17px;color:var(--muted)">
 Stuck while building it?
 <a href="/ask-descartes">Ask Descartes</a> or
@@ -198,6 +259,60 @@ ODTÜ Geliştirme Vakfı Ankara Okulları<br>
 
 </div>
 
+<script>
+(function () {
+  var form = document.getElementById('kaboom-form');
+  if (!form) return;
+  var sent = document.getElementById('kaboom-form-sent');
+  var MAX = 19 * 1024 * 1024;
+  var rules = {
+    team: function (el) { return el.value.trim() !== ''; },
+    number: function (el) { return el.value.trim() !== ''; },
+    email: function (el) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()); },
+    story: function (el) { return el.value.trim() !== ''; },
+    link: function (el) { return el.value.trim() === '' || /^https?:\/\/\S+$/i.test(el.value.trim()); },
+    file: function (el) { var f = el.files[0]; return !f || (f.size <= MAX && /^video\//.test(f.type)); }
+  };
+  Object.keys(rules).forEach(function (k) {
+    var el = form.elements[k];
+    var clear = function () { el.setAttribute('aria-invalid', 'false'); document.getElementById('kaboom-form-err-' + k).hidden = true; sent.hidden = true; };
+    el.addEventListener('input', clear);
+    el.addEventListener('change', clear);
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = true, first = null;
+    Object.keys(rules).forEach(function (k) {
+      var el = form.elements[k];
+      var good = rules[k](el);
+      el.setAttribute('aria-invalid', good ? 'false' : 'true');
+      document.getElementById('kaboom-form-err-' + k).hidden = good;
+      if (!good) { ok = false; if (!first) first = el; }
+    });
+    if (!ok) { first.focus(); return; }
+    var v = function (k) { return form.elements[k].value.trim(); };
+    var team = v('team') + ' #' + v('number').replace(/^#/, '');
+    var data = new FormData();
+    data.append('name', v('name') || 'Not given');
+    data.append('email', v('email'));
+    data.append('phone', '');
+    data.append('subject', 'Kaboom story: ' + team);
+    data.append('message', 'Team: ' + team + '\n\nHow they used Kaboom:\n' + v('story') + (v('link') ? '\n\nPhoto/video link: ' + v('link') : ''));
+    var file = form.elements.file.files[0];
+    if (file) data.append('file', file);
+    var btn = form.querySelector('button[type=submit]');
+    var label = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Sending...';
+    fetch('/api/messages', { method: 'POST', body: data }).then(function (r) {
+      if (r.status === 413) throw new Error('This video is larger than 19 MB. Paste a link to it instead.');
+      if (!r.ok) throw new Error('Sorry, your story could not be sent. Please email cartesian25153@gmail.com instead.');
+      sent.hidden = false; form.reset();
+    }).catch(function (err) {
+      alert(err && /19 MB/.test(err.message) ? err.message : 'Sorry, your story could not be sent. Please email cartesian25153@gmail.com instead.');
+    }).then(function () { btn.disabled = false; btn.textContent = label; });
+  });
+})();
+</script>
 <script defer src="/ui-assets/descartes.js?v=4"></script>
 
 <script defer src="/ui-assets/extras.js?v=5"></script>

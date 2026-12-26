@@ -330,10 +330,39 @@ function readMessages() {
   }
 }
 
-api.post('/messages', async (req, res, next) => {
+// Optional video attached to a message (Kaboom story form). Kept private in
+// DATA_DIR, like course submissions; only CMS users can download it.
+// 19 MB keeps the whole request under nginx's 20M client_max_body_size.
+const MESSAGE_FILES_DIR = path.join(DATA_DIR, 'message-files')
+if (!fs.existsSync(MESSAGE_FILES_DIR)) fs.mkdirSync(MESSAGE_FILES_DIR, { recursive: true })
+const messageUpload = multer({
+  storage: multer.diskStorage({
+    destination: (_req, _file, cb) => cb(null, MESSAGE_FILES_DIR),
+    filename: (_req, file, cb) => {
+      const ext = path.extname(file.originalname).toLowerCase().replace(/[^a-z0-9.]/g, '').slice(0, 10)
+      const base = path.basename(file.originalname, path.extname(file.originalname)).toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40)
+      cb(null, `${base || 'video'}-${crypto.randomBytes(6).toString('hex')}${ext}`)
+    },
+  }),
+  limits: { fileSize: 19 * 1024 * 1024, files: 1 },
+  fileFilter: (_req, file, cb) => {
+    if (file.mimetype.startsWith('video/')) cb(null, true)
+    else cb(Object.assign(new Error('Only video files can be attached.'), { status: 400 }))
+  },
+})
+function messageFile(req, res, next) {
+  messageUpload.single('file')(req, res, (err) => {
+    if (!err) return next()
+    const tooBig = err.code === 'LIMIT_FILE_SIZE'
+    res.status(tooBig ? 413 : err.status || 400).json({ error: tooBig ? 'The video is larger than 19 MB.' : err.message })
+  })
+}
+
+api.post('/messages', messageFile, async (req, res, next) => {
   try {
     const { name, email, subject, phone, message } = req.body || {}
     if (!name?.trim() || !email?.trim() || !subject?.trim() || !message?.trim()) {
+      if (req.file) fs.unlink(req.file.path, () => {})
       return res.status(400).json({ error: 'Name, email, subject, and message are required.' })
     }
     const entry = {
@@ -343,6 +372,7 @@ api.post('/messages', async (req, res, next) => {
       subject: subject.trim().slice(0, 300),
       phone: (phone || '').trim().slice(0, 60),
       message: message.trim().slice(0, 5000),
+      file: req.file ? { name: req.file.originalname.slice(0, 200), stored: req.file.filename, size: req.file.size } : null,
       submittedAt: new Date().toISOString(),
     }
     const existing = readMessages()
@@ -352,6 +382,14 @@ api.post('/messages', async (req, res, next) => {
   } catch (e) {
     next(e)
   }
+})
+
+app.get('/message-files/:filename', (req, res, next) => {
+  // Same as /course-files: accept ?token= so the CMS can use a plain download link.
+  if (!req.headers.authorization && req.query.token) req.headers.authorization = `Bearer ${req.query.token}`
+  next()
+}, requireAuth, (req, res) => {
+  res.download(path.join(MESSAGE_FILES_DIR, path.basename(req.params.filename)))
 })
 
 api.get('/messages', requireAuth, async (_req, res, next) => {
