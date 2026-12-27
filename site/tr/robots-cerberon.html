@@ -130,8 +130,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--charcoal);outline-o
 <p class="lab">Medya</p>
 <h2 class="h2">Videolar</h2>
 <div class="tabs" role="tablist" aria-label="Videos">
-<button type="button" class="tab" role="tab" aria-selected="true" data-v="reveal">Oyun tanıtımı</button>
-<button type="button" class="tab" role="tab" aria-selected="false" data-v="action">Robot iş başında</button>
+<button type="button" class="tab" role="tab" aria-selected="true" data-v="action">Robot iş başında</button>
+<button type="button" class="tab" role="tab" aria-selected="false" data-v="reveal">Oyun tanıtımı</button>
 </div>
 <div class="vid">
 <div class="stage" id="stage" style="background-image:url(/ui-assets/thumb-LCqWA6gSCXA.jpg);background-size:cover;background-position:center" data-id="LCqWA6gSCXA" data-title="2025–2026 DECODE presented by RTX Oyun Animasyonu"><button type="button" aria-label="Videoyu oynat: 2025–2026 DECODE, RTX sunumuyla Oyun Animasyonu"><span class="play"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M8 5v14l11-7z"/></svg></span></button></div>
@@ -194,10 +194,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--charcoal);outline-o
     document.querySelectorAll('.tab').forEach(function (t) { t.setAttribute('aria-selected', t === tab) })
     var reveal = tab.dataset.v === 'reveal'
     capt.hidden = !reveal
-    stage.innerHTML = reveal ? poster : '<div class="soon">Coming soon</div>'
+    stage.innerHTML = reveal ? poster : '<div class="soon">Çok yakında</div>'
   }
   stage.addEventListener('click', function (e) { if (e.target.closest('button')) play() })
   document.querySelectorAll('.tab').forEach(function (t) { t.addEventListener('click', function () { show(t) }) })
+  show(document.querySelector('.tab[aria-selected="true"]'))
 })()
 </script> <script defer src="/ui-assets/descartes.js?v=4"></script>
 <script defer src="/ui-assets/extras.js?v=5"></script>
